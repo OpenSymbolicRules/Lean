@@ -184,6 +184,7 @@ import OSR.IntegrationRec296
 import OSR.IntegrationRec297
 import OSR.IntegrationRec298
 import OSR.IntegrationRec299
+import OSR.IntegrationRec310
 import OSR.IntegrationRec309
 import OSR.IntegrationRec308
 import OSR.IntegrationRec307
@@ -393,6 +394,7 @@ open OSR.IntegrationRec296
 open OSR.IntegrationRec297
 open OSR.IntegrationRec298
 open OSR.IntegrationRec299
+open OSR.IntegrationRec310
 open OSR.IntegrationRec309
 open OSR.IntegrationRec308
 open OSR.IntegrationRec307
@@ -23422,7 +23424,47 @@ def catalogPart26 : List CEntry := [
       "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Multiply[Power[b, 2], Power[c, 6]], Multiply[-1, 20, a, b, Power[c, 3], Power[d, 3]], Multiply[-1, 8, Power[a, 2], Power[d, 6]]], 0]",
-      optionalFinding "d. and b."] }
+      optionalFinding "d. and b."] },
+  { rule := rubi1113r25Nondeg, ruleDecl := ``rubi1113r25Nondeg,
+    proofs := [(.real, ``rubi1113r25Nondeg_real), (.complex, ``rubi1113r25Nondeg_complex)],
+    findings := [
+      "strengthened: the condition b*(b*e + -1*a*f)*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_1_1_3_r25, which stays refuted.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "LtQ[m, -1]; GtQ[n, 1]; Or[Or[IntegersQ[Multiply[2, m], Multiply[2, n], Multiply[2, p]], IntegersQ[m, Add[n, p]]], IntegersQ[p, Add[m, n]]]",
+      optionalFinding "a., b., c., d., n., e., f. and p."] },
+  { rule := rubi1113r27Nondeg, ruleDecl := ``rubi1113r27Nondeg,
+    proofs := [(.real, ``rubi1113r27Nondeg_real), (.complex, ``rubi1113r27Nondeg_complex)],
+    findings := [
+      "strengthened: the condition d*f*(m + n + p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_1_1_3_r27, which stays refuted.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "GtQ[m, 1]; NeQ[Add[m, n, p, 1], 0]; IntegerQ[m]",
+      optionalFinding "a., b., c., d., n., e., f. and p."] },
+  { rule := rubi1113r30Nondeg, ruleDecl := ``rubi1113r30Nondeg,
+    proofs := [(.real, ``rubi1113r30Nondeg_real), (.complex, ``rubi1113r30Nondeg_complex)],
+    findings := [
+      "strengthened: the condition (m + 1)*(b*c + -1*a*d)*(b*e + -1*a*f) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_1_1_3_r30, which stays refuted.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "ILtQ[m, -1]; Or[Or[IntegerQ[n], IntegersQ[Multiply[2, n], Multiply[2, p]]], ILtQ[Add[m, n, p, 3], 0]]",
+      optionalFinding "a., b., c., d., n., e., f. and p."] },
+  { rule := rubi534r144Nondeg, ruleDecl := ``rubi534r144Nondeg,
+    proofs := [(.real, ``rubi534r144Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*g ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r144, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      recFinding,
+      condFinding "EqQ[g, Multiply[Power[c, 2], f]]",
+      optionalFinding "d., e., g., a., b. and c."] },
+  { rule := rubi417r10Nondeg, ruleDecl := ``rubi417r10Nondeg,
+    proofs := [(.real, ``rubi417r10Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 8*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_7_r10, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      optionalFinding "b., e. and f."] }
 ]
 
 theorem catalogPart26_wellFormed : ∀ e ∈ catalogPart26,
@@ -23433,7 +23475,8 @@ theorem catalogPart26_wellFormed : ∀ e ∈ catalogPart26,
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl <;> decide
 
 /-- The rules with a proof or a counterexample, in v0.1 file order. -/
 def catalogVerified : List CEntry :=
@@ -23944,7 +23987,12 @@ def promotedVariants : List String := [
   "integration.rubi_5_3_7_r17_nondegenerate",
   "integration.rubi_5_3_7_r18_nondegenerate",
   "integration.rubi_5_3_7_r21_nondegenerate",
-  "integration.rubi_1_3_3_r28_nondegenerate"]
+  "integration.rubi_1_3_3_r28_nondegenerate",
+  "integration.rubi_1_1_1_3_r25_nondegenerate",
+  "integration.rubi_1_1_1_3_r27_nondegenerate",
+  "integration.rubi_1_1_1_3_r30_nondegenerate",
+  "integration.rubi_5_3_4_r144_nondegenerate",
+  "integration.rubi_4_1_7_r10_nondegenerate"]
 
 /-- The unproved numerical candidates, excluding variants promoted to the verified catalogue. -/
 def pendingEntries : List CEntry :=

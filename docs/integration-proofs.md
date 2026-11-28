@@ -129,7 +129,7 @@ trinomial as `(d + e x) (a/d + c x/e)`), and 1.2.1.3 #19 with `e^p ≠ 0`.
 
 `OSR/IntegrationNum1.lean` distributed strengthened variants before their
 proofs (Specification V1-R-005e): both domains unproved, and a `numerical:`
-finding recording the evidence. The catalogue currently retains 301 unproved entries.
+finding recording the evidence. The catalogue currently retains 296 unproved entries.
 Each candidate was checked over ℝ
 by central differences, each residual integral replaced by a function whose
 derivative is the residual integrand at the point, on assignments where each
@@ -409,7 +409,8 @@ after an identity that uses the rule's relations and nonzero parameters, for ins
 
 `OSR/SymDeriv.lean` adds a symbolic derivative `SymDeriv.d x e` for the fragment built from
 variables, integers, `π`, `+`, `-`, `*`, `/`, `sin`, `cos`, `exp`, `ln`, `tan`, `arctan`,
-`sinh`, `cosh`, `arcsin`, `arccos` (the inverse functions over ℝ only), the square root and
+`sinh`, `cosh`, `arcsin`, `arccos` (the inverse functions over ℝ only), `sec`, `csc`, `cot`,
+`tanh`, `sech`, `csch` (over ℝ only), the square root and
 powers with an exponent free of `x`, and proves it sound (`hasStrictDerivAt_eval`): wherever
 `SymDeriv.Ok` holds (logarithms and square roots inside their regions of differentiability,
 nonzero divisors, integer exponents free of `x` with a nonzero base or a nonnegative
@@ -444,6 +445,12 @@ instance `c d² − b d e + a e² = 0` in 1.2.1.2 #41). They prove 1.1.1.3 #24, 
 1.1.1.7 #12, 1.1.3.5 #13, 1.2.1.6 #26, #29, 1.3.3 #27, 4.1.2.1 #19, 4.1.2.3 #14 and 4.1.6 #34
 over ℝ (`OSR/IntegrationRec307.lean`), 5.3.7 #17, #18 and #21 over ℝ
 (`OSR/IntegrationRec308.lean`), and 1.3.3 #28 over ℝ (`OSR/IntegrationRec309.lean`).
+`SymDeriv.d` also differentiates `sec`, `csc`, `cot`, `tanh`, `sech` and `csch` over ℝ (each the
+reciprocal or quotient of `sin`, `cos`, `sinh`, `cosh`; `Calc.fnOk` holds where the divisor is
+nonzero). The generator splits the case where a base raised to a symbolic power vanishes
+(`zero_zpow_eq`) and derives parameters that cannot vanish from the rule's equality and
+nonzero conditions. `OSR/IntegrationRec310.lean` proves 1.1.1.3 #25, #27 and #30 over ℝ and ℂ,
+and 4.1.7 #10 and 5.3.4 #144 over ℝ.
 `OSR/IntegrationRec205.lean` and `OSR/IntegrationRec206.lean` prove the
 recursive rules 1.1.3.4 #28 and #29, respectively, including their residual
 integrands and definedness conditions. Both complex proofs are exported as

@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Extend the symbolic derivative to `sec`, `csc`, `cot`, `tanh`, `sech` and
+  `csch` over ℝ (`SymDeriv.Calc.fnOk`), and prove 1.1.1.3 #25, #27, #30 over
+  ℝ and ℂ and 4.1.7 #10, 5.3.4 #144 over ℝ (OSR/IntegrationRec310).
 - Prove 1.3.3 #28 over ℝ (OSR/IntegrationRec309).
 - Prove 5.3.7 #17, #18 and #21 over ℝ (OSR/IntegrationRec308).
 - Prove 8 more strengthened Integration variants with square roots over ℝ

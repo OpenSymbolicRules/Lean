@@ -10,7 +10,8 @@ import Mathlib.Analysis.Calculus.Deriv.ZPow
 
 `SymDeriv.d x e` is the derivative of the expression `e` with respect to the variable `x`, for
 the fragment built from variables, integers, `π`, `+`, `-`, `*`, `/`, `−`, `sin`, `cos`,
-`exp`, `ln`, `tan`, `arctan`, `sinh`, `cosh`, `arcsin`, `arccos`, the square root and powers
+`exp`, `ln`, `tan`, `arctan`, `sinh`, `cosh`, `arcsin`, `arccos`, `sec`, `csc`, `cot`,
+`tanh`, `sech`, `csch` (the last six over ℝ only), the square root and powers
 with an exponent free of `x`.
 
 `hasStrictDerivAt_eval` proves it sound: wherever `Ok` holds (each logarithm and square root
@@ -41,6 +42,16 @@ def d (x : String) : Expr → Expr
       (.app2 .root (.app2 .sub (.int 1) (.pow a (.int 2))) (.int 2))) (d x a)
   | .app1 .arccos a => .app2 .mul (.app1 .neg (.app2 .div (.int 1)
       (.app2 .root (.app2 .sub (.int 1) (.pow a (.int 2))) (.int 2)))) (d x a)
+  | .app1 .sec a => .app2 .mul (.app2 .div (.app1 .sin a) (.pow (.app1 .cos a) (.int 2))) (d x a)
+  | .app1 .csc a =>
+    .app2 .mul (.app1 .neg (.app2 .div (.app1 .cos a) (.pow (.app1 .sin a) (.int 2)))) (d x a)
+  | .app1 .cot a =>
+    .app2 .mul (.app1 .neg (.app2 .div (.int 1) (.pow (.app1 .sin a) (.int 2)))) (d x a)
+  | .app1 .tanh a => .app2 .mul (.app2 .div (.int 1) (.pow (.app1 .cosh a) (.int 2))) (d x a)
+  | .app1 .sech a =>
+    .app2 .mul (.app1 .neg (.app2 .div (.app1 .sinh a) (.pow (.app1 .cosh a) (.int 2)))) (d x a)
+  | .app1 .csch a =>
+    .app2 .mul (.app1 .neg (.app2 .div (.app1 .cosh a) (.pow (.app1 .sinh a) (.int 2)))) (d x a)
   | .app1 _ _ => .int 0
   | .app2 .add a b => .app2 .add (d x a) (d x b)
   | .app2 .sub a b => .app2 .sub (d x a) (d x b)
@@ -88,6 +99,17 @@ structure Calc (I : Interp 𝕜) where
   acos : ∀ z, acosOk z →
     HasStrictDerivAt (I.fn .arccos) (-(1 / I.root (1 - z ^ (2 : ℤ)) ((2 : ℤ) : 𝕜))) z
   acosOpen : ∀ z, acosOk z → ∀ᶠ w in 𝓝 z, I.fnDefined .arccos w
+  /-- Where `sec`, `csc`, `cot`, `tanh`, `sech`, `csch` are differentiable. -/
+  fnOk : Op1 → 𝕜 → Prop
+  sec : ∀ z, fnOk .sec z → HasStrictDerivAt (I.fn .sec) (I.sin z / I.cos z ^ (2 : ℤ)) z
+  csc : ∀ z, fnOk .csc z → HasStrictDerivAt (I.fn .csc) (-(I.cos z / I.sin z ^ (2 : ℤ))) z
+  cot : ∀ z, fnOk .cot z → HasStrictDerivAt (I.fn .cot) (-(1 / I.sin z ^ (2 : ℤ))) z
+  tanh : ∀ z, fnOk .tanh z → HasStrictDerivAt (I.fn .tanh) (1 / I.fn .cosh z ^ (2 : ℤ)) z
+  sech : ∀ z, fnOk .sech z →
+    HasStrictDerivAt (I.fn .sech) (-(I.fn .sinh z / I.fn .cosh z ^ (2 : ℤ))) z
+  csch : ∀ z, fnOk .csch z →
+    HasStrictDerivAt (I.fn .csch) (-(I.fn .cosh z / I.fn .sinh z ^ (2 : ℤ))) z
+  fnOpen : ∀ o z, fnOk o z → ∀ᶠ w in 𝓝 z, I.fnDefined o w
 
 variable {I : Interp 𝕜}
 
@@ -108,6 +130,12 @@ def Ok (C : Calc I) (x : String) (ρ : String → 𝕜) : Expr → Prop
   | .app1 .cosh a => Ok C x ρ a
   | .app1 .arcsin a => Ok C x ρ a ∧ C.asinOk (eval I ρ a)
   | .app1 .arccos a => Ok C x ρ a ∧ C.acosOk (eval I ρ a)
+  | .app1 .sec a => Ok C x ρ a ∧ C.fnOk .sec (eval I ρ a)
+  | .app1 .csc a => Ok C x ρ a ∧ C.fnOk .csc (eval I ρ a)
+  | .app1 .cot a => Ok C x ρ a ∧ C.fnOk .cot (eval I ρ a)
+  | .app1 .tanh a => Ok C x ρ a ∧ C.fnOk .tanh (eval I ρ a)
+  | .app1 .sech a => Ok C x ρ a ∧ C.fnOk .sech (eval I ρ a)
+  | .app1 .csch a => Ok C x ρ a ∧ C.fnOk .csch (eval I ρ a)
   | .app1 _ _ => False
   | .app2 .add a b => Ok C x ρ a ∧ Ok C x ρ b
   | .app2 .sub a b => Ok C x ρ a ∧ Ok C x ρ b
@@ -187,6 +215,36 @@ theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) 
       convert (C.acos _ h.2).comp t (ih h.1) using 1
       · rfl
       · simp only [d, eval, h2, Int.cast_one]
+    case sec =>
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      convert (C.sec _ h.2).comp t (ih h.1) using 1
+      · rfl
+      · simp only [d, eval, h2]
+    case csc =>
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      convert (C.csc _ h.2).comp t (ih h.1) using 1
+      · rfl
+      · simp only [d, eval, h2]
+    case cot =>
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      convert (C.cot _ h.2).comp t (ih h.1) using 1
+      · rfl
+      · simp only [d, eval, h2, Int.cast_one]
+    case tanh =>
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      convert (C.tanh _ h.2).comp t (ih h.1) using 1
+      · rfl
+      · simp only [d, eval, h2, Int.cast_one]
+    case sech =>
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      convert (C.sech _ h.2).comp t (ih h.1) using 1
+      · rfl
+      · simp only [d, eval, h2]
+    case csch =>
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      convert (C.csch _ h.2).comp t (ih h.1) using 1
+      · rfl
+      · simp only [d, eval, h2]
     all_goals exact (by simp [Ok] at h)
   | app2 o a b iha ihb =>
     intro h
@@ -259,6 +317,58 @@ noncomputable def Calc.real : Calc Interp.real where
   acosOpen z hz := by
     filter_upwards [Ioo_mem_nhds hz.1 hz.2] with w hw
     exact ⟨hw.1.le, hw.2.le⟩
+  fnOk o z := match o with
+    | .sec => Real.cos z ≠ 0
+    | .csc | .cot => Real.sin z ≠ 0
+    | .tanh | .sech => True
+    | .csch => Real.sinh z ≠ 0
+    | _ => False
+  sec z hz := by
+    have h := (hasStrictDerivAt_const z (1 : ℝ)).div (Real.hasStrictDerivAt_cos z) hz
+    convert h using 1
+    · funext w; simp [Interp.real, Fn.sec]
+    · simp [Interp.real]
+  csc z hz := by
+    have h := (hasStrictDerivAt_const z (1 : ℝ)).div (Real.hasStrictDerivAt_sin z) hz
+    convert h using 1
+    · funext w; simp [Interp.real, Fn.csc]
+    · simp [Interp.real]; ring
+  cot z hz := by
+    have h := (Real.hasStrictDerivAt_cos z).div (Real.hasStrictDerivAt_sin z) hz
+    convert h using 1
+    · funext w; simp [Interp.real, Real.cot_eq_cos_div_sin]
+    · have hs := Real.sin_sq_add_cos_sq z
+      simp [Interp.real]
+      field_simp
+      linear_combination hs
+  tanh z _ := by
+    have hc : Real.cosh z ≠ 0 := (Real.cosh_pos z).ne'
+    have h := (Real.hasStrictDerivAt_sinh z).div (Real.hasStrictDerivAt_cosh z) hc
+    convert h using 1
+    · funext w; simp [Interp.real, Real.tanh_eq_sinh_div_cosh]
+    · have hs := Real.cosh_sq_sub_sinh_sq z
+      simp [Interp.real]
+      field_simp
+      linear_combination -hs
+  sech z _ := by
+    have h := (hasStrictDerivAt_const z (1 : ℝ)).div (Real.hasStrictDerivAt_cosh z) (Real.cosh_pos z).ne'
+    convert h using 1
+    · funext w; simp [Interp.real, Fn.sech]
+    · simp [Interp.real]; ring
+  csch z hz := by
+    have h := (hasStrictDerivAt_const z (1 : ℝ)).div (Real.hasStrictDerivAt_sinh z) hz
+    convert h using 1
+    · funext w; simp [Interp.real, Fn.csch]
+    · simp [Interp.real]; ring
+  fnOpen o z hz := by
+    cases o
+    case sec => exact Real.continuous_cos.continuousAt.eventually_ne hz
+    case csc => exact Real.continuous_sin.continuousAt.eventually_ne hz
+    case cot => exact Real.continuous_sin.continuousAt.eventually_ne hz
+    case csch => exact Real.continuous_sinh.continuousAt.eventually_ne hz
+    case tanh => exact Filter.Eventually.of_forall fun _ => trivial
+    case sech => exact Filter.Eventually.of_forall fun _ => trivial
+    all_goals exact hz.elim
 
 /-- The derivative facts of the complex interpretation (principal logarithm off the cut; the
 square root has no complex interpretation in the fragment). -/
@@ -290,6 +400,14 @@ noncomputable def Calc.complex : Calc Interp.complex where
   asinOpen _ hz := hz.elim
   acos _ hz := hz.elim
   acosOpen _ hz := hz.elim
+  fnOk _ _ := False
+  sec _ hz := hz.elim
+  csc _ hz := hz.elim
+  cot _ hz := hz.elim
+  tanh _ hz := hz.elim
+  sech _ hz := hz.elim
+  csch _ hz := hz.elim
+  fnOpen _ _ hz := hz.elim
 
 /-- Where `Ok` holds, definedness is an open condition: an expression defined at the point is
 defined near it. -/
@@ -333,6 +451,30 @@ theorem eventually_defined (C : Calc I) (x : String) (env : String → 𝕜) (t 
     case arccos =>
       have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
       filter_upwards [ih h.1 hd.1, hc.eventually (C.acosOpen _ h.2)] with v h1 h2
+      exact ⟨h1, h2⟩
+    case sec =>
+      have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
+      filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
+      exact ⟨h1, h2⟩
+    case csc =>
+      have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
+      filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
+      exact ⟨h1, h2⟩
+    case cot =>
+      have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
+      filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
+      exact ⟨h1, h2⟩
+    case tanh =>
+      have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
+      filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
+      exact ⟨h1, h2⟩
+    case sech =>
+      have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
+      filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
+      exact ⟨h1, h2⟩
+    case csch =>
+      have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
+      filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
       exact ⟨h1, h2⟩
     all_goals exact (by simp [Ok] at h)
   | app2 o a b iha ihb =>
