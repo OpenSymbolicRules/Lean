@@ -184,6 +184,7 @@ import OSR.IntegrationRec296
 import OSR.IntegrationRec297
 import OSR.IntegrationRec298
 import OSR.IntegrationRec299
+import OSR.IntegrationRec309
 import OSR.IntegrationRec308
 import OSR.IntegrationRec307
 import OSR.IntegrationRec305
@@ -392,6 +393,7 @@ open OSR.IntegrationRec296
 open OSR.IntegrationRec297
 open OSR.IntegrationRec298
 open OSR.IntegrationRec299
+open OSR.IntegrationRec309
 open OSR.IntegrationRec308
 open OSR.IntegrationRec307
 open OSR.IntegrationRec305
@@ -23411,7 +23413,16 @@ def catalogPart26 : List CEntry := [
       "strengthened: the condition c*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_7_r21, which stays refuted.",
       "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
       condFinding "EqQ[Add[b, Power[c, 2]], 0]; NeQ[m, -1]",
-      optionalFinding "c., a., b. and m."] }
+      optionalFinding "c., a., b. and m."] },
+  { rule := rubi133r28Nondeg, ruleDecl := ``rubi133r28Nondeg,
+    proofs := [(.real, ``rubi133r28Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c*(b*c^3 + -1*28*a*d^3) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_3_3_r28, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[b, 2], Power[c, 6]], Multiply[-1, 20, a, b, Power[c, 3], Power[d, 3]], Multiply[-1, 8, Power[a, 2], Power[d, 6]]], 0]",
+      optionalFinding "d. and b."] }
 ]
 
 theorem catalogPart26_wellFormed : ∀ e ∈ catalogPart26,
@@ -23422,7 +23433,7 @@ theorem catalogPart26_wellFormed : ∀ e ∈ catalogPart26,
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- The rules with a proof or a counterexample, in v0.1 file order. -/
 def catalogVerified : List CEntry :=
@@ -23932,7 +23943,8 @@ def promotedVariants : List String := [
   "integration.rubi_4_1_6_r34_nondegenerate",
   "integration.rubi_5_3_7_r17_nondegenerate",
   "integration.rubi_5_3_7_r18_nondegenerate",
-  "integration.rubi_5_3_7_r21_nondegenerate"]
+  "integration.rubi_5_3_7_r21_nondegenerate",
+  "integration.rubi_1_3_3_r28_nondegenerate"]
 
 /-- The unproved numerical candidates, excluding variants promoted to the verified catalogue. -/
 def pendingEntries : List CEntry :=
