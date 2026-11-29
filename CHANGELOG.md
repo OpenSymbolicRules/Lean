@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Prove 26 more strengthened Integration variants (5 of them over ℂ as
+  well) and add complex proofs to 12 rules already proved over ℝ:
+  strict `arcsin`/`arccos` bounds from a neighbourhood
+  (`SymDeriv.mem_Ioo_of_eventually_mul`), the derivative of the principal
+  complex arctangent off its cuts (OSR/ComplexArctan), residual-only results
+  from eventual definedness (OSR/RecLin), OSR/IntegrationRec311 to
+  OSR/IntegrationRec321.
 - Extend the symbolic derivative to `sec`, `csc`, `cot`, `tanh`, `sech` and
   `csch` over ℝ (`SymDeriv.Calc.fnOk`), and prove 1.1.1.3 #25, #27, #30 over
   ℝ and ℂ and 4.1.7 #10, 5.3.4 #144 over ℝ (OSR/IntegrationRec310).

@@ -1,4 +1,5 @@
 import OSR.Calculus
+import OSR.ComplexArctan
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -385,13 +386,28 @@ noncomputable def Calc.complex : Calc Interp.complex where
     exact Complex.slitPlane_ne_zero hw
   rootOpen _ _ hz _ := hz.elim
   tanOk z := Complex.cos z ≠ 0
-  arctanOk _ := False
+  arctanOk z := z.re ≠ 0 ∨ (-1 < z.im ∧ z.im < 1)
   asinOk _ := False
   acosOk _ := False
   tan z hz := by simpa [Interp.complex] using Complex.hasStrictDerivAt_tan hz
   tanOpen z hz := Complex.continuous_cos.continuousAt.eventually_ne hz
-  arctan _ hz := hz.elim
-  arctanOpen _ hz := hz.elim
+  arctan z hz := by
+    simpa [Interp.complex] using OSR.hasStrictDerivAt_complexArctan hz
+  arctanOpen z hz := by
+    have hS : IsOpen ({w : ℂ | w.re ≠ 0} ∪ ({w : ℂ | -1 < w.im} ∩ {w : ℂ | w.im < 1})) :=
+      (isOpen_ne_fun Complex.continuous_re continuous_const).union
+        ((isOpen_lt continuous_const Complex.continuous_im).inter
+          (isOpen_lt Complex.continuous_im continuous_const))
+    have hz' : z ∈ {w : ℂ | w.re ≠ 0} ∪ ({w : ℂ | -1 < w.im} ∩ {w : ℂ | w.im < 1}) := by
+      rcases hz with h | ⟨h1, h2⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨h1, h2⟩
+    filter_upwards [hS.mem_nhds hz'] with w hw
+    rcases hw with h | ⟨h1, h2⟩
+    · refine ⟨fun h' => h ?_, fun h' => h ?_⟩ <;> simp [h']
+    · refine ⟨fun h' => ?_, fun h' => ?_⟩
+      · simp [h'] at h2
+      · simp [h'] at h1
   sinh z := Complex.hasStrictDerivAt_sinh z
   cosh z := Complex.hasStrictDerivAt_cosh z
   sinhDef _ := trivial
@@ -893,5 +909,20 @@ theorem antiderivRec_lin1 (C : Calc I) {cs : List Cond} (F H K : Expr)
         simp [recEnv]
       rw [hfun, heq]
       exact hΦ₁.const_mul _
+
+/-! ## Strict bounds from a neighbourhood -/
+
+/-- An argument `c * v` with `c ≠ 0` that stays in `[-1, 1]` for `v` near `t` is strictly inside
+at `t` (multiplication by `c` is a homeomorphism): the strict bound under which `arcsin` and
+`arccos` are differentiable. -/
+theorem mem_Ioo_of_eventually_mul {c t : ℝ} (hc : c ≠ 0)
+    (h : ∀ᶠ v in 𝓝 t, -1 ≤ c * v ∧ c * v ≤ 1) : -1 < c * t ∧ c * t < 1 := by
+  let e : ℝ ≃ₜ ℝ := Homeomorph.mulLeft₀ c hc
+  have hs : e ⁻¹' Set.Icc (-1) 1 ∈ 𝓝 t := by
+    filter_upwards [h] with v hv
+    exact hv
+  have ht : t ∈ interior (e ⁻¹' Set.Icc (-1) 1) := mem_interior_iff_mem_nhds.2 hs
+  rw [← e.preimage_interior, interior_Icc] at ht
+  exact ht
 
 end OSR.SymDeriv

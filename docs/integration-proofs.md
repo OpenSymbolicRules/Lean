@@ -129,7 +129,7 @@ trinomial as `(d + e x) (a/d + c x/e)`), and 1.2.1.3 #19 with `e^p ≠ 0`.
 
 `OSR/IntegrationNum1.lean` distributed strengthened variants before their
 proofs (Specification V1-R-005e): both domains unproved, and a `numerical:`
-finding recording the evidence. The catalogue currently retains 296 unproved entries.
+finding recording the evidence. The catalogue currently retains 270 unproved entries.
 Each candidate was checked over ℝ
 by central differences, each residual integral replaced by a function whose
 derivative is the residual integrand at the point, on assignments where each
@@ -451,6 +451,22 @@ nonzero). The generator splits the case where a base raised to a symbolic power 
 (`zero_zpow_eq`) and derives parameters that cannot vanish from the rule's equality and
 nonzero conditions. `OSR/IntegrationRec310.lean` proves 1.1.1.3 #25, #27 and #30 over ℝ and ℂ,
 and 4.1.7 #10 and 5.3.4 #144 over ℝ.
+
+`SymDeriv.mem_Ioo_of_eventually_mul` turns an argument `c x` (`c ≠ 0`) that stays in `[-1, 1]` on a
+neighbourhood into the strict bound `-1 < c t < 1` that `arcsin` and `arccos` need, and
+`Calc.complex` now differentiates the principal complex arctangent off its cuts
+(`OSR/ComplexArctan.lean`: `z.re ≠ 0 ∨ -1 < z.im < 1`). `OSR/RecLin.lean` proves results that are
+constant combinations of residual integrals from the eventual definedness of the residual
+integrands alone, which holds on the arctangent cuts too. With them, `OSR/IntegrationRec311.lean`
+to `OSR/IntegrationRec316.lean` add complex proofs to rules already proved over ℝ: 5.3.4 #45,
+#107, 6.1.1.2 #19, #20, 4.1.7 #10, 1.2.1.2 #76, 6.7.7 #1, #2, #3, #4, #7 and #33.
+`OSR/IntegrationRec317.lean` to `OSR/IntegrationRec320.lean` prove 1.3.3 #36, 1.2.1.3 #32,
+1.2.1.4 #70, #74, #90, #91, 1.2.1.5 #16, #17, 1.2.1.7 #27, #28, 1.2.2.3 #39, #40 and 1.2.2.4 #69,
+#70 over ℝ (strict positivity of square-root arguments from the neighbourhood, Euler's identity
+`t (tⁿ)' = n tⁿ` instead of dividing by `t`) and 1.2.3.5 #3, #6, #7, #8, #9 over ℝ and ℂ;
+`OSR/IntegrationRec321.lean` proves 5.1.1 #3, #4, 5.3.5 #7, 4.5.2.1 #28 and 4.7.6 #8, #18, #20
+over ℝ. These proofs use the integer-exponent fragment of `Defined`: under rational powers some
+of the rules would need further domain guards.
 `OSR/IntegrationRec205.lean` and `OSR/IntegrationRec206.lean` prove the
 recursive rules 1.1.3.4 #28 and #29, respectively, including their residual
 integrands and definedness conditions. Both complex proofs are exported as

@@ -133,6 +133,20 @@ check:
 	lake env leanchecker OSR.IntegrationRec308
 	lake env leanchecker OSR.IntegrationRec309
 	lake env leanchecker OSR.IntegrationRec310
+	lake env leanchecker OSR.ComplexArctan
+	lake env leanchecker OSR.RecLin
+	lake env leanchecker OSR.IntegrationRec311
+	lake env leanchecker OSR.IntegrationRec312
+	lake env leanchecker OSR.IntegrationRec313
+	lake env leanchecker OSR.IntegrationRec314
+	lake env leanchecker OSR.IntegrationRec315
+	lake env leanchecker OSR.IntegrationRec316
+	lake env leanchecker OSR.TrinomialPrimitive
+	lake env leanchecker OSR.IntegrationRec317
+	lake env leanchecker OSR.IntegrationRec318
+	lake env leanchecker OSR.IntegrationRec319
+	lake env leanchecker OSR.IntegrationRec320
+	lake env leanchecker OSR.IntegrationRec321
 	lake env leanchecker OSR.IntegrationCandidate
 	lake env leanchecker OSR.IntegrationAcosh
 	lake env leanchecker OSR.IntegrationAtanh
