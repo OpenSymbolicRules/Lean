@@ -1,0 +1,72 @@
+# Integration: symbolic derivative and generated proofs
+
+This page continues [Integration: strengthened variants and later proof
+batches](integration-proofs.md).
+
+`OSR/SymDeriv.lean` adds a symbolic derivative `SymDeriv.d x e` for the fragment built from
+variables, integers, `π`, `+`, `-`, `*`, `/`, `sin`, `cos`, `exp`, `ln`, `tan`, `arctan`,
+`sinh`, `cosh`, `arcsin`, `arccos` (the inverse functions over ℝ only), `sec`, `csc`, `cot`,
+`tanh`, `sech`, `csch` (over ℝ only), the square root and
+powers with an exponent free of `x`, and proves it sound (`hasStrictDerivAt_eval`): wherever
+`SymDeriv.Ok` holds (logarithms and square roots inside their regions of differentiability,
+nonzero divisors, integer exponents free of `x` with a nonzero base or a nonnegative
+exponent), the value of `e` has strict derivative the value of `d x e`. The derivative facts of
+an interpretation are a `SymDeriv.Calc`; `Calc.real` and `Calc.complex` give them for ℝ and ℂ
+(principal logarithm off the cut). `antiderivSubst_chain` uses it for a substitution
+`u = g(x)` with result `K · I1(g(x))`: when `g'(t) ≠ 0` the strict derivative makes `g` a local
+homeomorphism near `t`, which carries the definedness of `H ∘ g` to that of `H` near `g(t)`.
+`OSR/IntegrationRec303.lean` applies it to `u = 1/(e + f x)`: 4.1.12 #9, #10 and 6.7.9 #49, #50
+over ℝ and ℂ. `eventually_defined` shows that definedness is open where `Ok` holds (each
+expression of the fragment is continuous there, and nonzero divisors, `ln` and the square root
+stay inside their domains nearby), so `antiderivSubst_chain_open` needs no condition on `g'(t)`:
+its obligations are pointwise, at `t` and at `g(t)`. It covers substitutions whose derivative
+vanishes, such as `u = xⁿ` at `x = 0`: 1.1.3.2 #83 (`u = c x`), 1.1.3.4 #9 and 1.1.3.6 #5
+(`u = xⁿ`) over ℝ and ℂ (`OSR/IntegrationRec304.lean`).
+
+`antiderivRec_open`, `antiderivRec_open1` and `antideriv_open` prove a rule whose result is an
+explicit term `E`, plus `K` times a residual integral when the rule is recursive, from pointwise
+obligations at `t`: `E` (and the residual integrand) satisfy `Ok` and are defined at `t`, and the
+integrand equals `d x E` (plus `K` times the residual integrand) there. `antiderivRec_open2`,
+`antiderivRec_lin2` and `antiderivRec_lin1` do the same for `E + K₁ I₁ + K₂ I₂`,
+`K₁ I₁ + K₂ I₂` and `K I₁`. The instances in `OSR/IntegrationRec305.lean` and
+`OSR/IntegrationRec306.lean` split each power `B ^ (k + c)` with a symbolic integer exponent
+into `B ^ (k + c₀) * B ^ (c - c₀)`, where `c₀` is the least offset of `k` on `B` (`zsplit`,
+valid when `B ≠ 0` or `k + c₀ ≥ 0`), so that the value identity becomes a rational-function
+identity in `B ^ (k + c₀)`; it is closed by `field_simp` and `ring1`, or by `linear_combination`
+with a coefficient computed offline when an equality condition of the rule is needed (for
+instance `c d² − b d e + a e² = 0` in 1.2.1.2 #41). They prove 1.1.1.3 #24, #26, #28,
+1.1.1.4 #4, #8, #10, #12, 1.2.1.2 #41, #42, #59, #69, #77, 1.2.1.3 #61 and 6.7.6 #1, #2, #16,
+#17 over ℝ and ℂ, and 1.2.1.2 #76, 5.3.4 #23, #24, #45, #46, #47, #48, #65, #66 and 6.7.8 #49,
+#50 over ℝ. With the real square root unfolded (`Real.sqrt_eq_zero'`), the same generator proves
+1.1.1.7 #12, 1.1.3.5 #13, 1.2.1.6 #26, #29, 1.3.3 #27, 4.1.2.1 #19, 4.1.2.3 #14 and 4.1.6 #34
+over ℝ (`OSR/IntegrationRec307.lean`), 5.3.7 #17, #18 and #21 over ℝ
+(`OSR/IntegrationRec308.lean`), and 1.3.3 #28 over ℝ (`OSR/IntegrationRec309.lean`).
+`SymDeriv.d` also differentiates `sec`, `csc`, `cot`, `tanh`, `sech` and `csch` over ℝ (each the
+reciprocal or quotient of `sin`, `cos`, `sinh`, `cosh`; `Calc.fnOk` holds where the divisor is
+nonzero). The generator splits the case where a base raised to a symbolic power vanishes
+(`zero_zpow_eq`) and derives parameters that cannot vanish from the rule's equality and
+nonzero conditions. `OSR/IntegrationRec310.lean` proves 1.1.1.3 #25, #27 and #30 over ℝ and ℂ,
+and 4.1.7 #10 and 5.3.4 #144 over ℝ.
+
+`SymDeriv.mem_Ioo_of_eventually_mul` turns an argument `c x` (`c ≠ 0`) that stays in `[-1, 1]` on a
+neighbourhood into the strict bound `-1 < c t < 1` that `arcsin` and `arccos` need, and
+`Calc.complex` now differentiates the principal complex arctangent off its cuts
+(`OSR/ComplexArctan.lean`: `z.re ≠ 0 ∨ -1 < z.im < 1`). `OSR/RecLin.lean` proves results that are
+constant combinations of residual integrals from the eventual definedness of the residual
+integrands alone, which holds on the arctangent cuts too. With them, `OSR/IntegrationRec311.lean`
+to `OSR/IntegrationRec316.lean` add complex proofs to rules already proved over ℝ: 5.3.4 #45,
+#107, 6.1.1.2 #19, #20, 4.1.7 #10, 1.2.1.2 #76, 6.7.7 #1, #2, #3, #4, #7 and #33.
+`OSR/IntegrationRec317.lean` to `OSR/IntegrationRec320.lean` prove 1.3.3 #36, 1.2.1.3 #32,
+1.2.1.4 #70, #74, #90, #91, 1.2.1.5 #16, #17, 1.2.1.7 #27, #28, 1.2.2.3 #39, #40 and 1.2.2.4 #69,
+#70 over ℝ (strict positivity of square-root arguments from the neighbourhood, Euler's identity
+`t (tⁿ)' = n tⁿ` instead of dividing by `t`) and 1.2.3.5 #3, #6, #7, #8, #9 over ℝ and ℂ;
+`OSR/IntegrationRec321.lean` proves 5.1.1 #3, #4, 5.3.5 #7, 4.5.2.1 #28 and 4.7.6 #8, #18, #20
+over ℝ. These proofs use the integer-exponent fragment of `Defined`: under rational powers some
+of the rules would need further domain guards.
+
+The modules under `OSR/Handoff/` are hand-written proofs of rules the generator does not reach,
+checked against the exact statements `X.Holds .real` and `X.Holds .complex` with the standard
+axioms only (case splits on exponent signs with the base kept nonzero by the integrand's
+definedness, Euler's identity `t (tⁿ)' = n tⁿ`, strict positivity of square-root arguments from
+the neighbourhood, residual-only results through `OSR/RecLin.lean`). They prove 1.1.3.7 #16, #17; 1.1.3.8 #18, #19; 1.2.3.6 #3, #4; 4.1.2.2 #16, #28, #46; 4.1.3.1 #9; 4.1.4.2 #29, #30 over ℝ
+and ℂ, and 1.1.1.7 #14; 1.1.3.3 #9; 1.1.3.5 #3, #6, #7, #8, #29; 1.1.3.6 #10, #11, #14, #15, #25; 1.2.3.2 #13, #16; 1.2.3.3 #17, #18, #26; 1.2.3.4 #31, #32, #35, #36, #37, #39; 4.1.10 #16, #19, #20, #21, #29, #30; 4.1.11 #13, #14; 4.1.12 #25, #51, #52; 4.1.2.1 #29, #30, #59; 4.1.2.2 #23, #33, #45; 4.1.3.1 #6, #24, #34; 4.1.4.2 #11, #12, #13, #14, #17, #18, #19, #20, #31; 4.1.5 #23, #24, #29, #30, #33, #34, #35, #36; 4.1.6 #2; 4.3.10 #5 over ℝ, and add the complex proof of 1.2.1.3 #32.
