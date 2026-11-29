@@ -129,7 +129,7 @@ trinomial as `(d + e x) (a/d + c x/e)`), and 1.2.1.3 #19 with `e^p ≠ 0`.
 
 `OSR/IntegrationNum1.lean` distributed strengthened variants before their
 proofs (Specification V1-R-005e): both domains unproved, and a `numerical:`
-finding recording the evidence. The catalogue currently retains 270 unproved entries.
+finding recording the evidence. The catalogue currently retains 196 unproved entries.
 Each candidate was checked over ℝ
 by central differences, each residual integral replaced by a function whose
 derivative is the residual integrand at the point, on assignments where each
@@ -467,6 +467,13 @@ to `OSR/IntegrationRec316.lean` add complex proofs to rules already proved over 
 `OSR/IntegrationRec321.lean` proves 5.1.1 #3, #4, 5.3.5 #7, 4.5.2.1 #28 and 4.7.6 #8, #18, #20
 over ℝ. These proofs use the integer-exponent fragment of `Defined`: under rational powers some
 of the rules would need further domain guards.
+
+The modules under `OSR/Handoff/` are hand-written proofs of rules the generator does not reach,
+checked against the exact statements `X.Holds .real` and `X.Holds .complex` with the standard
+axioms only (case splits on exponent signs with the base kept nonzero by the integrand's
+definedness, Euler's identity `t (tⁿ)' = n tⁿ`, strict positivity of square-root arguments from
+the neighbourhood, residual-only results through `OSR/RecLin.lean`). They prove 1.1.3.7 #16, #17; 1.1.3.8 #18, #19; 1.2.3.6 #3, #4; 4.1.2.2 #16, #28, #46; 4.1.3.1 #9; 4.1.4.2 #29, #30 over ℝ
+and ℂ, and 1.1.1.7 #14; 1.1.3.3 #9; 1.1.3.5 #3, #6, #7, #8, #29; 1.1.3.6 #10, #11, #14, #15, #25; 1.2.3.2 #13, #16; 1.2.3.3 #17, #18, #26; 1.2.3.4 #31, #32, #35, #36, #37, #39; 4.1.10 #16, #19, #20, #21, #29, #30; 4.1.11 #13, #14; 4.1.12 #25, #51, #52; 4.1.2.1 #29, #30, #59; 4.1.2.2 #23, #33, #45; 4.1.3.1 #6, #24, #34; 4.1.4.2 #11, #12, #13, #14, #17, #18, #19, #20, #31; 4.1.5 #23, #24, #29, #30, #33, #34, #35, #36; 4.1.6 #2; 4.3.10 #5 over ℝ, and add the complex proof of 1.2.1.3 #32.
 `OSR/IntegrationRec205.lean` and `OSR/IntegrationRec206.lean` prove the
 recursive rules 1.1.3.4 #28 and #29, respectively, including their residual
 integrands and definedness conditions. Both complex proofs are exported as

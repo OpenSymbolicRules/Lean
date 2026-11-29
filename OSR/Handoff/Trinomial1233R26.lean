@@ -1,0 +1,84 @@
+import OSR.Handoff.TrinomialSupport
+open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.TrinomialProofs Filter Topology
+namespace OSR.TrinomialProofs
+
+local macro "exponentCast" : tactic =>
+  `(tactic| first | ring1 | (push_cast; ring1))
+local macro "domainConjunct" : tactic =>
+  `(tactic| first | assumption | omega | (apply Or.inr; omega) | (apply Or.inl; assumption))
+local macro "nonzeroExponent" : tactic =>
+  `(tactic| first | omega | (intro h; subst_vars; simp_all))
+
+set_option maxHeartbeats 1600000 in
+theorem rubi1233r26Nondeg_real : rubi1233r26Nondeg.Holds .real := by
+  show AntiderivRecHolds Interp.real "x" rubi1233r26Nondeg.conditions rubi1233r26Nondeg.body rubi1233r26Nondeg.result rubi1233r26Nondeg.integrals
+  refine antiderivRec_open Calc.real _ (explicitPart rubi1233r26Nondeg.result) (rubi1233r26Nondeg.integrals.head!.2)
+    (coefficient rubi1233r26Nondeg.result) (by decide) (by decide) (by decide) ?_
+  intro env hcs t hF
+  rcases hn : Interp.real.toInt? (env "n") with _ | n
+  · have h := hF.self_of_nhds
+    simp [rubi1233r26Nondeg, Defined, eval, hn] at h
+  have en := (Interp.real.toInt?_eq _ _).mp hn
+  rcases hp : Interp.real.toInt? (env "p") with _ | p
+  · have h := hF.self_of_nhds
+    simp [rubi1233r26Nondeg, Defined, eval, hp] at h
+  have ep := (Interp.real.toInt?_eq _ _).mp hp
+  have hrel := hcs (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi1233r26Nondeg])
+  simp [Cond.Holds, Defined, eval] at hrel
+  have hn2 : Interp.real.toInt? (env "n2") = some (2*n) :=
+    (Interp.real.toInt?_eq _ _).mpr (by rw [hrel,en]; exponentCast)
+  have hx0 : Interp.real.toInt? (env "p" + (1)) = some (p + 1) :=
+    (Interp.real.toInt?_eq _ _).mpr (by simp only [ep]; exponentCast)
+  have hx1 : Interp.real.toInt? ((2) * env "n") = some (2*n) :=
+    (Interp.real.toInt?_eq _ _).mpr (by simp only [en]; exponentCast)
+  have hx2 : Interp.real.toInt? (env "n" + (-1)) = some (n - 1) :=
+    (Interp.real.toInt?_eq _ _).mpr (by simp only [en]; exponentCast)
+  have hx3 : Interp.real.toInt? ((env "p" + (1)) + (-1)) = some (p) :=
+    (Interp.real.toInt?_eq _ _).mpr (by simp only [ep]; exponentCast)
+  have hx4 : Interp.real.toInt? (((2) * env "n") + (-1)) = some (2*n - 1) :=
+    (Interp.real.toInt?_eq _ _).mpr (by simp only [en]; exponentCast)
+  have guard2 := hcs (.gt (.int (-1)) (.var "p")) (by simp [rubi1233r26Nondeg])
+  simp [Cond.Holds, Defined, eval, Interp.real, ep] at guard2
+  have bound2 : p < (-1) := by exact_mod_cast guard2
+  have guard3 := hcs (.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int 0)) (by simp [rubi1233r26Nondeg])
+  simp [Cond.Holds, Defined, eval] at guard3
+  have hdom := hF.self_of_nhds
+  trinomialSimp [rubi1233r26Nondeg, Defined, eval, hn, hp, hn2, hx0, hx1, hx2, hx3, hx4, doublePow] at hdom
+  have htime : (n < 0 → t ≠ 0) := by clear * - hdom; tauto
+  have htimeOk : t ≠ 0 ∨ 0 ≤ n := by by_cases h : n < 0; exact Or.inl (htime h); exact Or.inr (by omega)
+  have hpoly : p < 0 → (env "a" + env "b"*t^n + env "c"*(t^n)^2) ≠ 0 := by clear * - hdom; tauto
+  have hpolyOk : (env "a" + env "b"*t^n + env "c"*(t^n)^2) ≠ 0 ∨ 0 ≤ p := by by_cases h : p < 0; exact Or.inl (hpoly h); exact Or.inr (by omega)
+  have htDouble : 2*n < 0 → t ≠ 0 := fun _ => htime (by omega)
+  have hnextQ : p+1 < 0 → (env "a" + env "b"*t^n + env "c"*(t^n)^2) ≠ 0 := fun _ => hpoly (by omega)
+  have hnextQOk : (env "a" + env "b"*t^n + env "c"*(t^n)^2) ≠ 0 ∨ 0 ≤ p+1 := hpolyOk.imp_right (by omega)
+  have htDoubleOk : t ≠ 0 ∨ 0 ≤ 2*n := htimeOk.imp_right (by omega)
+  clear hF hcs
+  repeat' casesm* _ ∧ _
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · trinomialSimp [rubi1233r26Nondeg, Defined, explicitPart, coefficient, eval, Expr.varList, hn, hp, hn2, hx0, hx1, hx2, hx3, hx4, doublePow]
+    all_goals repeat' apply And.intro
+    all_goals domainConjunct
+  · trinomialSimp [rubi1233r26Nondeg, Ok, explicitPart, coefficient, eval, Expr.varList, hn, hp, hn2, hx0, hx1, hx2, hx3, hx4, doublePow]
+    all_goals repeat' apply And.intro
+    all_goals domainConjunct
+  · trinomialSimp [rubi1233r26Nondeg, Defined, explicitPart, coefficient, eval, Expr.varList, hn, hp, hn2, hx0, hx1, hx2, hx3, hx4, doublePow]
+    all_goals repeat' apply And.intro
+    all_goals domainConjunct
+  · trinomialSimp [rubi1233r26Nondeg, Ok, explicitPart, coefficient, eval, Expr.varList, hn, hp, hn2, hx0, hx1, hx2, hx3, hx4, doublePow]
+    all_goals repeat' apply And.intro
+    all_goals domainConjunct
+  · trinomialSimp [rubi1233r26Nondeg, Defined, explicitPart, coefficient, eval, Expr.varList, hn, hp, hn2, hx0, hx1, hx2, hx3, hx4, doublePow]
+    all_goals repeat' apply And.intro
+    all_goals domainConjunct
+  · trinomialSimp [rubi1233r26Nondeg, explicitPart, coefficient, eval, d, hn, hp, hn2, hx0, hx1, hx2, hx3, hx4, doublePow]
+    rw [zsucc _ p hpolyOk]
+    rw [doublePred]
+    generalize (env "a" + env "b"*t^n + env "c"*(t^n)^2)^p = P
+    have hnonzero : n ≠ 0 := by nonzeroExponent
+    rw [← predMul _ n hnonzero htime]
+    have hDelta : env "b"^2 + -(4*env "a"*env "c") ≠ 0 := by assumption
+    field_simp
+    ring_nf at hDelta ⊢
+    field_simp (disch := first | assumption | (intro h; apply hDelta; linear_combination h))
+    ring1
+end OSR.TrinomialProofs

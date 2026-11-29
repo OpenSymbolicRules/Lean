@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Prove 74 more strengthened Integration variants with hand-written proofs
+  (OSR/Handoff/, 12 of them over ℂ as well) and add the complex proof of
+  1.2.1.3 #32: algebraic families 1.1.1.7–1.2.3.6 and trigonometric
+  families 4.1.1–4.3.10.
 - Prove 26 more strengthened Integration variants (5 of them over ℂ as
   well) and add complex proofs to 12 rules already proved over ℝ:
   strict `arcsin`/`arccos` bounds from a neighbourhood
