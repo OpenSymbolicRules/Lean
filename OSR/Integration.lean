@@ -1,5 +1,6 @@
 import OSR.IntegrationBounds
 import OSR.IntegrationRecovered
+import OSR.IntegrationLp36
 import OSR.Calculus
 import OSR.IntegrationCandidate
 import OSR.IntegrationAcosh
@@ -26419,7 +26420,7 @@ theorem catalogPart29_wellFormed : ∀ e ∈ catalogPart29,
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- The rules with a proof or a counterexample, in v0.1 file order. -/
-def catalogVerified : List CEntry :=
+def catalogVerifiedBase : List CEntry :=
   (catalogPart1 ++ catalogPart2 ++ catalogPart3 ++ catalogPart4 ++ catalogPart5 ++ catalogPart6 ++ catalogPart7 ++ catalogPart8 ++ catalogPart9 ++ catalogPart10 ++ catalogPart11 ++ catalogPart12 ++ catalogPart13 ++ catalogPart14 ++ catalogPart15 ++ catalogPart16 ++ catalogPart17 ++ catalogPart18 ++ catalogPart19 ++ catalogPart20 ++ catalogPart21 ++ catalogPart22 ++ catalogPart23 ++ catalogPart24 ++ catalogPart25 ++ catalogPart26 ++ catalogPart27 ++ catalogPart28 ++ catalogPart29).filter (fun e => !IntegrationBounds.replaced.contains e.rule.id)
 
 /-- Strengthened variants of `OSR.IntegrationNum1` proved in later modules and catalogued in
@@ -27260,14 +27261,60 @@ def boundsEntries : List CEntry := IntegrationBounds.entries.map boundsEntry
 
 /-- The Integration catalogue: the verified rules, then the strengthened variants checked
 numerically (`OSR.IntegrationNum1`), unproved. -/
-def catalog : List CEntry :=
-  catalogVerified ++ pendingEntries ++
+def catalogBase : List CEntry :=
+  catalogVerifiedBase ++ pendingEntries ++
     IntegrationRecovered.entries.filter (fun e => !IntegrationBounds.replaced.contains e.rule.id) ++
     boundsEntries
 
+/-- A source finding that describes the rule (transcription, independence, matching, ...)
+rather than the verification status of the source rule. -/
+def descriptiveFinding (f : String) : Bool :=
+  !(f.startsWith "counterexample:" || f.startsWith "complex: not proved" ||
+    f.startsWith "complex: unproved" || f.startsWith "strengthened:" ||
+    f.startsWith "domain:" || f.startsWith "numerical:" ||
+    f == "The source conditions are transcribed. A derivative proof or a counterexample is pending.")
+
+/-- A strengthened variant carries the descriptive findings of its source rule. -/
+def inheritFindings (base : List CEntry) (v : CEntry) : CEntry :=
+  match base.find? (·.rule.id ++ "_nondegenerate" == v.rule.id) with
+  | none => v
+  | some o => { v with findings := v.findings ++ o.findings.filter descriptiveFinding }
+
+theorem inheritFindings_rule (base : List CEntry) (v : CEntry) :
+    (inheritFindings base v).rule = v.rule := by
+  unfold inheritFindings; split <;> rfl
+
+/-- Strengthened variants whose catalogue entry was written without the source findings. -/
+def inheritingVariantIds : List String :=
+  ["integration.rubi_6_1_12_r35_nondegenerate", "integration.rubi_6_1_12_r36_nondegenerate",
+   "integration.rubi_6_1_12_r43_nondegenerate", "integration.rubi_6_1_12_r44_nondegenerate",
+   "integration.rubi_6_1_12_r67_nondegenerate", "integration.rubi_6_1_12_r68_nondegenerate"]
+
+/-- A verified entry with its later evidence (lot lp36) and inherited source findings. -/
+def laterEntry (e : CEntry) : CEntry :=
+  IntegrationLp36.apply
+    (if inheritingVariantIds.contains e.rule.id then inheritFindings catalogBase e else e)
+
+theorem laterEntry_rule (e : CEntry) : (laterEntry e).rule = e.rule := by
+  unfold laterEntry; rw [IntegrationLp36.apply_rule]; split
+  · exact inheritFindings_rule _ _
+  · rfl
+
+/-- The verified rules with the evidence of lot lp36 (`OSR.IntegrationLp36`) and its new
+strengthened variants. -/
+def catalogVerified : List CEntry :=
+  catalogVerifiedBase.map laterEntry ++ IntegrationLp36.variants.map (inheritFindings catalogBase)
+
+/-- The Integration catalogue with the later evidence applied to every part. -/
+def catalog : List CEntry :=
+  catalogVerified ++
+    (pendingEntries ++
+      IntegrationRecovered.entries.filter (fun e => !IntegrationBounds.replaced.contains e.rule.id) ++
+      boundsEntries).map IntegrationLp36.apply
+
 /-- Every catalogue rule is well formed: recursive rules (with or without
 substitutions) by `recOk`, the others by `wellFormed`. -/
-theorem catalog_wellFormed : ∀ e ∈ catalog,
+theorem catalogBase_wellFormed : ∀ e ∈ catalogBase,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   rcases List.mem_append.mp he with he | h
@@ -27310,5 +27357,29 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
   · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
     rw [boundsEntry_rule]
     exact IntegrationBounds.entries_wellFormed e0 h0
+
+/-- Every catalogue rule is well formed (`catalogBase_wellFormed`; the overlay keeps rules). -/
+theorem catalog_wellFormed : ∀ e ∈ catalog,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  rcases List.mem_append.mp he with h | h
+  · rcases List.mem_append.mp h with h | h
+    · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
+      rw [laterEntry_rule]
+      exact catalogBase_wellFormed e0 (List.mem_append_left _ (List.mem_append_left _ (List.mem_append_left _ h0)))
+    · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
+      rw [inheritFindings_rule]
+      exact IntegrationLp36.variants_wellFormed e0 h0
+  · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
+    rw [IntegrationLp36.apply_rule]
+    apply catalogBase_wellFormed e0
+    show e0 ∈ catalogVerifiedBase ++ pendingEntries ++
+      IntegrationRecovered.entries.filter (fun e => !IntegrationBounds.replaced.contains e.rule.id) ++
+      boundsEntries
+    rcases List.mem_append.mp h0 with h1 | h1
+    · rcases List.mem_append.mp h1 with h2 | h2
+      · exact List.mem_append_left _ (List.mem_append_left _ (List.mem_append_right _ h2))
+      · exact List.mem_append_left _ (List.mem_append_right _ h2)
+    · exact List.mem_append_right _ h1
 
 end OSR.Integration

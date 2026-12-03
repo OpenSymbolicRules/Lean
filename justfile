@@ -417,6 +417,40 @@ check:
 	lake env leanchecker OSR.Handoff.HyperbolicRepairSolve
 	lake env leanchecker OSR.Handoff.HyperbolicNonzeroB
 	lake env leanchecker OSR.Handoff.HyperbolicVariants
+	lake env leanchecker OSR.Handoff.SourceComplexWitness
+	lake env leanchecker OSR.Handoff.SourceWitness
+	lake env leanchecker OSR.Handoff.SourceLinear
+	lake env leanchecker OSR.Handoff.BoundsBX
+	lake env leanchecker OSR.Handoff.ComplexSourcesA
+	lake env leanchecker OSR.Handoff.ComplexSourcesB
+	lake env leanchecker OSR.Handoff.ComplexSourcesC
+	lake env leanchecker OSR.Handoff.ComplexSourcesD
+	lake env leanchecker OSR.Handoff.ComplexSourcesE
+	lake env leanchecker OSR.Handoff.RealSourcesA
+	lake env leanchecker OSR.Handoff.RealSourcesB
+	lake env leanchecker OSR.Handoff.RealSourcesC
+	lake env leanchecker OSR.Handoff.RealSourcesD
+	lake env leanchecker OSR.Handoff.SourceAngleFraction
+	lake env leanchecker OSR.Handoff.SourceArc
+	lake env leanchecker OSR.Handoff.SourceComplexHyperbolic
+	lake env leanchecker OSR.Handoff.SourceCosecant
+	lake env leanchecker OSR.Handoff.SourceCoshCut
+	lake env leanchecker OSR.Handoff.SourceHyperbolicCut
+	lake env leanchecker OSR.Handoff.SourceCutSpecialisation
+	lake env leanchecker OSR.Handoff.SourceDoubleAngles
+	lake env leanchecker OSR.Handoff.SourceHyperbolic
+	lake env leanchecker OSR.Handoff.SourceHyperbolicPoles
+	lake env leanchecker OSR.Handoff.SourceIdentities
+	lake env leanchecker OSR.Handoff.SourceIsotropic
+	lake env leanchecker OSR.Handoff.SourceLinearBatch
+	lake env leanchecker OSR.Handoff.SourceLogCut
+	lake env leanchecker OSR.Handoff.SourceLogProjection
+	lake env leanchecker OSR.Handoff.SourceNestedPower
+	lake env leanchecker OSR.Handoff.SourcePartialFractions
+	lake env leanchecker OSR.Handoff.SourceQuartic
+	lake env leanchecker OSR.Handoff.SourceTanPowers
+	lake env leanchecker OSR.Handoff.SourceTrigQuotient
+	lake env leanchecker OSR.IntegrationLp36
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

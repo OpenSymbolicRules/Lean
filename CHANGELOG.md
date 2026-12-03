@@ -7,12 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Strengthened variants of 6.1.12 #35, #36, #43, #44, #67 and #68 now carry
+  the descriptive findings of their source rules (independence of `m`, `n`,
+  `p`), as v1 faithfulness requires.
+
 ### Removed
 - Drop the audit-only modules of `OSR/Handoff/` (they restate checked theorems
   and no catalogue entry cites them) and the refutations of the three
   strengthened variants corrected in this release.
 
 ### Added
+- Add later evidence to existing Integration entries (OSR/IntegrationLp36):
+  24 proofs (22 over ℝ, 2 over ℂ) and 252 counterexamples (61 over ℝ, 191 over
+  ℂ), including the refutation over ℝ of RUBI 4.1.12 #83, #84, 1.1.4.1 #11,
+  4.5.1.2 #80 and 4.1.2.2 #3; and 15 strengthened variants appending
+  conditions to refuted source rules (4 proved over ℝ and ℂ, 8 over ℝ only,
+  3 over ℂ only).
 - Correct and prove seven strengthened variants that were false as
   distributed (4.1.12 #33, 4.1.2.1 #90, 4.1.2.2 #38, 4.1.2.3 #8, 4.1.3.1 #5,
   4.5.2.1 #24, 4.5.2.2 #20: one appended condition each,

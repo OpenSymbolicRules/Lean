@@ -89,3 +89,23 @@ over ℝ; 6.1.12 #35, #36, #43, #44, #67 and #68 are refuted over ℝ (at `b = 0
 negative power of zero; their strengthened variants appending `b ≠ 0` are proved, and each fails
 without it) and 3.1.5 #27 and 3.2.2 #5 over ℂ (`OSR/Handoff/BoundsHyperbolic*.lean`,
 `OSR/Handoff/OriginalLogRefutations.lean`).
+
+## Later evidence on catalogue entries (lot lp36)
+
+Some proofs and counterexamples are established after the entry they concern, for source rules
+defined in `OSR/Integration.lean`, `OSR/IntegrationRecovered.lean` or `OSR/IntegrationBounds.lean`.
+`OSR/IntegrationLp36.lean` records them as an evidence table: `IntegrationLp36.apply` appends the
+cited theorems to the entry's proofs or counterexamples, removes the adjudicated domain from
+`unproved`, drops the findings that only said this domain was open, and appends one finding per
+theorem. It never changes the rule (`IntegrationLp36.apply_rule`), so well-formedness carries over
+(`Integration.catalog_wellFormed`). The catalogue applies it to every part.
+
+This lot adds 24 proofs (22 over ℝ, 2 over ℂ) and 252 counterexamples (61 over ℝ, 191 over ℂ) to
+existing entries, among them the refutation over ℝ of RUBI 4.1.12 #83, #84, 1.1.4.1 #11, 4.5.1.2
+#80 and 4.1.2.2 #3 (the guards admit a zero denominator of the result, `OSR/Handoff/BoundsBX.lean`).
+Over ℂ the three of them with order conditions stay unsupported: the pinned registry gives no
+complex interpretation of `relation1#gt`. It also adds 15 strengthened variants that append
+conditions to refuted source rules (`IntegrationLp36.variants`): four proved over ℝ and ℂ, eight
+over ℝ only and three over ℂ only. A strengthened variant carries the descriptive findings of its
+source rule (independence, transcription, matching; `Integration.inheritFindings`), as do the six
+6.1.12 variants of the previous lot.
