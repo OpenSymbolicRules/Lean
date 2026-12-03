@@ -7,7 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- Drop the audit-only modules of `OSR/Handoff/` (they restate checked theorems
+  and no catalogue entry cites them) and the refutations of the three
+  strengthened variants corrected in this release.
+
 ### Added
+- Correct and prove seven strengthened variants that were false as
+  distributed (4.1.12 #33, 4.1.2.1 #90, 4.1.2.2 #38, 4.1.2.3 #8, 4.1.3.1 #5,
+  4.5.2.1 #24, 4.5.2.2 #20: one appended condition each,
+  OSR/IntegrationRec322); prove RUBI 6.1.12 #37 and #38 over ℝ and refute
+  6.1.12 #35, #36, #43, #44, #67, #68 over ℝ (their strengthened variants
+  appending `b ≠ 0` are proved) and 3.1.5 #27, 3.2.2 #5 over ℂ.
 - Prove 169 more strengthened Integration variants with hand-written proofs
   (OSR/Handoff/, 16 of them over ℂ as well) in sections 1 to 7, including the
   real derivatives of `arsinh`, `arcosh`, `artanh`, `coth` and `|x|`; three

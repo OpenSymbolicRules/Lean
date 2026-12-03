@@ -184,7 +184,6 @@ check:
 	lake env leanchecker OSR.Handoff.Trig4121R29
 	lake env leanchecker OSR.Handoff.Trig4121R30
 	lake env leanchecker OSR.Handoff.Trig4121R59
-	lake env leanchecker OSR.Handoff.Trig4123R8
 	lake env leanchecker OSR.Handoff.Trig4131Fields
 	lake env leanchecker OSR.Handoff.Trig4131R24
 	lake env leanchecker OSR.Handoff.Trig4131R34
@@ -225,7 +224,6 @@ check:
 	lake env leanchecker OSR.Handoff.CalculusLogCut
 	lake env leanchecker OSR.Handoff.NextMiscWitnesses
 	lake env leanchecker OSR.Handoff.NextRadicalFactor
-	lake env leanchecker OSR.Handoff.NextRadicalRefutations
 	lake env leanchecker OSR.Handoff.NextSecArtanh
 	lake env leanchecker OSR.Handoff.NextOosSupport
 	lake env leanchecker OSR.Handoff.NextCscRescale
@@ -319,14 +317,12 @@ check:
 	lake env leanchecker OSR.Handoff.NextInv533R10
 	lake env leanchecker OSR.Handoff.NextInv535R8
 	lake env leanchecker OSR.Handoff.NextInv536R60
-	lake env leanchecker OSR.Handoff.NextIntegrationAudit
 	lake env leanchecker OSR.Handoff.ReauthRealDerivatives
 	lake env leanchecker OSR.Handoff.Next2Rubi676Support
 	lake env leanchecker OSR.Handoff.Next2Rubi676Basic
 	lake env leanchecker OSR.Handoff.Next2Rubi676Affine
 	lake env leanchecker OSR.Handoff.Next2Rubi676Witness
 	lake env leanchecker OSR.Handoff.Next2Rubi676Negative
-	lake env leanchecker OSR.Handoff.Next2Rubi676Audit
 	lake env leanchecker OSR.Handoff.Next2HyperProposals
 	lake env leanchecker OSR.Handoff.Next2HyperExport
 	lake env leanchecker OSR.Handoff.Next2HyperWitness
@@ -344,7 +340,6 @@ check:
 	lake env leanchecker OSR.Handoff.Next2AngleWitness
 	lake env leanchecker OSR.Handoff.Next2PriorSamples
 	lake env leanchecker OSR.Handoff.Next2Rubi712R5
-	lake env leanchecker OSR.Handoff.Next2IntegrationAudit
 	lake env leanchecker OSR.Handoff.FinalSubst
 	lake env leanchecker OSR.Handoff.Final322Counter
 	lake env leanchecker OSR.Handoff.Final322Mobius
@@ -357,16 +352,11 @@ check:
 	lake env leanchecker OSR.Handoff.Final322LateR7
 	lake env leanchecker OSR.Handoff.Final322LateR8
 	lake env leanchecker OSR.Handoff.FinalTrigPowersWitness
-	lake env leanchecker OSR.Handoff.Final322Audit
 	lake env leanchecker OSR.Handoff.FinalAlgSupport
 	lake env leanchecker OSR.Handoff.FinalAlgPolynomial
 	lake env leanchecker OSR.Handoff.FinalAlgQuadraticRoots
 	lake env leanchecker OSR.Handoff.FinalAlgNestedRoot
-	lake env leanchecker OSR.Handoff.FinalAlgAudit
 	lake env leanchecker OSR.Handoff.ReauthProposals
-	lake env leanchecker OSR.Handoff.FinalCarrierEmpty
-	lake env leanchecker OSR.Handoff.FinalCarrierPrincipal
-	lake env leanchecker OSR.Handoff.FinalCarrierAudit
 	lake env leanchecker OSR.Handoff.FinalCircle
 	lake env leanchecker OSR.Handoff.FinalInverseSupport
 	lake env leanchecker OSR.Handoff.FinalExp315R27
@@ -389,7 +379,6 @@ check:
 	lake env leanchecker OSR.Handoff.FinalInverseRational
 	lake env leanchecker OSR.Handoff.FinalInverseScale
 	lake env leanchecker OSR.Handoff.FinalInverseScale724
-	lake env leanchecker OSR.Handoff.FinalInverseAudit
 	lake env leanchecker OSR.Handoff.FinalLogDen
 	lake env leanchecker OSR.Handoff.FinalLogNum
 	lake env leanchecker OSR.Handoff.FinalLogPowers
@@ -398,11 +387,9 @@ check:
 	lake env leanchecker OSR.Handoff.FinalExamples
 	lake env leanchecker OSR.Handoff.FinalRadicalWitness
 	lake env leanchecker OSR.Handoff.FinalScaledAngleWitness
-	lake env leanchecker OSR.Handoff.FinalMissingExamples
 	lake env leanchecker OSR.Handoff.FinalMobius
 	lake env leanchecker OSR.Handoff.FinalPending
 	lake env leanchecker OSR.Handoff.FinalRadicalDomain
-	lake env leanchecker OSR.Handoff.FinalRadicalAudit
 	lake env leanchecker OSR.Handoff.FinalReciprocalPower
 	lake env leanchecker OSR.Handoff.FinalScaledAngleCot
 	lake env leanchecker OSR.Handoff.FinalScaledAngleTan
@@ -414,7 +401,22 @@ check:
 	lake env leanchecker OSR.Handoff.FinalTrigPowers4103R2
 	lake env leanchecker OSR.Handoff.FinalTrigPowers4312R21
 	lake env leanchecker OSR.Handoff.FinalTrigPowers4513R3
-	lake env leanchecker OSR.Handoff.FinalIntegrationAudit
+	lake env leanchecker OSR.Handoff.BoundsHyperbolic
+	lake env leanchecker OSR.Handoff.BoundsHyperbolicDeriv
+	lake env leanchecker OSR.Handoff.BoundsHyperbolicPositive
+	lake env leanchecker OSR.Handoff.OriginalLogRefutations
+	lake env leanchecker OSR.Handoff.Reauth4131Complex
+	lake env leanchecker OSR.Handoff.Reauth4131Real
+	lake env leanchecker OSR.Handoff.ReauthRadicals
+	lake env leanchecker OSR.Handoff.ReauthSinRadical
+	lake env leanchecker OSR.Handoff.ReauthTrig4112
+	lake env leanchecker OSR.Handoff.ReauthTrig4121
+	lake env leanchecker OSR.Handoff.ReauthTrig4122R38
+	lake env leanchecker OSR.IntegrationRec322
+	lake env leanchecker OSR.Handoff.HyperbolicRepairDeriv
+	lake env leanchecker OSR.Handoff.HyperbolicRepairSolve
+	lake env leanchecker OSR.Handoff.HyperbolicNonzeroB
+	lake env leanchecker OSR.Handoff.HyperbolicVariants
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

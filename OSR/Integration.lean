@@ -274,11 +274,26 @@ import OSR.IntegrationRec52
 import OSR.IntegrationRec51
 import OSR.IntegrationRec50
 import OSR.IntegrationRec49
+import OSR.Handoff.BoundsHyperbolic
+import OSR.Handoff.BoundsHyperbolicDeriv
+import OSR.Handoff.BoundsHyperbolicPositive
+import OSR.Handoff.OriginalLogRefutations
+import OSR.Handoff.Reauth4131Complex
+import OSR.Handoff.Reauth4131Real
+import OSR.Handoff.ReauthRadicals
+import OSR.Handoff.ReauthSinRadical
+import OSR.Handoff.ReauthTrig4112
+import OSR.Handoff.ReauthTrig4121
+import OSR.Handoff.ReauthTrig4122R38
+import OSR.IntegrationRec322
+import OSR.Handoff.HyperbolicRepairDeriv
+import OSR.Handoff.HyperbolicRepairSolve
+import OSR.Handoff.HyperbolicNonzeroB
+import OSR.Handoff.HyperbolicVariants
 import OSR.Handoff.NextMiscVacuous
 import OSR.Handoff.CalculusLogCut
 import OSR.Handoff.NextMiscWitnesses
 import OSR.Handoff.NextRadicalFactor
-import OSR.Handoff.NextRadicalRefutations
 import OSR.Handoff.NextSecArtanh
 import OSR.Handoff.NextOosSupport
 import OSR.Handoff.NextCscRescale
@@ -372,14 +387,12 @@ import OSR.Handoff.NextInv532R16
 import OSR.Handoff.NextInv533R10
 import OSR.Handoff.NextInv535R8
 import OSR.Handoff.NextInv536R60
-import OSR.Handoff.NextIntegrationAudit
 import OSR.Handoff.ReauthRealDerivatives
 import OSR.Handoff.Next2Rubi676Support
 import OSR.Handoff.Next2Rubi676Basic
 import OSR.Handoff.Next2Rubi676Affine
 import OSR.Handoff.Next2Rubi676Witness
 import OSR.Handoff.Next2Rubi676Negative
-import OSR.Handoff.Next2Rubi676Audit
 import OSR.Handoff.Next2HyperProposals
 import OSR.Handoff.Next2HyperExport
 import OSR.Handoff.Next2HyperWitness
@@ -397,7 +410,6 @@ import OSR.Handoff.Next2TanhPowerWitness
 import OSR.Handoff.Next2AngleWitness
 import OSR.Handoff.Next2PriorSamples
 import OSR.Handoff.Next2Rubi712R5
-import OSR.Handoff.Next2IntegrationAudit
 import OSR.Handoff.FinalSubst
 import OSR.Handoff.Final322Counter
 import OSR.Handoff.Final322Mobius
@@ -410,16 +422,11 @@ import OSR.Handoff.Final322LateAlgebra
 import OSR.Handoff.Final322LateR7
 import OSR.Handoff.Final322LateR8
 import OSR.Handoff.FinalTrigPowersWitness
-import OSR.Handoff.Final322Audit
 import OSR.Handoff.FinalAlgSupport
 import OSR.Handoff.FinalAlgPolynomial
 import OSR.Handoff.FinalAlgQuadraticRoots
 import OSR.Handoff.FinalAlgNestedRoot
-import OSR.Handoff.FinalAlgAudit
 import OSR.Handoff.ReauthProposals
-import OSR.Handoff.FinalCarrierEmpty
-import OSR.Handoff.FinalCarrierPrincipal
-import OSR.Handoff.FinalCarrierAudit
 import OSR.Handoff.FinalCircle
 import OSR.Handoff.FinalInverseSupport
 import OSR.Handoff.FinalExp315R27
@@ -442,7 +449,6 @@ import OSR.Handoff.FinalInverseExamples
 import OSR.Handoff.FinalInverseRational
 import OSR.Handoff.FinalInverseScale
 import OSR.Handoff.FinalInverseScale724
-import OSR.Handoff.FinalInverseAudit
 import OSR.Handoff.FinalLogDen
 import OSR.Handoff.FinalLogNum
 import OSR.Handoff.FinalLogPowers
@@ -451,11 +457,9 @@ import OSR.Handoff.FinalLogRoot323
 import OSR.Handoff.FinalExamples
 import OSR.Handoff.FinalRadicalWitness
 import OSR.Handoff.FinalScaledAngleWitness
-import OSR.Handoff.FinalMissingExamples
 import OSR.Handoff.FinalMobius
 import OSR.Handoff.FinalPending
 import OSR.Handoff.FinalRadicalDomain
-import OSR.Handoff.FinalRadicalAudit
 import OSR.Handoff.FinalReciprocalPower
 import OSR.Handoff.FinalScaledAngleCot
 import OSR.Handoff.FinalScaledAngleTan
@@ -467,7 +471,6 @@ import OSR.Handoff.FinalTrigPoles
 import OSR.Handoff.FinalTrigPowers4103R2
 import OSR.Handoff.FinalTrigPowers4312R21
 import OSR.Handoff.FinalTrigPowers4513R3
-import OSR.Handoff.FinalIntegrationAudit
 import OSR.Handoff.Algebraic1135r3
 import OSR.Handoff.AlgebraicRootRec
 import OSR.Handoff.AlgebraicRootSplit
@@ -499,7 +502,6 @@ import OSR.Handoff.Trig4112R52
 import OSR.Handoff.Trig4121R29
 import OSR.Handoff.Trig4121R30
 import OSR.Handoff.Trig4121R59
-import OSR.Handoff.Trig4123R8
 import OSR.Handoff.Trig4131Fields
 import OSR.Handoff.Trig4131R24
 import OSR.Handoff.Trig4131R34
@@ -16978,11 +16980,11 @@ def catalogPart18 : List CEntry := [
       recFinding,
       condFinding "EqQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]",
       optionalFinding "f., g., h., m., a., b., c., e., n. and p."] },
-  { rule := rubi315r27, ruleDecl := ``rubi315r27, proofs := [], unproved := [.complex],
-    counterexamples := [(.real, ``rubi315r27_counterexample_real)],
+  { rule := rubi315r27, ruleDecl := ``rubi315r27, proofs := [],
+    counterexamples := [(.real, ``rubi315r27_counterexample_real), (.complex, ``OSR.OriginalLogRefutations.rubi315r27_counterexample_complex)],
     findings := [
       "counterexample: at c = 1/2, d = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi315r27_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; the counterexample of the other domain was not established over ℂ.",
+      "complex: refuted (Lean theorem OSR.OriginalLogRefutations.rubi315r27_counterexample_complex).",
       recFinding,
       optionalFinding "a., b., c., n., p., d., e. and q."] },
   { rule := rubi133r9, ruleDecl := ``rubi133r9, proofs := [], unproved := [.complex],
@@ -18828,11 +18830,11 @@ def catalogPart21 : List CEntry := [
       recFinding,
       condFinding "EqQ[Add[Multiply[B, Add[1, Multiply[-1, Power[c, 2]]]], Multiply[2, A, c, d]], 0]; EqQ[Add[Multiply[2, c, C], Multiply[-1, B, d]], 0]",
       optionalFinding "A., B., C., p., a., b., d. and n."] },
-  { rule := rubi322r5, ruleDecl := ``rubi322r5, proofs := [], unproved := [.complex],
-    counterexamples := [(.real, ``rubi322r5_counterexample_real)],
+  { rule := rubi322r5, ruleDecl := ``rubi322r5, proofs := [],
+    counterexamples := [(.real, ``rubi322r5_counterexample_real), (.complex, ``OSR.OriginalLogRefutations.rubi322r5_counterexample_complex)],
     findings := [
       "counterexample: at B = 3, a = 4, d = 2, e = 4, f = 1/2, i = 4, m = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi322r5_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; the counterexample of the other domain was not established over ℂ.",
+      "complex: refuted (Lean theorem OSR.OriginalLogRefutations.rubi322r5_counterexample_complex).",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; EqQ[Add[m, q, 2], 0]",
       optionalFinding "f., g., m., h., i., q., A., B., e., a., b., c., d., n. and p."] },
@@ -26303,7 +26305,108 @@ def catalogPart29 : List CEntry := [
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[n, 0]",
-      optionalFinding "a. and n."] }
+      optionalFinding "a. and n."] },
+  { rule := rubi4112r33xNondeg, ruleDecl := ``rubi4112r33xNondeg,
+    proofs := [(.real, ``OSR.IntegrationRec322.rubi4112r33xNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*g*(a + -1*b)*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_1_2_r33, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "corrected: the variant distributed earlier was false (a Lean counterexample gives an admissible assignment where the integrand is defined on a neighbourhood but a residual integrand or the result is not); the condition appended last excludes exactly that degenerate case and the corrected variant is proved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, p, 2], 0]",
+      optionalFinding "g., e., f. and b."] },
+  { rule := rubi4122r38Nondeg, ruleDecl := ``rubi4122r38Nondeg,
+    proofs := [(.real, ``OSR.IntegrationRec322.rubi4122r38Nondeg_real), (.complex, ``OSR.IntegrationRec322.rubi4122r38Nondeg_complex)],
+    findings := [
+      "strengthened: the condition 2*b*f*g*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_2_2_r38, which stays refuted.",
+      "corrected: the variant distributed earlier was false (a Lean counterexample gives an admissible assignment where the integrand is defined on a neighbourhood but a residual integrand or the result is not); the condition appended last excludes exactly that degenerate case and the corrected variant is proved.",
+      recFinding,
+      condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, Multiply[-1, p]], 0]",
+      optionalFinding "g., e., f. and b."] },
+  { rule := rubi4121r90Nondeg, ruleDecl := ``rubi4121r90Nondeg,
+    proofs := [(.real, ``OSR.IntegrationRec322.rubi4121r90Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_2_1_r90, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "corrected: the variant distributed earlier was false (a Lean counterexample gives an admissible assignment where the integrand is defined on a neighbourhood but a residual integrand or the result is not); the condition appended last excludes exactly that degenerate case and the corrected variant is proved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
+      optionalFinding "d., e., f., n. and b."] },
+  { rule := rubi4131r5Nondeg, ruleDecl := ``rubi4131r5Nondeg,
+    proofs := [(.real, ``OSR.IntegrationRec322.rubi4131r5Nondeg_real), (.complex, ``OSR.IntegrationRec322.rubi4131r5Nondeg_complex)],
+    findings := [
+      "strengthened: the condition f*(m + n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_3_1_r5, which stays refuted.",
+      "corrected: the variant distributed earlier was false (a Lean counterexample gives an admissible assignment where the integrand is defined on a neighbourhood but a residual integrand or the result is not); the condition appended last excludes exactly that degenerate case and the corrected variant is proved.",
+      condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[Multiply[A, b, Add[m, n, 1]], Multiply[a, B, Add[m, Multiply[-1, n]]]], 0]; NeQ[m, Multiply[-1, Power[2, -1]]]",
+      optionalFinding "b., e., f., d., n., A. and B."] },
+  { rule := rubi4123r8Nondeg, ruleDecl := ``rubi4123r8Nondeg,
+    proofs := [(.real, ``OSR.IntegrationRec322.rubi4123r8Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_2_3_r8, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "corrected: the variant distributed earlier was false (a Lean counterexample gives an admissible assignment where the integrand is defined on a neighbourhood but a residual integrand or the result is not); the condition appended last excludes exactly that degenerate case and the corrected variant is proved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
+      optionalFinding "b., e., f. and d."] },
+  { rule := rubi4521r24Nondeg, ruleDecl := ``rubi4521r24Nondeg,
+    proofs := [(.real, ``OSR.IntegrationRec322.rubi4521r24Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_2_1_r24, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "corrected: the variant distributed earlier was false (a Lean counterexample gives an admissible assignment where the integrand is defined on a neighbourhood but a residual integrand or the result is not); the condition appended last excludes exactly that degenerate case and the corrected variant is proved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]",
+      optionalFinding "b., e., f. and d."] },
+  { rule := rubi4522r20Nondeg, ruleDecl := ``rubi4522r20Nondeg,
+    proofs := [(.real, ``OSR.IntegrationRec322.rubi4522r20Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_2_2_r20, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "corrected: the variant distributed earlier was false (a Lean counterexample gives an admissible assignment where the integrand is defined on a neighbourhood but a residual integrand or the result is not); the condition appended last excludes exactly that degenerate case and the corrected variant is proved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]",
+      optionalFinding "e., f., b. and d."] },
+  { rule := OSR.HyperbolicVariants.rubi6112r35Nondeg, ruleDecl := ``OSR.HyperbolicVariants.rubi6112r35Nondeg,
+    proofs := [(.real, ``OSR.HyperbolicVariants.rubi6112r35Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the source conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_12_r35, which stays refuted (at b = 0 the result has a negative power of zero).",
+      "domain: proved over ℝ only; the complex domain is unproved."] },
+  { rule := OSR.HyperbolicVariants.rubi6112r36Nondeg, ruleDecl := ``OSR.HyperbolicVariants.rubi6112r36Nondeg,
+    proofs := [(.real, ``OSR.HyperbolicVariants.rubi6112r36Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the source conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_12_r36, which stays refuted (at b = 0 the result has a negative power of zero).",
+      "domain: proved over ℝ only; the complex domain is unproved."] },
+  { rule := OSR.HyperbolicVariants.rubi6112r43Nondeg, ruleDecl := ``OSR.HyperbolicVariants.rubi6112r43Nondeg,
+    proofs := [(.real, ``OSR.HyperbolicVariants.rubi6112r43Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the source conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_12_r43, which stays refuted (at b = 0 the result has a negative power of zero).",
+      "domain: proved over ℝ only; the complex domain is unproved."] },
+  { rule := OSR.HyperbolicVariants.rubi6112r44Nondeg, ruleDecl := ``OSR.HyperbolicVariants.rubi6112r44Nondeg,
+    proofs := [(.real, ``OSR.HyperbolicVariants.rubi6112r44Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the source conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_12_r44, which stays refuted (at b = 0 the result has a negative power of zero).",
+      "domain: proved over ℝ only; the complex domain is unproved."] },
+  { rule := OSR.HyperbolicVariants.rubi6112r67Nondeg, ruleDecl := ``OSR.HyperbolicVariants.rubi6112r67Nondeg,
+    proofs := [(.real, ``OSR.HyperbolicVariants.rubi6112r67Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the source conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_12_r67, which stays refuted (at b = 0 the result has a negative power of zero).",
+      "domain: proved over ℝ only; the complex domain is unproved."] },
+  { rule := OSR.HyperbolicVariants.rubi6112r68Nondeg, ruleDecl := ``OSR.HyperbolicVariants.rubi6112r68Nondeg,
+    proofs := [(.real, ``OSR.HyperbolicVariants.rubi6112r68Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the source conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_12_r68, which stays refuted (at b = 0 the result has a negative power of zero).",
+      "domain: proved over ℝ only; the complex domain is unproved."] }
 ]
 
 theorem catalogPart29_wellFormed : ∀ e ∈ catalogPart29,
@@ -26313,7 +26416,7 @@ theorem catalogPart29_wellFormed : ∀ e ∈ catalogPart29,
   rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl <;> decide
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- The rules with a proof or a counterexample, in v0.1 file order. -/
 def catalogVerified : List CEntry :=
@@ -27098,7 +27201,15 @@ def promotedVariants : List String := [
   "integration.rubi_7_1_4_r21_nondegenerate",
   "integration.rubi_7_2_3_r18_nondegenerate",
   "integration.rubi_7_2_4_r38_nondegenerate",
-  "integration.rubi_7_2_6_r17_nondegenerate"]
+  "integration.rubi_7_2_6_r17_nondegenerate",
+  "integration.rubi_4_1_2_2_r38_nondegenerate",
+  "integration.rubi_4_1_3_1_r5_nondegenerate",
+  "integration.rubi_4_1_1_2_r33_nondegenerate",
+  "integration.rubi_4_1_2_1_r90_nondegenerate",
+  "integration.rubi_4_1_2_3_r8_nondegenerate",
+  "integration.rubi_4_5_2_1_r24_nondegenerate",
+  "integration.rubi_4_5_2_2_r20_nondegenerate",
+  ]
 
 /-- The unproved numerical candidates, excluding variants promoted to the verified catalogue. -/
 def pendingEntries : List CEntry :=
@@ -27108,12 +27219,51 @@ def pendingEntries : List CEntry :=
     e.rule.id != "integration.rubi_3_1_2_r7_nondegenerate" &&
     !promotedVariants.contains e.rule.id)
 
+/-- Proof results for `IntegrationBounds.entries` established in later modules: the rule
+definitions are unchanged, only the proof, counterexample and unproved fields are filled. -/
+def boundsEntry (e : CEntry) : CEntry :=
+  if e.rule.id == "integration.rubi_6_1_12_r37" then
+    { e with proofs := [(.real, ``OSR.BoundsHyperbolic.r37_real)], unproved := [] }
+  else if e.rule.id == "integration.rubi_6_1_12_r38" then
+    { e with proofs := [(.real, ``OSR.BoundsHyperbolic.r38_real)], unproved := [] }
+  else if e.rule.id == "integration.rubi_6_1_12_r35" then
+    { e with
+      counterexamples := [(.real, ``OSR.BoundsHyperbolic.r35_counterexample_real)], unproved := [],
+      findings := e.findings ++ ["counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r35_counterexample_real)."] }
+  else if e.rule.id == "integration.rubi_6_1_12_r36" then
+    { e with
+      counterexamples := [(.real, ``OSR.BoundsHyperbolic.r36_counterexample_real)], unproved := [],
+      findings := e.findings ++ ["counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r36_counterexample_real)."] }
+  else if e.rule.id == "integration.rubi_6_1_12_r43" then
+    { e with
+      counterexamples := [(.real, ``OSR.BoundsHyperbolic.r43_counterexample_real)], unproved := [],
+      findings := e.findings ++ ["counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r43_counterexample_real)."] }
+  else if e.rule.id == "integration.rubi_6_1_12_r44" then
+    { e with
+      counterexamples := [(.real, ``OSR.BoundsHyperbolic.r44_counterexample_real)], unproved := [],
+      findings := e.findings ++ ["counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r44_counterexample_real)."] }
+  else if e.rule.id == "integration.rubi_6_1_12_r67" then
+    { e with
+      counterexamples := [(.real, ``OSR.BoundsHyperbolic.r67_counterexample_real)], unproved := [],
+      findings := e.findings ++ ["counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r67_counterexample_real)."] }
+  else if e.rule.id == "integration.rubi_6_1_12_r68" then
+    { e with
+      counterexamples := [(.real, ``OSR.BoundsHyperbolic.r68_counterexample_real)], unproved := [],
+      findings := e.findings ++ ["counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r68_counterexample_real)."] }
+  else e
+
+theorem boundsEntry_rule (e : CEntry) : (boundsEntry e).rule = e.rule := by
+  unfold boundsEntry; split_ifs <;> rfl
+
+/-- `IntegrationBounds.entries` with the later proof results (`boundsEntry`). -/
+def boundsEntries : List CEntry := IntegrationBounds.entries.map boundsEntry
+
 /-- The Integration catalogue: the verified rules, then the strengthened variants checked
 numerically (`OSR.IntegrationNum1`), unproved. -/
 def catalog : List CEntry :=
   catalogVerified ++ pendingEntries ++
     IntegrationRecovered.entries.filter (fun e => !IntegrationBounds.replaced.contains e.rule.id) ++
-    IntegrationBounds.entries
+    boundsEntries
 
 /-- Every catalogue rule is well formed: recursive rules (with or without
 substitutions) by `recOk`, the others by `wellFormed`. -/
@@ -27157,6 +27307,8 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
         · exact catalogPart29_wellFormed e h
       · exact IntegrationNum1.entries_wellFormed e (List.mem_filter.mp h).1
     · exact IntegrationRecovered.entries_wellFormed e (List.mem_filter.mp h).1
-  · exact IntegrationBounds.entries_wellFormed e h
+  · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
+    rw [boundsEntry_rule]
+    exact IntegrationBounds.entries_wellFormed e0 h0
 
 end OSR.Integration

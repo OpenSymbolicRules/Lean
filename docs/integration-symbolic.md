@@ -79,3 +79,13 @@ trigonometric (section 5), 20 hyperbolic (section 6) and 12 inverse hyperbolic
 openness of their domains are proved there for these rules. Three of the proofs (2.3 #37 and
 6.7.7 #5, #6) hold vacuously: under the integer-exponent interpreter their conditions leave no
 point where the integrand is defined on a neighbourhood, which a `vacuous:` finding records.
+
+Seven strengthened variants were false as distributed: an admissible assignment made the
+integrand defined on a neighbourhood while a residual integrand or the result was not
+(4.1.12 #33, 4.1.2.1 #90, 4.1.2.2 #38, 4.1.2.3 #8, 4.1.3.1 #5, 4.5.2.1 #24, 4.5.2.2 #20). Each
+now appends the condition its counterexample calls for, and is proved (`OSR/IntegrationRec322.lean`,
+4.1.2.2 #38 and 4.1.3.1 #5 over ℂ as well). The original RUBI rules 6.1.12 #37 and #38 are proved
+over ℝ; 6.1.12 #35, #36, #43, #44, #67 and #68 are refuted over ℝ (at `b = 0` the result has a
+negative power of zero; their strengthened variants appending `b ≠ 0` are proved, and each fails
+without it) and 3.1.5 #27 and 3.2.2 #5 over ℂ (`OSR/Handoff/BoundsHyperbolic*.lean`,
+`OSR/Handoff/OriginalLogRefutations.lean`).
