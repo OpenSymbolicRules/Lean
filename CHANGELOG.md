@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Prove 169 more strengthened Integration variants with hand-written proofs
+  (OSR/Handoff/, 16 of them over ℂ as well) in sections 1 to 7, including the
+  real derivatives of `arsinh`, `arcosh`, `artanh`, `coth` and `|x|`; three
+  proofs are vacuous under the integer-exponent interpreter and say so.
 - Prove 74 more strengthened Integration variants with hand-written proofs
   (OSR/Handoff/, 12 of them over ℂ as well) and add the complex proof of
   1.2.1.3 #32: algebraic families 1.1.1.7–1.2.3.6 and trigonometric

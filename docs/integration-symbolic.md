@@ -70,3 +70,12 @@ axioms only (case splits on exponent signs with the base kept nonzero by the int
 definedness, Euler's identity `t (tⁿ)' = n tⁿ`, strict positivity of square-root arguments from
 the neighbourhood, residual-only results through `OSR/RecLin.lean`). They prove 1.1.3.7 #16, #17; 1.1.3.8 #18, #19; 1.2.3.6 #3, #4; 4.1.2.2 #16, #28, #46; 4.1.3.1 #9; 4.1.4.2 #29, #30 over ℝ
 and ℂ, and 1.1.1.7 #14; 1.1.3.3 #9; 1.1.3.5 #3, #6, #7, #8, #29; 1.1.3.6 #10, #11, #14, #15, #25; 1.2.3.2 #13, #16; 1.2.3.3 #17, #18, #26; 1.2.3.4 #31, #32, #35, #36, #37, #39; 4.1.10 #16, #19, #20, #21, #29, #30; 4.1.11 #13, #14; 4.1.12 #25, #51, #52; 4.1.2.1 #29, #30, #59; 4.1.2.2 #23, #33, #45; 4.1.3.1 #6, #24, #34; 4.1.4.2 #11, #12, #13, #14, #17, #18, #19, #20, #31; 4.1.5 #23, #24, #29, #30, #33, #34, #35, #36; 4.1.6 #2; 4.3.10 #5 over ℝ, and add the complex proof of 1.2.1.3 #32.
+
+A second set of hand-written modules under `OSR/Handoff/` proves 169 more strengthened variants
+(16 of them over ℂ as well): 5 algebraic (section 1), 20 exponential and
+logarithmic (sections 2 and 3), 66 trigonometric (section 4), 46 inverse
+trigonometric (section 5), 20 hyperbolic (section 6) and 12 inverse hyperbolic
+(section 7). The real derivatives of `arsinh`, `arcosh`, `artanh`, `coth` and `|x|` and the
+openness of their domains are proved there for these rules. Three of the proofs (2.3 #37 and
+6.7.7 #5, #6) hold vacuously: under the integer-exponent interpreter their conditions leave no
+point where the integrand is defined on a neighbourhood, which a `vacuous:` finding records.

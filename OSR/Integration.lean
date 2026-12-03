@@ -274,6 +274,200 @@ import OSR.IntegrationRec52
 import OSR.IntegrationRec51
 import OSR.IntegrationRec50
 import OSR.IntegrationRec49
+import OSR.Handoff.NextMiscVacuous
+import OSR.Handoff.CalculusLogCut
+import OSR.Handoff.NextMiscWitnesses
+import OSR.Handoff.NextRadicalFactor
+import OSR.Handoff.NextRadicalRefutations
+import OSR.Handoff.NextSecArtanh
+import OSR.Handoff.NextOosSupport
+import OSR.Handoff.NextCscRescale
+import OSR.Handoff.NextInvSupport
+import OSR.Handoff.NextMiscFactor
+import OSR.Handoff.NextMiscHyperbolicA
+import OSR.Handoff.NextMiscHyperbolicB
+import OSR.Handoff.NextMiscRealLogs
+import OSR.Handoff.NextMiscRealLogsBase
+import OSR.Handoff.NextMiscAffine
+import OSR.Handoff.NextMiscLogCuts
+import OSR.Handoff.NextCotRoot
+import OSR.Handoff.NextO4102R15
+import OSR.Handoff.NextO4113R1x
+import OSR.Handoff.NextO4311R19
+import OSR.Handoff.NextO4311R20
+import OSR.Handoff.NextO4312R1
+import OSR.Handoff.NextO4312R23
+import OSR.Handoff.NextO4312R25
+import OSR.Handoff.NextO4510R6
+import OSR.Handoff.NextO4510R7
+import OSR.Handoff.NextO4510R8
+import OSR.Handoff.NextO4510R9
+import OSR.Handoff.NextO4511R17x
+import OSR.Handoff.NextO4511R18
+import OSR.Handoff.NextO4512R23
+import OSR.Handoff.NextO4512R55
+import OSR.Handoff.NextO4512R7
+import OSR.Handoff.NextO4512R75
+import OSR.Handoff.NextO4531R1
+import OSR.Handoff.NextO4531R18
+import OSR.Handoff.NextO4531R22
+import OSR.Handoff.NextO4531R23
+import OSR.Handoff.NextO4531R26
+import OSR.Handoff.NextO4531R30
+import OSR.Handoff.NextO4531R34
+import OSR.Handoff.NextO4531R39
+import OSR.Handoff.NextO4541R16
+import OSR.Handoff.NextO4541R5
+import OSR.Handoff.NextO4542R23
+import OSR.Handoff.NextO4542R24
+import OSR.Handoff.NextO4542R27
+import OSR.Handoff.NextO4542R28
+import OSR.Handoff.NextO4542R3
+import OSR.Handoff.NextO4542R31
+import OSR.Handoff.NextO4542R32
+import OSR.Handoff.NextO4542R33
+import OSR.Handoff.NextO4542R34
+import OSR.Handoff.NextO4542R4
+import OSR.Handoff.NextO476R6
+import OSR.Handoff.NextO476R7
+import OSR.Handoff.NextO534R104
+import OSR.Handoff.NextO534R11
+import OSR.Handoff.NextO534R27
+import OSR.Handoff.NextO534R31
+import OSR.Handoff.NextO534R59
+import OSR.Handoff.NextO534R60
+import OSR.Handoff.NextO534R63
+import OSR.Handoff.NextO534R67
+import OSR.Handoff.NextO534R69
+import OSR.Handoff.NextO534R73
+import OSR.Handoff.NextO534R74
+import OSR.Handoff.NextO534R9
+import OSR.Handoff.NextTan4311R11
+import OSR.Handoff.NextTan4311R6
+import OSR.Handoff.NextTan4331R18
+import OSR.Handoff.NextTan4342R14
+import OSR.Handoff.NextTan4342R15
+import OSR.Handoff.NextInv512R10
+import OSR.Handoff.NextInv512R3
+import OSR.Handoff.NextInv512R4
+import OSR.Handoff.NextInv512R9
+import OSR.Handoff.NextInv513R3
+import OSR.Handoff.NextInv513R4
+import OSR.Handoff.NextInvLocal
+import OSR.Handoff.NextInv514R45
+import OSR.Handoff.NextInv514R46
+import OSR.Handoff.NextInv515R3
+import OSR.Handoff.NextInv515R4
+import OSR.Handoff.NextInvPowers
+import OSR.Handoff.NextInv534R62
+import OSR.Handoff.NextInv534R81
+import OSR.Handoff.NextInvMisc315R1
+import OSR.Handoff.NextInvMisc322R1
+import OSR.Handoff.NextInvMisc322R2
+import OSR.Handoff.NextInvMisc35R20
+import OSR.Handoff.NextInv514R33
+import OSR.Handoff.NextInv514R34
+import OSR.Handoff.NextInv532R15
+import OSR.Handoff.NextInv532R16
+import OSR.Handoff.NextInv533R10
+import OSR.Handoff.NextInv535R8
+import OSR.Handoff.NextInv536R60
+import OSR.Handoff.NextIntegrationAudit
+import OSR.Handoff.ReauthRealDerivatives
+import OSR.Handoff.Next2Rubi676Support
+import OSR.Handoff.Next2Rubi676Basic
+import OSR.Handoff.Next2Rubi676Affine
+import OSR.Handoff.Next2Rubi676Witness
+import OSR.Handoff.Next2Rubi676Negative
+import OSR.Handoff.Next2Rubi676Audit
+import OSR.Handoff.Next2HyperProposals
+import OSR.Handoff.Next2HyperExport
+import OSR.Handoff.Next2HyperWitness
+import OSR.Handoff.Next2RadicalRatio
+import OSR.Handoff.Next2Rubi715R8
+import OSR.Handoff.Next2HyperSupport
+import OSR.Handoff.Next2ArcoshDomain
+import OSR.Handoff.Next2Rubi722R5
+import OSR.Handoff.Next2Arcosh
+import OSR.Handoff.Next2TanhPower
+import OSR.Handoff.Next2HyperAngle
+import OSR.Handoff.Next2HyperProofs
+import OSR.Handoff.Next2Samples
+import OSR.Handoff.Next2TanhPowerWitness
+import OSR.Handoff.Next2AngleWitness
+import OSR.Handoff.Next2PriorSamples
+import OSR.Handoff.Next2Rubi712R5
+import OSR.Handoff.Next2IntegrationAudit
+import OSR.Handoff.FinalSubst
+import OSR.Handoff.Final322Counter
+import OSR.Handoff.Final322Mobius
+import OSR.Handoff.Final322First
+import OSR.Handoff.Final322Fourth
+import OSR.Handoff.Final322Fifth
+import OSR.Handoff.FinalAlgWitness
+import OSR.Handoff.Final322Witness
+import OSR.Handoff.Final322LateAlgebra
+import OSR.Handoff.Final322LateR7
+import OSR.Handoff.Final322LateR8
+import OSR.Handoff.FinalTrigPowersWitness
+import OSR.Handoff.Final322Audit
+import OSR.Handoff.FinalAlgSupport
+import OSR.Handoff.FinalAlgPolynomial
+import OSR.Handoff.FinalAlgQuadraticRoots
+import OSR.Handoff.FinalAlgNestedRoot
+import OSR.Handoff.FinalAlgAudit
+import OSR.Handoff.ReauthProposals
+import OSR.Handoff.FinalCarrierEmpty
+import OSR.Handoff.FinalCarrierPrincipal
+import OSR.Handoff.FinalCarrierAudit
+import OSR.Handoff.FinalCircle
+import OSR.Handoff.FinalInverseSupport
+import OSR.Handoff.FinalExp315R27
+import OSR.Handoff.FinalExp315R27ComplexCounterexample
+import OSR.Handoff.FinalHalfAngle
+import OSR.Handoff.FinalInverseLocal
+import OSR.Handoff.FinalInverseCosRadical
+import OSR.Handoff.FinalInversePowers
+import OSR.Handoff.FinalParityChart
+import OSR.Handoff.FinalRadicalChart
+import OSR.Handoff.FinalRadicalDouble
+import OSR.Handoff.FinalRadicalDoubleRules
+import OSR.Handoff.FinalRadicalSingleRules
+import OSR.Handoff.FinalUnlogged
+import OSR.Handoff.FinalIntegrationChanges
+import OSR.Handoff.FinalInverseAffine
+import OSR.Handoff.FinalInverseAtan
+import OSR.Handoff.FinalInverseCounterexamples
+import OSR.Handoff.FinalInverseExamples
+import OSR.Handoff.FinalInverseRational
+import OSR.Handoff.FinalInverseScale
+import OSR.Handoff.FinalInverseScale724
+import OSR.Handoff.FinalInverseAudit
+import OSR.Handoff.FinalLogDen
+import OSR.Handoff.FinalLogNum
+import OSR.Handoff.FinalLogPowers
+import OSR.Handoff.FinalLogReciprocal
+import OSR.Handoff.FinalLogRoot323
+import OSR.Handoff.FinalExamples
+import OSR.Handoff.FinalRadicalWitness
+import OSR.Handoff.FinalScaledAngleWitness
+import OSR.Handoff.FinalMissingExamples
+import OSR.Handoff.FinalMobius
+import OSR.Handoff.FinalPending
+import OSR.Handoff.FinalRadicalDomain
+import OSR.Handoff.FinalRadicalAudit
+import OSR.Handoff.FinalReciprocalPower
+import OSR.Handoff.FinalScaledAngleCot
+import OSR.Handoff.FinalScaledAngleTan
+import OSR.Handoff.FinalScaledSin
+import OSR.Handoff.FinalSecantChart
+import OSR.Handoff.FinalSinTan
+import OSR.Handoff.FinalTangent
+import OSR.Handoff.FinalTrigPoles
+import OSR.Handoff.FinalTrigPowers4103R2
+import OSR.Handoff.FinalTrigPowers4312R21
+import OSR.Handoff.FinalTrigPowers4513R3
+import OSR.Handoff.FinalIntegrationAudit
 import OSR.Handoff.Algebraic1135r3
 import OSR.Handoff.AlgebraicRootRec
 import OSR.Handoff.AlgebraicRootSplit
@@ -24480,7 +24674,237 @@ def catalogPart27 : List CEntry := [
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "GtQ[n, 1]; GtQ[m, 0]",
-      optionalFinding "c., d., m., b., e. and f."] }
+      optionalFinding "c., d., m., b., e. and f."] },
+  { rule := rubi512r10Nondeg, ruleDecl := ``rubi512r10Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi512r10Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_2_r10, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; LtQ[n, -2]",
+      optionalFinding "m., a., b. and c."] },
+  { rule := rubi512r3Nondeg, ruleDecl := ``rubi512r3Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi512r3Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_2_r3, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]; NeQ[m, -1]",
+      optionalFinding "d., m., a., b., c. and n."] },
+  { rule := rubi512r4Nondeg, ruleDecl := ``rubi512r4Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi512r4Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_2_r4, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]; NeQ[m, -1]",
+      optionalFinding "d., m., a., b., c. and n."] },
+  { rule := rubi512r9Nondeg, ruleDecl := ``rubi512r9Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi512r9Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_2_r9, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; LtQ[n, -2]",
+      optionalFinding "m., a., b. and c."] },
+  { rule := rubi513r3Nondeg, ruleDecl := ``rubi513r3Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi513r3Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_3_r3, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[n, -1]",
+      optionalFinding "a., b., c., n. and e."] },
+  { rule := rubi513r4Nondeg, ruleDecl := ``rubi513r4Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi513r4Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_3_r4, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[n, -1]",
+      optionalFinding "a., b., c., n. and e."] },
+  { rule := rubi514r33Nondeg, ruleDecl := ``rubi514r33Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi514r33Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition e*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_4_r33, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[n, 0]; IGtQ[m, 1]",
+      optionalFinding "f., a., b., c., n. and e."] },
+  { rule := rubi514r34Nondeg, ruleDecl := ``rubi514r34Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi514r34Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition e*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_4_r34, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[n, 0]; IGtQ[m, 1]",
+      optionalFinding "f., a., b., c., n. and e."] },
+  { rule := rubi514r45Nondeg, ruleDecl := ``rubi514r45Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi514r45Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*e*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_4_r45, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[p, -1]",
+      optionalFinding "e., p., a., b. and c."] },
+  { rule := rubi514r46Nondeg, ruleDecl := ``rubi514r46Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi514r46Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*e*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_4_r46, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[p, -1]",
+      optionalFinding "e., p., a., b. and c."] },
+  { rule := rubi515r3Nondeg, ruleDecl := ``rubi515r3Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi515r3Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition e*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_5_r3, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]; NeQ[m, -1]",
+      optionalFinding "e., m., a., b., c. and n."] },
+  { rule := rubi515r4Nondeg, ruleDecl := ``rubi515r4Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi515r4Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition e*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_5_r4, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]; NeQ[m, -1]",
+      optionalFinding "e., m., a., b., c. and n."] },
+  { rule := rubi532r15Nondeg, ruleDecl := ``rubi532r15Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi532r15Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_2_r15, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      recFinding,
+      condFinding "IntegerQ[n]; NeQ[m, -1]",
+      optionalFinding "a., b., c. and n."] },
+  { rule := rubi532r16Nondeg, ruleDecl := ``rubi532r16Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi532r16Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_2_r16, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      recFinding,
+      condFinding "IntegerQ[n]; NeQ[m, -1]",
+      optionalFinding "a., b., c. and n."] },
+  { rule := rubi533r10Nondeg, ruleDecl := ``rubi533r10Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi533r10Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition e*(q + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_3_r10, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[q, -1]",
+      optionalFinding "e., q., a., b. and c."] },
+  { rule := rubi534r104Nondeg, ruleDecl := ``rubi534r104Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r104Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*e*(q + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r104, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[q, -1]",
+      optionalFinding "d., e., q., a., b. and c."] },
+  { rule := rubi534r11Nondeg, ruleDecl := ``rubi534r11Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r11Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*c*q*(2*q + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r11, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; GtQ[q, 0]; GtQ[p, 1]",
+      optionalFinding "e., q., a., b. and c."] },
+  { rule := rubi534r27Nondeg, ruleDecl := ``rubi534r27Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r27Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 4*c*d*(q + 1)^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r27, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: q is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; LtQ[q, -1]; NeQ[q, Multiply[-3, Power[2, -1]]]",
+      optionalFinding "e., a., b. and c."] },
+  { rule := rubi534r31Nondeg, ruleDecl := ``rubi534r31Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r31Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 4*c*d*(q + 1)^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r31, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; LtQ[q, -1]; GtQ[p, 1]; NeQ[q, Multiply[-3, Power[2, -1]]]",
+      optionalFinding "e., a., b. and c."] },
+  { rule := rubi534r59Nondeg, ruleDecl := ``rubi534r59Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r59Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*e*(q + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r59, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; GtQ[p, 0]; NeQ[q, -1]",
+      optionalFinding "e., q., a., b., c. and p."] },
+  { rule := rubi534r60Nondeg, ruleDecl := ``rubi534r60Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r60Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*e*(q + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r60, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; GtQ[p, 0]; NeQ[q, -1]",
+      optionalFinding "e., q., a., b., c. and p."] },
+  { rule := rubi534r62Nondeg, ruleDecl := ``rubi534r62Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r62Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b^2*(p + 1)*(p + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r62, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; LtQ[p, -1]; NeQ[p, -2]",
+      optionalFinding "a., b., c. and e."] },
+  { rule := rubi534r63Nondeg, ruleDecl := ``rubi534r63Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r63Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 4*c^3*d*(q + 1)^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r63, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: q is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; LtQ[q, -1]; NeQ[q, Multiply[-5, Power[2, -1]]]",
+      optionalFinding "e., a., b. and c."] },
+  { rule := rubi534r67Nondeg, ruleDecl := ``rubi534r67Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r67Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c*d*m^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r67, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: m, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; EqQ[Add[m, Multiply[2, q], 2], 0]; LtQ[q, -1]",
+      optionalFinding "f., e., a., b. and c."] }
 ]
 
 theorem catalogPart27_wellFormed : ∀ e ∈ catalogPart27,
@@ -24492,11 +24916,1408 @@ theorem catalogPart27_wellFormed : ∀ e ∈ catalogPart27,
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl <;> decide
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def catalogPart28 : List CEntry := [
+  { rule := rubi534r69Nondeg, ruleDecl := ``rubi534r69Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r69Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c*d*m^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r69, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; EqQ[Add[m, Multiply[2, q], 2], 0]; LtQ[q, -1]; GtQ[p, 1]",
+      optionalFinding "f., e., a., b. and c."] },
+  { rule := rubi534r73Nondeg, ruleDecl := ``rubi534r73Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r73Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r73, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; EqQ[Add[m, Multiply[2, q], 3], 0]; GtQ[p, 0]; NeQ[m, -1]",
+      optionalFinding "f., m., e., q., a., b., c. and p."] },
+  { rule := rubi534r74Nondeg, ruleDecl := ``rubi534r74Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r74Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r74, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; EqQ[Add[m, Multiply[2, q], 3], 0]; GtQ[p, 0]; NeQ[m, -1]",
+      optionalFinding "f., m., e., q., a., b., c. and p."] },
+  { rule := rubi534r81Nondeg, ruleDecl := ``rubi534r81Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r81Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c^2*d*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r81, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; GtQ[p, 0]; GtQ[m, 1]",
+      optionalFinding "f., a., b., c., p. and e."] },
+  { rule := rubi534r9Nondeg, ruleDecl := ``rubi534r9Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi534r9Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*c*q*(2*q + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r9, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: q is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; GtQ[q, 0]",
+      optionalFinding "e., q., a., b. and c."] },
+  { rule := rubi535r8Nondeg, ruleDecl := ``rubi535r8Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi535r8Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_5_r8, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[p, 0]; ILtQ[m, -1]",
+      optionalFinding "e., f., a., b., d. and p."] },
+  { rule := rubi536r60Nondeg, ruleDecl := ``rubi536r60Nondeg,
+    proofs := [(.real, ``OSR.NextInv.rubi536r60Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition a^3*c*n^2*(n^2 + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_6_r60, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      condFinding "EqQ[d, Multiply[Power[a, 2], c]]; EqQ[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], 0]; NeQ[Add[Power[n, 2], 1], 0]",
+      optionalFinding "d., p., n. and a."] },
+  { rule := rubi23r37Nondeg, ruleDecl := ``rubi23r37Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi23r37Nondeg_real), (.complex, ``OSR.NextMisc.rubi23r37Nondeg_complex)],
+    findings := [
+      "strengthened: the condition 4*c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_2_3_r37, which stays refuted.",
+      "vacuous: under the integer-exponent interpreter no assignment satisfying the conditions makes the integrand defined on a neighbourhood, so the proof holds trivially and gives no usable rewrite.",
+      recFinding,
+      optionalFinding "a., b. and c."] },
+  { rule := rubi23r54Nondeg, ruleDecl := ``rubi23r54Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi23r54Nondeg_real), (.complex, ``OSR.NextMisc.rubi23r54Nondeg_complex)],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_2_3_r54, which stays refuted.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[d, e, p, Log[F]], Multiply[g, h, Log[G]]], 0]; IntegerQ[p]",
+      optionalFinding "h., f., g., t., r., s., b., e., c., d. and p."] },
+  { rule := rubi315r1Nondeg, ruleDecl := ``rubi315r1Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi315r1Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*e ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_1_5_r1, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      optionalFinding "A., B., c., d., e., n. and b."] },
+  { rule := rubi322r16Nondeg, ruleDecl := ``rubi322r16Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi322r16Nondeg_real), (.complex, ``OSR.NextMisc.rubi322r16Nondeg_complex)],
+    findings := [
+      "strengthened: the condition b^m*d^m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_2_r16, which stays refuted.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[b, d, f], Multiply[-1, a, c, h]], 0]; EqQ[Add[Multiply[b, d, g], Multiply[-1, h, Add[Multiply[b, c], Multiply[a, d]]]], 0]; IntegerQ[m]",
+      optionalFinding "f., g., h., m., A., B., e., a., b., c., d., n. and p."] },
+  { rule := rubi322r17Nondeg, ruleDecl := ``rubi322r17Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi322r17Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b^m*d^m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_2_r17, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, mn are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[n, mn], 0]; IGtQ[n, 0]; EqQ[Add[Multiply[b, d, f], Multiply[-1, a, c, h]], 0]; EqQ[Add[Multiply[b, d, g], Multiply[-1, h, Add[Multiply[b, c], Multiply[a, d]]]], 0]; IntegerQ[m]",
+      optionalFinding "f., g., h., m., A., B., e., a., b., n., c., d. and p."] },
+  { rule := rubi322r1Nondeg, ruleDecl := ``rubi322r1Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi322r1Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the conditions g*(m + 2) ≠ 0 and b*d*(m + 2) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_2_r1, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; IGtQ[m, -2]",
+      optionalFinding "f., g., m., h., i., A., B., e., a., b., c., d. and n."] },
+  { rule := rubi322r2Nondeg, ruleDecl := ``rubi322r2Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi322r2Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the conditions g*(m + 2) ≠ 0 and b*d*(m + 2) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_2_r2, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: mn is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[n, mn], 0]; IGtQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; IGtQ[m, -2]",
+      optionalFinding "f., g., m., h., i., A., B., e., a., b., n., c. and d."] },
+  { rule := rubi35r20Nondeg, ruleDecl := ``rubi35r20Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi35r20Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*q*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_5_r20, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "EqQ[r, Add[q, Multiply[-1, 1]]]; NeQ[p, -1]; EqQ[Add[Multiply[a, e, m], Multiply[-1, b, d, n, q]], 0]",
+      optionalFinding "d., m., e., c., n., r., a., b. and p."] },
+  { rule := rubi6111r13Nondeg, ruleDecl := ``rubi6111r13Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi6111r13Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_11_r13, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IntegerQ[p]; EqQ[Add[m, Multiply[-1, n], 1], 0]; LtQ[p, -1]; Or[IntegerQ[n], GtQ[e, 0]]",
+      optionalFinding "e., m., b., c. and d."] },
+  { rule := rubi6111r14Nondeg, ruleDecl := ``rubi6111r14Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi6111r14Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_11_r14, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IntegerQ[p]; EqQ[Add[m, Multiply[-1, n], 1], 0]; LtQ[p, -1]; Or[IntegerQ[n], GtQ[e, 0]]",
+      optionalFinding "e., m., b., c. and d."] },
+  { rule := rubi6112r41Nondeg, ruleDecl := ``rubi6112r41Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi6112r41Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_12_r41, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[m, Multiply[-1, 2, n], 1], 0]; LtQ[p, -1]; NeQ[p, -2]",
+      optionalFinding "m., a. and b."] },
+  { rule := rubi6112r42Nondeg, ruleDecl := ``rubi6112r42Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi6112r42Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_1_12_r42, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[m, Multiply[-1, 2, n], 1], 0]; LtQ[p, -1]; NeQ[p, -2]",
+      optionalFinding "m., a. and b."] },
+  { rule := rubi677r5Nondeg, ruleDecl := ``rubi677r5Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi677r5Nondeg_real), (.complex, ``OSR.NextMisc.rubi677r5Nondeg_complex)],
+    findings := [
+      "strengthened: the condition e^2*(n + 1)*(n + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_7_r5, which stays refuted.",
+      "vacuous: under the integer-exponent interpreter no assignment satisfying the conditions makes the integrand defined on a neighbourhood, so the proof holds trivially and gives no usable rewrite.",
+      condFinding "EqQ[Add[Multiply[Power[e, 2], Power[Add[n, 2], 2]], Multiply[-1, Power[b, 2], Power[c, 2], Power[Log[F], 2]]], 0]; NeQ[n, -1]; NeQ[n, -2]",
+      optionalFinding "c., a., b., d. and e."] },
+  { rule := rubi677r6Nondeg, ruleDecl := ``rubi677r6Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi677r6Nondeg_real), (.complex, ``OSR.NextMisc.rubi677r6Nondeg_complex)],
+    findings := [
+      "strengthened: the condition e^2*(n + 1)*(n + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_7_r6, which stays refuted.",
+      "vacuous: under the integer-exponent interpreter no assignment satisfying the conditions makes the integrand defined on a neighbourhood, so the proof holds trivially and gives no usable rewrite.",
+      condFinding "EqQ[Add[Multiply[Power[e, 2], Power[Add[n, 2], 2]], Multiply[-1, Power[b, 2], Power[c, 2], Power[Log[F], 2]]], 0]; NeQ[n, -1]; NeQ[n, -2]",
+      optionalFinding "c., a., b., d. and e."] },
+  { rule := rubi678r13Nondeg, ruleDecl := ``rubi678r13Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi678r13Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition (b^2*d^2*e*n^2 + -1*e*(m + 1)^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_8_r13, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      condFinding "NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]",
+      optionalFinding "e., m., d., a., b., c. and n."] },
+  { rule := rubi678r14Nondeg, ruleDecl := ``rubi678r14Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi678r14Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition (b^2*d^2*e*n^2 + -1*e*(m + 1)^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_8_r14, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      condFinding "NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]",
+      optionalFinding "e., m., d., a., b., c. and n."] },
+  { rule := rubi678r15Nondeg, ruleDecl := ``rubi678r15Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi678r15Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition (b^2*d^2*e*n^2*p^2 + -1*e*(m + 1)^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_8_r15, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[p, 1]; NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]",
+      optionalFinding "e., m., d., a., b., c. and n."] },
+  { rule := rubi678r16Nondeg, ruleDecl := ``rubi678r16Nondeg,
+    proofs := [(.real, ``OSR.NextMisc.rubi678r16Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition (b^2*d^2*e*n^2*p^2 + -1*e*(m + 1)^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_8_r16, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[p, 1]; NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]",
+      optionalFinding "e., m., d., a., b., c. and n."] },
+  { rule := rubi4311r11Nondeg, ruleDecl := ``rubi4311r11Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4311r11Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*(n + 1)*(a^2 + b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_1_r11, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]; LtQ[n, -1]",
+      optionalFinding "b., c. and d."] },
+  { rule := rubi4311r6Nondeg, ruleDecl := ``rubi4311r6Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4311r6Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*(n + -1*1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_1_r6, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Power[a, 2], Power[b, 2]], 0]; GtQ[n, 1]",
+      optionalFinding "b., c. and d."] },
+  { rule := rubi4331r18Nondeg, ruleDecl := ``rubi4331r18Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4331r18Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*f*(n + 1)*(c^2 + d^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_3_1_r18, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0]; NeQ[Add[Power[c, 2], Power[d, 2]], 0]; GtQ[m, 1]; LtQ[n, -1]; Or[IntegerQ[m], IntegersQ[Multiply[2, m], Multiply[2, n]]]",
+      optionalFinding "a., b., e., f., c., d., A. and B."] },
+  { rule := rubi4342r14Nondeg, ruleDecl := ``rubi4342r14Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4342r14Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*f*(n + 1)*(c^2 + d^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_4_2_r14, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0]; NeQ[Add[Power[c, 2], Power[d, 2]], 0]; GtQ[m, 0]; LtQ[n, -1]",
+      optionalFinding "a., b., e., f., c., d., A., B. and C."] },
+  { rule := rubi4342r15Nondeg, ruleDecl := ``rubi4342r15Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4342r15Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*f*(n + 1)*(c^2 + d^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_4_2_r15, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0]; NeQ[Add[Power[c, 2], Power[d, 2]], 0]; GtQ[m, 0]; LtQ[n, -1]",
+      optionalFinding "a., b., e., f., c., d., A. and C."] },
+  { rule := rubi4102r15Nondeg, ruleDecl := ``rubi4102r15Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4102r15Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*f*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_0_2_r15, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      condFinding "EqQ[Add[m, n, 1], 0]",
+      optionalFinding "a., e., f., m., b. and n."] },
+  { rule := rubi4113r1xNondeg, ruleDecl := ``rubi4113r1xNondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4113r1xNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*g ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_1_3_r1, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[p, -1]",
+      optionalFinding "g., e., f., p. and b."] },
+  { rule := rubi4311r19Nondeg, ruleDecl := ``rubi4311r19Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4311r19Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*p ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_11_r19, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IntegerQ[n]; GeQ[m, n]; EqQ[q, 1]",
+      optionalFinding "m., a., b., n., p. and q."] },
+  { rule := rubi4311r20Nondeg, ruleDecl := ``rubi4311r20Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4311r20Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*p ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_11_r20, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IntegerQ[n]; GeQ[m, n]; EqQ[q, 1]",
+      optionalFinding "m., a., b., n., p. and q."] },
+  { rule := rubi4312r1Nondeg, ruleDecl := ``rubi4312r1Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4312r1Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_2_r1, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "Or[IntegerQ[Multiply[2, m]], NeQ[Add[Power[a, 2], Power[b, 2]], 0]]",
+      optionalFinding "d., e., f., m. and b."] },
+  { rule := rubi4312r22Nondeg, ruleDecl := ``rubi4312r22Nondeg,
+    proofs := [(.real, ``OSR.NextSecant.rubi4312r22Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_2_r22, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]",
+      optionalFinding "b., e. and f."] },
+  { rule := rubi4312r23Nondeg, ruleDecl := ``rubi4312r23Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4312r23Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_2_r23, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]; NeQ[m, -1]",
+      optionalFinding "d., e., f., m. and b."] },
+  { rule := rubi4312r25Nondeg, ruleDecl := ``rubi4312r25Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4312r25Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_2_r25, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]; IGtQ[m, 1]",
+      optionalFinding "d., e., f. and b."] },
+  { rule := rubi4510r6Nondeg, ruleDecl := ``rubi4510r6Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4510r6Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(n + -1*1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_10_r6, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "GtQ[n, 1]; NeQ[n, 2]",
+      optionalFinding "c., d., b., e. and f."] },
+  { rule := rubi4510r7Nondeg, ruleDecl := ``rubi4510r7Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4510r7Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(n + -1*1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_10_r7, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "GtQ[n, 1]; NeQ[n, 2]; GtQ[m, 1]",
+      optionalFinding "c., d., b., e. and f."] },
+  { rule := rubi4510r8Nondeg, ruleDecl := ``rubi4510r8Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4510r8Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f^2*n^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_10_r8, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "LtQ[n, -1]",
+      optionalFinding "c., d., b., e. and f."] },
+  { rule := rubi4510r9Nondeg, ruleDecl := ``rubi4510r9Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4510r9Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f^2*n^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_10_r9, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "LtQ[n, -1]; GtQ[m, 1]",
+      optionalFinding "c., d., b., e. and f."] },
+  { rule := rubi4511r17xNondeg, ruleDecl := ``rubi4511r17xNondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4511r17xNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*(p + -1*1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_11_r17_x, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IntegerQ[n]; GeQ[Add[m, Multiply[-1, n]], 0]; NeQ[p, 1]",
+      optionalFinding "m., a., b. and n."] },
+  { rule := rubi4511r18Nondeg, ruleDecl := ``rubi4511r18Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4511r18Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n*(p + -1*1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_11_r18, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IntegerQ[n]; GeQ[Add[m, Multiply[-1, n]], 0]; NeQ[p, 1]",
+      optionalFinding "m., a., b. and n."] },
+  { rule := rubi4512r23Nondeg, ruleDecl := ``rubi4512r23Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4512r23Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r23, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n], 0]; GtQ[m, Multiply[1, Power[2, -1]]]; IntegerQ[Multiply[2, m]]",
+      optionalFinding "b., e., f. and d."] },
+  { rule := rubi4512r55Nondeg, ruleDecl := ``rubi4512r55Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4512r55Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r55, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 2]; Or[And[IntegerQ[m], LtQ[n, -1]], And[IntegersQ[Add[m, Multiply[1, Power[2, -1]]], Multiply[2, n]], LeQ[n, -1]]]",
+      optionalFinding "b., e., f. and d."] },
+  { rule := rubi4512r62Nondeg, ruleDecl := ``rubi4512r62Nondeg,
+    proofs := [(.real, ``OSR.NextRadicalFactor.rubi4512r62Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r62, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
+      optionalFinding "d., e., f. and b."] },
+  { rule := rubi4512r75Nondeg, ruleDecl := ``rubi4512r75Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4512r75Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition a*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r75, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
+      optionalFinding "e., f. and b."] },
+  { rule := rubi4512r7Nondeg, ruleDecl := ``rubi4512r7Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4512r7Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r7, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, Multiply[1, Power[2, -1]]]; IntegerQ[Multiply[2, m]]",
+      optionalFinding "e., f. and b."] },
+  { rule := rubi4514r12Nondeg, ruleDecl := ``rubi4514r12Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4514r12Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_4_r12, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
+      optionalFinding "e., c., d. and b."] },
+  { rule := rubi4522r39Nondeg, ruleDecl := ``rubi4522r39Nondeg,
+    proofs := [(.real, ``OSR.NextRescale.rubi4522r39Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition g^(m + n) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_2_2_r39, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]; IntegerQ[n]",
+      optionalFinding "g., e., f., p., b. and d."] },
+  { rule := rubi4531r18Nondeg, ruleDecl := ``rubi4531r18Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4531r18Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r18, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n, 1], 0]; Not[LeQ[m, -1]]",
+      optionalFinding "b., e., f., d. and B."] },
+  { rule := rubi4531r1Nondeg, ruleDecl := ``rubi4531r1Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4531r1Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r1, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; LeQ[n, -1]",
+      optionalFinding "b., e., f., d. and B."] },
+  { rule := rubi4531r22Nondeg, ruleDecl := ``rubi4531r22Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4531r22Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r22, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, Multiply[1, Power[2, -1]]]; LtQ[n, -1]",
+      optionalFinding "b., e., f., d. and B."] },
+  { rule := rubi4531r23Nondeg, ruleDecl := ``rubi4531r23Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4531r23Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the conditions f*(m + n) ≠ 0 and d*(m + n) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r23, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, Multiply[1, Power[2, -1]]]; Not[LtQ[n, -1]]",
+      optionalFinding "b., e., f., d. and B."] },
+  { rule := rubi4531r26Nondeg, ruleDecl := ``rubi4531r26Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4531r26Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(m + n) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r26, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[n, 1]",
+      optionalFinding "b., e., f., d. and B."] },
+  { rule := rubi4531r30Nondeg, ruleDecl := ``rubi4531r30Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4531r30Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r30, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 1]; LeQ[n, -1]",
+      optionalFinding "b., e., f., d. and B."] },
+  { rule := rubi4531r34Nondeg, ruleDecl := ``rubi4531r34Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4531r34Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r34, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]; GtQ[n, 1]",
+      optionalFinding "b., e., f., d. and B."] },
+  { rule := rubi4531r39Nondeg, ruleDecl := ``rubi4531r39Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4531r39Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition a*f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r39, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LeQ[n, -1]",
+      optionalFinding "b., e., f., d. and B."] },
+  { rule := rubi4541r16Nondeg, ruleDecl := ``rubi4541r16Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4541r16Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r16, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IGtQ[Multiply[2, m], 0]",
+      optionalFinding "b., e., f., m., A., B. and C."] },
+  { rule := rubi4541r5Nondeg, ruleDecl := ``rubi4541r5Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4541r5Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r5, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[C, m], Multiply[A, Add[m, 1]]], 0]; LeQ[m, -1]",
+      optionalFinding "b., e., f., m. and C."] },
+  { rule := rubi4542r23Nondeg, ruleDecl := ``rubi4542r23Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r23Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r23, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]; LeQ[n, -1]",
+      optionalFinding "b., e., f., d., A., B. and C."] },
+  { rule := rubi4542r24Nondeg, ruleDecl := ``rubi4542r24Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r24Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r24, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]; LeQ[n, -1]",
+      optionalFinding "b., e., f., d., A. and C."] },
+  { rule := rubi4542r27Nondeg, ruleDecl := ``rubi4542r27Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r27Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*f*(a^2 + -1*b^2)*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r27, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]; GtQ[n, 0]",
+      optionalFinding "b., e., f., d., A., B. and C."] },
+  { rule := rubi4542r28Nondeg, ruleDecl := ``rubi4542r28Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r28Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*f*(a^2 + -1*b^2)*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r28, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]; GtQ[n, 0]",
+      optionalFinding "b., e., f., d., A. and C."] },
+  { rule := rubi4542r31Nondeg, ruleDecl := ``rubi4542r31Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r31Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*f*(m + n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r31, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[n, 0]",
+      optionalFinding "b., e., f., d., A., B. and C."] },
+  { rule := rubi4542r32Nondeg, ruleDecl := ``rubi4542r32Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r32Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*f*(m + n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r32, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[n, 0]",
+      optionalFinding "b., e., f., d., A. and C."] },
+  { rule := rubi4542r33Nondeg, ruleDecl := ``rubi4542r33Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r33Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition a*f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r33, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LeQ[n, -1]",
+      optionalFinding "b., e., f., d., A., B. and C."] },
+  { rule := rubi4542r34Nondeg, ruleDecl := ``rubi4542r34Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r34Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition a*f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r34, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LeQ[n, -1]",
+      optionalFinding "b., e., f., d., A. and C."] },
+  { rule := rubi4542r3Nondeg, ruleDecl := ``rubi4542r3Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r3Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r3, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "LtQ[n, -1]",
+      optionalFinding "b., e., f., d., A., B. and C."] },
+  { rule := rubi4542r4Nondeg, ruleDecl := ``rubi4542r4Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi4542r4Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r4, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "LtQ[n, -1]",
+      optionalFinding "b., e., f., d., A. and C."] },
+  { rule := rubi476r6Nondeg, ruleDecl := ``rubi476r6Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi476r6Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_6_r6, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[p, 1]; GtQ[m, 0]",
+      optionalFinding "c., d., m., a., b., n. and p."] },
+  { rule := rubi476r7Nondeg, ruleDecl := ``rubi476r7Nondeg,
+    proofs := [(.real, ``OSR.NextOos.rubi476r7Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_6_r7, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[p, 1]; GtQ[m, 0]",
+      optionalFinding "c., d., m., a., b., n. and p."] },
+  { rule := rubi676r18Nondeg, ruleDecl := ``rubi676r18Nondeg,
+    proofs := [(.real, ``OSR.Next2Rubi676.rubi676r18Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*d*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_6_r18, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; NeQ[n, -1]",
+      optionalFinding "e., f., m., c., d., b. and n."] },
+  { rule := rubi676r19Nondeg, ruleDecl := ``rubi676r19Nondeg,
+    proofs := [(.real, ``OSR.Next2Rubi676.rubi676r19Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*d*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_6_r19, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; NeQ[n, -1]",
+      optionalFinding "e., f., m., c., d., b. and n."] },
+  { rule := rubi676r20Nondeg, ruleDecl := ``rubi676r20Nondeg,
+    proofs := [(.real, ``OSR.Next2Rubi676.rubi676r20Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*d*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_6_r20, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; NeQ[n, -1]",
+      optionalFinding "e., f., m., c., d., b. and n."] },
+  { rule := rubi676r21Nondeg, ruleDecl := ``rubi676r21Nondeg,
+    proofs := [(.real, ``OSR.Next2Rubi676.rubi676r21Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*d*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_6_r21, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; NeQ[n, -1]",
+      optionalFinding "e., f., m., c., d., b. and n."] },
+  { rule := rubi676r6Nondeg, ruleDecl := ``rubi676r6Nondeg,
+    proofs := [(.real, ``OSR.Next2Rubi676.rubi676r6Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_6_r6, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[p, 1]; GtQ[m, 0]",
+      optionalFinding "c., d., m., a., b., n. and p."] },
+  { rule := rubi676r7Nondeg, ruleDecl := ``rubi676r7Nondeg,
+    proofs := [(.real, ``OSR.Next2Rubi676.rubi676r7Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_6_r7, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[p, 1]; GtQ[m, 0]",
+      optionalFinding "c., d., m., a., b., n. and p."] },
+  { rule := rubi676r8Nondeg, ruleDecl := ``rubi676r8Nondeg,
+    proofs := [(.real, ``OSR.Next2Rubi676.rubi676r8Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_6_r8, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; NeQ[n, -1]",
+      optionalFinding "c., d., m., a., b. and n."] },
+  { rule := rubi676r9Nondeg, ruleDecl := ``rubi676r9Nondeg,
+    proofs := [(.real, ``OSR.Next2Rubi676.rubi676r9Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_6_r9, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; NeQ[n, -1]",
+      optionalFinding "c., d., m., a., b. and n."] },
+  { rule := rubi712r5Nondeg, ruleDecl := ``rubi712r5Nondeg,
+    proofs := [(.real, ``OSR.Next2Hyper.rubi712r5Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_1_2_r5, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; LtQ[n, -2]",
+      optionalFinding "m., a., b. and c."] },
+  { rule := rubi714r17Nondeg, ruleDecl := ``rubi714r17Nondeg,
+    proofs := [(.real, ``OSR.NextRatio.rubi714r17Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition e*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_1_4_r17, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; GtQ[n, 0]; IGtQ[m, 1]",
+      optionalFinding "f., a., b., c., n. and e."] },
+  { rule := rubi715r8Nondeg, ruleDecl := ``rubi715r8Nondeg,
+    proofs := [(.real, ``OSR.Next2Hyper.rubi715r8Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c*Sqrt[d]*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_1_5_r8, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; ILtQ[m, 0]; GtQ[d, 0]; IGtQ[n, 0]",
+      optionalFinding "f., g., e., a., b., c. and n."] },
+  { rule := rubi722r5Nondeg, ruleDecl := ``rubi722r5Nondeg,
+    proofs := [(.real, ``OSR.Next2Hyper.rubi722r5Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_2_r5, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]; LtQ[n, -2]",
+      optionalFinding "m., a., b. and c."] },
+  { rule := rubi724r42Nondeg, ruleDecl := ``rubi724r42Nondeg,
+    proofs := [(.real, ``OSR.Next2.rubi724r42Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_4_r42, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[m, -1]; NeQ[m, -3]",
+      optionalFinding "f., m., e., a., b. and c."] },
+  { rule := rubi724r43Nondeg, ruleDecl := ``rubi724r43Nondeg,
+    proofs := [(.real, ``OSR.Next2.rubi724r43Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition 2*e*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_4_r43, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[p, -1]",
+      optionalFinding "e., p., a., b. and c."] },
+  { rule := rubi732r15Nondeg, ruleDecl := ``rubi732r15Nondeg,
+    proofs := [(.real, ``OSR.Next2Tanh.rubi732r15Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_3_2_r15, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      recFinding,
+      condFinding "IntegerQ[n]; NeQ[m, -1]",
+      optionalFinding "a., b., c. and n."] },
+  { rule := rubi732r16Nondeg, ruleDecl := ``rubi732r16Nondeg,
+    proofs := [(.real, ``OSR.Next2Tanh.rubi732r16Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_3_2_r16, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      recFinding,
+      condFinding "IntegerQ[n]; NeQ[m, -1]",
+      optionalFinding "a., b., c. and n."] },
+  { rule := rubi537r47Nondeg, ruleDecl := ``rubi537r47Nondeg,
+    proofs := [(.real, ``OSR.NextHyperAngle.rubi537r47Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_7_r47, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]",
+      optionalFinding "e., f., m., a. and b."] },
+  { rule := rubi537r49Nondeg, ruleDecl := ``rubi537r49Nondeg,
+    proofs := [(.real, ``OSR.NextHyperAngle.rubi537r49Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_7_r49, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]",
+      optionalFinding "e., f., m., a. and b."] },
+  { rule := rubi1212r62Nondeg, ruleDecl := ``rubi1212r62Nondeg,
+    proofs := [(.real, ``OSR.FinalAlgebraic.rubi1212r62Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d^2*(b^2 + -1*4*a*c) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_2_1_2_r62, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; LtQ[Multiply[c, Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]], 0]",
+      optionalFinding "e., a., b. and c."] },
+  { rule := rubi1212r63Nondeg, ruleDecl := ``rubi1212r63Nondeg,
+    proofs := [(.real, ``OSR.FinalAlgebraic.rubi1212r63Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the conditions e ≠ 0 and d^2*(b^2 + -1*4*a*c) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_2_1_2_r63, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; LtQ[Multiply[c, Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]], 0]",
+      optionalFinding "e., a., b. and c."] },
+  { rule := rubi1212r67Nondeg, ruleDecl := ``rubi1212r67Nondeg,
+    proofs := [(.real, ``OSR.FinalAlg.rubi1212r67Nondeg_real), (.complex, ``OSR.FinalAlg.rubi1212r67Nondeg_complex)],
+    findings := [
+      "strengthened: the condition e ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_2_1_2_r67, which stays refuted.",
+      recFinding,
+      condFinding "NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]",
+      optionalFinding "e., a., b., c. and p."] },
+  { rule := rubi131r1Nondeg, ruleDecl := ``rubi131r1Nondeg,
+    proofs := [(.real, ``OSR.FinalAlg.rubi131r1Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_3_1_r1, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[p, 0]; EqQ[Add[Power[c, 2], Multiply[-1, 3, b, d]], 0]",
+      optionalFinding "a., b., c. and d."] },
+  { rule := rubi133r23Nondeg, ruleDecl := ``rubi133r23Nondeg,
+    proofs := [(.real, ``OSR.FinalAlgebraic.rubi133r23Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_1_3_3_r23, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2], d]], 0]; EqQ[Add[Multiply[Power[b, 2], c], a], 0]",
+      optionalFinding "a., b. and d."] },
+  { rule := rubi314r3Nondeg, ruleDecl := ``rubi314r3Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi314r3Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_1_4_r3, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[m, Add[r, Multiply[-1, 1]]]; IGtQ[p, 0]; Or[IntegerQ[m], GtQ[f, 0]]; EqQ[r, n]",
+      optionalFinding "f., m., e., q., a., b., c. and p."] },
+  { rule := rubi315r27Nondeg, ruleDecl := ``rubi315r27Nondeg,
+    proofs := [(.real, ``OSR.FinalExp.rubi315r27Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_1_5_r27, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      optionalFinding "a., b., c., n., p., d., e. and q."] },
+  { rule := rubi315r4Nondeg, ruleDecl := ``rubi315r4Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi315r4Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_1_5_r4, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[m, Add[r, Multiply[-1, 1]]]; IGtQ[p, 0]; Or[IntegerQ[m], GtQ[f, 0]]; EqQ[r, n]",
+      optionalFinding "f., m., e., q., a., b., c. and p."] },
+  { rule := rubi321r15Nondeg, ruleDecl := ``rubi321r15Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi321r15Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_1_r15, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegersQ[m, p]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; Or[GtQ[p, 0], LtQ[m, -1]]",
+      optionalFinding "f., g., m., A., B., e., a., b., c., d., n. and p."] }
+]
+
+theorem catalogPart28_wellFormed : ∀ e ∈ catalogPart28,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [catalogPart28, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def catalogPart29 : List CEntry := [
+  { rule := rubi321r16Nondeg, ruleDecl := ``rubi321r16Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi321r16Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_1_r16, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, mn, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[n, mn], 0]; IGtQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegersQ[m, p]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; Or[GtQ[p, 0], LtQ[m, -1]]",
+      optionalFinding "f., g., m., A., B., e., a., b., n., c., d. and p."] },
+  { rule := rubi321r17Nondeg, ruleDecl := ``rubi321r17Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi321r17Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_1_r17, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegersQ[m, p]; EqQ[Add[Multiply[d, f], Multiply[-1, c, g]], 0]; Or[GtQ[p, 0], LtQ[m, -1]]",
+      optionalFinding "f., g., m., A., B., e., a., b., c., d., n. and p."] },
+  { rule := rubi321r18Nondeg, ruleDecl := ``rubi321r18Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi321r18Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_1_r18, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, mn, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[n, mn], 0]; IGtQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegersQ[m, p]; EqQ[Add[Multiply[d, f], Multiply[-1, c, g]], 0]; Or[GtQ[p, 0], LtQ[m, -1]]",
+      optionalFinding "f., g., m., A., B., e., a., b., n., c., d. and p."] },
+  { rule := rubi322r3Nondeg, ruleDecl := ``rubi322r3Nondeg,
+    proofs := [(.real, ``OSR.Final322First.rubi322r3Nondeg_real), (.complex, ``OSR.Final322First.rubi322r3Nondeg_complex)],
+    findings := [
+      "strengthened: the conditions b ≠ 0 and d ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_2_r3, which stays refuted.",
+      "independence: m, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; IntegersQ[m, q]",
+      optionalFinding "f., g., m., h., i., q., A., B., e., a., b., c., d., n. and p."] },
+  { rule := rubi322r7Nondeg, ruleDecl := ``rubi322r7Nondeg,
+    proofs := [(.real, ``OSR.Final322Late.rubi322r7Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_2_r7, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegersQ[m, q]; IGtQ[p, 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]",
+      optionalFinding "f., g., m., h., i., q., A., B., e., a., b., c., d., n. and p."] },
+  { rule := rubi322r8Nondeg, ruleDecl := ``rubi322r8Nondeg,
+    proofs := [(.real, ``OSR.Final322Late.rubi322r8Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_2_r8, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, mn, p, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[n, mn], 0]; IGtQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegersQ[m, q]; IGtQ[p, 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]",
+      optionalFinding "f., g., m., h., i., q., A., B., e., a., b., n., c., d. and p."] },
+  { rule := rubi323r11Nondeg, ruleDecl := ``rubi323r11Nondeg,
+    proofs := [(.real, ``OSR.FinalLogRoot.rubi323r11Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition C*(e*f + -1*d*g) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_2_3_r11, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[B, e, g], Multiply[-1, C, Add[Multiply[e, f], Multiply[d, g]]]], 0]",
+      optionalFinding "a., b., c., d., e., f., g., n., A., B. and C."] },
+  { rule := rubi33r14Nondeg, ruleDecl := ``rubi33r14Nondeg,
+    proofs := [(.real, ``OSR.FinalLog.rubi33r14Nondeg_real), (.complex, ``OSR.FinalLog.rubi33r14Nondeg_complex)],
+    findings := [
+      "strengthened: the condition g ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_3_r14, which stays refuted.",
+      recFinding,
+      condFinding "EqQ[c, Multiply[2, d]]; EqQ[Add[Multiply[Power[e, 2], f], Multiply[Power[d, 2], g]], 0]",
+      optionalFinding "c., e. and g."] },
+  { rule := rubi4102r2Nondeg, ruleDecl := ``rubi4102r2Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi4102r2Nondeg_real), (.complex, ``OSR.FinalTrig.rubi4102r2Nondeg_complex)],
+    findings := [
+      "strengthened: the condition f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_0_2_r2, which stays refuted.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IntegersQ[m, n, Multiply[Add[m, n, Multiply[-1, 1]], Power[2, -1]]]",
+      optionalFinding "e., f., m. and n."] },
+  { rule := rubi4103r2Nondeg, ruleDecl := ``rubi4103r2Nondeg,
+    proofs := [(.real, ``OSR.FinalTrigPowers.rubi4103r2Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_0_3_r2, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IntegersQ[m, n, Multiply[Add[m, n], Power[2, -1]]]",
+      optionalFinding "e., f., m. and n."] },
+  { rule := rubi4111r16Nondeg, ruleDecl := ``rubi4111r16Nondeg,
+    proofs := [(.real, ``OSR.FinalRadicalRules.rubi4111r16Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_1_1_r16, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
+      optionalFinding "b., c. and d."] },
+  { rule := rubi4112r11xNondeg, ruleDecl := ``rubi4112r11xNondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi4112r11xNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition n*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_12_r11_x, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[p, 0]; IntegerQ[Multiply[1, Power[n, -1]]]",
+      optionalFinding "a., b., c., d., e., f. and p."] },
+  { rule := rubi4112r12Nondeg, ruleDecl := ``rubi4112r12Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi4112r12Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition n*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_12_r12, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[p, 0]; IntegerQ[Multiply[1, Power[n, -1]]]",
+      optionalFinding "a., b., c., d., e., f. and p."] },
+  { rule := rubi4112r31yNondeg, ruleDecl := ``rubi4112r31yNondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi4112r31yNondeg_real), (.complex, ``OSR.FinalTrig.rubi4112r31yNondeg_complex)],
+    findings := [
+      "strengthened: the condition n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_12_r31_b, which stays refuted.",
+      recFinding,
+      condFinding "EqQ[m, Add[Multiply[n, Power[2, -1]], Multiply[-1, 1]]]",
+      optionalFinding "m., a. and b."] },
+  { rule := rubi4112r32Nondeg, ruleDecl := ``rubi4112r32Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi4112r32Nondeg_real), (.complex, ``OSR.FinalTrig.rubi4112r32Nondeg_complex)],
+    findings := [
+      "strengthened: the condition n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_12_r32, which stays refuted.",
+      recFinding,
+      condFinding "EqQ[m, Add[Multiply[n, Power[2, -1]], Multiply[-1, 1]]]",
+      optionalFinding "m., a. and b."] },
+  { rule := rubi4121r49Nondeg, ruleDecl := ``rubi4121r49Nondeg,
+    proofs := [(.real, ``OSR.FinalRadicalRules.rubi4121r49Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_2_1_r49, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]",
+      optionalFinding "b., e., f., c. and d."] },
+  { rule := rubi4122r1Nondeg, ruleDecl := ``rubi4122r1Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi4122r1Nondeg_real), (.complex, ``OSR.FinalTrig.rubi4122r1Nondeg_complex)],
+    findings := [
+      "strengthened: the condition b*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_2_2_r1, which stays refuted.",
+      recFinding,
+      optionalFinding "e., f., b., m., c., d. and n."] },
+  { rule := rubi415r4Nondeg, ruleDecl := ``rubi415r4Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi415r4Nondeg_real), (.complex, ``OSR.FinalTrig.rubi415r4Nondeg_complex)],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_5_r4, which stays refuted.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]",
+      optionalFinding "a., c., d. and b."] },
+  { rule := rubi4312r21Nondeg, ruleDecl := ``rubi4312r21Nondeg,
+    proofs := [(.real, ``OSR.FinalTrigPowers.rubi4312r21Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_2_r21, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]; IntegerQ[Multiply[m, Power[2, -1]]]",
+      optionalFinding "e., f. and b."] },
+  { rule := rubi4312r24Nondeg, ruleDecl := ``rubi4312r24Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi4312r24Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_2_r24, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]",
+      optionalFinding "e., f. and b."] },
+  { rule := rubi4342r3Nondeg, ruleDecl := ``rubi4342r3Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi4342r3Nondeg_real), (.complex, ``OSR.FinalTrig.rubi4342r3Nondeg_complex)],
+    findings := [
+      "strengthened: the condition f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_4_2_r3, which stays refuted.",
+      recFinding,
+      condFinding "EqQ[A, C]",
+      optionalFinding "a., b., e., f., m., c., d., n. and C."] },
+  { rule := rubi439r13Nondeg, ruleDecl := ``rubi439r13Nondeg,
+    proofs := [(.real, ``OSR.FinalScaledAngle.rubi439r13Nondeg_real), (.complex, ``OSR.FinalScaledAngle.rubi439r13Nondeg_complex)],
+    findings := [
+      "strengthened: the conditions e ≠ 0 and f ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_9_r13, which stays refuted.",
+      "independence: n2 is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
+      optionalFinding "d., e., m., a., b., f., n., c. and n2."] },
+  { rule := rubi439r14Nondeg, ruleDecl := ``rubi439r14Nondeg,
+    proofs := [(.real, ``OSR.FinalScaledAngle.rubi439r14Nondeg_real), (.complex, ``OSR.FinalScaledAngle.rubi439r14Nondeg_complex)],
+    findings := [
+      "strengthened: the conditions e ≠ 0 and f ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_9_r14, which stays refuted.",
+      "independence: n2 is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
+      optionalFinding "d., e., m., a., b., f., n., c. and n2."] },
+  { rule := rubi4513r3Nondeg, ruleDecl := ``rubi4513r3Nondeg,
+    proofs := [(.real, ``OSR.FinalTrigPowers.rubi4513r3Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_3_r3, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IntegerQ[Multiply[Add[p, Multiply[-1, 1]], Power[2, -1]]]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
+      optionalFinding "e., f., p. and b."] },
+  { rule := rubi479r49Nondeg, ruleDecl := ``rubi479r49Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi479r49Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_9_r49, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: e, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
+      optionalFinding "e., a., b., c., d. and n."] },
+  { rule := rubi479r50Nondeg, ruleDecl := ``rubi479r50Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi479r50Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_9_r50, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: e, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
+      optionalFinding "e., a., b., c., d. and n."] },
+  { rule := rubi511r5Nondeg, ruleDecl := ``rubi511r5Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi511r5Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_1_r5, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      optionalFinding "a., b. and c."] },
+  { rule := rubi511r6Nondeg, ruleDecl := ``rubi511r6Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi511r6Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_1_r6, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      recFinding,
+      optionalFinding "a., b. and c."] },
+  { rule := rubi512r11Nondeg, ruleDecl := ``rubi512r11Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi512r11Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c^(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_2_r11, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]",
+      optionalFinding "m., a., b. and c."] },
+  { rule := rubi512r12Nondeg, ruleDecl := ``rubi512r12Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi512r12Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c^(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_2_r12, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[m, 0]",
+      optionalFinding "m., a., b. and c."] },
+  { rule := rubi513r13Nondeg, ruleDecl := ``rubi513r13Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi513r13Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c*d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_3_r13, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[n, 0]",
+      optionalFinding "a., b., c., n. and e."] },
+  { rule := rubi513r14Nondeg, ruleDecl := ``rubi513r14Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi513r14Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c*d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_3_r14, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[n, 0]",
+      optionalFinding "a., b., c., n. and e."] },
+  { rule := rubi514r1Nondeg, ruleDecl := ``rubi514r1Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi514r1Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition e ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_4_r1, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[n, 0]",
+      optionalFinding "a., b., c., n. and e."] },
+  { rule := rubi514r2Nondeg, ruleDecl := ``rubi514r2Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi514r2Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition e ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_4_r2, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[n, 0]",
+      optionalFinding "a., b., c., n. and e."] },
+  { rule := rubi514r41Nondeg, ruleDecl := ``rubi514r41Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi514r41Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c^(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_4_r41, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[Add[Multiply[2, p], 2], 0]; IGtQ[m, 0]",
+      optionalFinding "m., e., p., a., b., c. and n."] },
+  { rule := rubi514r42Nondeg, ruleDecl := ``rubi514r42Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi514r42Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c^(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_1_4_r42, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[Add[Multiply[2, p], 2], 0]; IGtQ[m, 0]",
+      optionalFinding "m., e., p., a., b., c. and n."] },
+  { rule := rubi532r5Nondeg, ruleDecl := ``rubi532r5Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi532r5Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_2_r5, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[p, 0]",
+      optionalFinding "a., b., c. and p."] },
+  { rule := rubi532r6Nondeg, ruleDecl := ``rubi532r6Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi532r6Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_2_r6, which stays refuted.",
+      "domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[p, 0]",
+      optionalFinding "a., b., c. and p."] },
+  { rule := rubi534r19Nondeg, ruleDecl := ``rubi534r19Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi534r19Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition c*Sqrt[d] ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_5_3_4_r19, which stays refuted.",
+      "domain: proved over ℝ only; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; IGtQ[p, 0]; GtQ[d, 0]",
+      optionalFinding "a., b., c., p. and e."] },
+  { rule := rubi679r51Nondeg, ruleDecl := ``rubi679r51Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi679r51Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r51, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: e, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
+      optionalFinding "e., a., b., c., d. and n."] },
+  { rule := rubi679r52Nondeg, ruleDecl := ``rubi679r52Nondeg,
+    proofs := [(.real, ``OSR.FinalTrig.rubi679r52Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r52, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: e, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
+      optionalFinding "e., a., b., c., d. and n."] },
+  { rule := rubi714r21Nondeg, ruleDecl := ``rubi714r21Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi714r21Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c^(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_1_4_r21, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[e, Multiply[Power[c, 2], d]]; IGtQ[Add[Multiply[2, p], 2], 0]; IGtQ[m, 0]",
+      optionalFinding "m., e., p., a., b., c. and n."] },
+  { rule := rubi723r18Nondeg, ruleDecl := ``rubi723r18Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi723r18Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_3_r18, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; IGtQ[Multiply[2, p], 0]",
+      optionalFinding "e1., p., e2., a., b., c. and n."] },
+  { rule := rubi724r38Nondeg, ruleDecl := ``rubi724r38Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi724r38Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition b*c^(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_4_r38, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
+      recFinding,
+      condFinding "EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[Add[Multiply[2, p], 2], 0]; IGtQ[m, 0]",
+      optionalFinding "m., e., p., a., b., c. and n."] },
+  { rule := rubi726r17Nondeg, ruleDecl := ``rubi726r17Nondeg,
+    proofs := [(.real, ``OSR.FinalInverse.rubi726r17Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "strengthened: the condition p ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_6_r17, which stays refuted.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
+      "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
+      recFinding,
+      condFinding "IGtQ[n, 0]",
+      optionalFinding "a. and n."] }
+]
+
+theorem catalogPart29_wellFormed : ∀ e ∈ catalogPart29,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [catalogPart29, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl <;> decide
 
 /-- The rules with a proof or a counterexample, in v0.1 file order. -/
 def catalogVerified : List CEntry :=
-  (catalogPart1 ++ catalogPart2 ++ catalogPart3 ++ catalogPart4 ++ catalogPart5 ++ catalogPart6 ++ catalogPart7 ++ catalogPart8 ++ catalogPart9 ++ catalogPart10 ++ catalogPart11 ++ catalogPart12 ++ catalogPart13 ++ catalogPart14 ++ catalogPart15 ++ catalogPart16 ++ catalogPart17 ++ catalogPart18 ++ catalogPart19 ++ catalogPart20 ++ catalogPart21 ++ catalogPart22 ++ catalogPart23 ++ catalogPart24 ++ catalogPart25 ++ catalogPart26 ++ catalogPart27).filter (fun e => !IntegrationBounds.replaced.contains e.rule.id)
+  (catalogPart1 ++ catalogPart2 ++ catalogPart3 ++ catalogPart4 ++ catalogPart5 ++ catalogPart6 ++ catalogPart7 ++ catalogPart8 ++ catalogPart9 ++ catalogPart10 ++ catalogPart11 ++ catalogPart12 ++ catalogPart13 ++ catalogPart14 ++ catalogPart15 ++ catalogPart16 ++ catalogPart17 ++ catalogPart18 ++ catalogPart19 ++ catalogPart20 ++ catalogPart21 ++ catalogPart22 ++ catalogPart23 ++ catalogPart24 ++ catalogPart25 ++ catalogPart26 ++ catalogPart27 ++ catalogPart28 ++ catalogPart29).filter (fun e => !IntegrationBounds.replaced.contains e.rule.id)
 
 /-- Strengthened variants of `OSR.IntegrationNum1` proved in later modules and catalogued in
 `catalogVerified`. -/
@@ -25108,7 +26929,176 @@ def promotedVariants : List String := [
   "integration.rubi_4_1_5_r35_nondegenerate",
   "integration.rubi_4_1_5_r36_nondegenerate",
   "integration.rubi_4_1_6_r2_nondegenerate",
-  "integration.rubi_4_3_10_r5_nondegenerate"]
+  "integration.rubi_4_3_10_r5_nondegenerate",
+  "integration.rubi_2_3_r37_nondegenerate",
+  "integration.rubi_2_3_r54_nondegenerate",
+  "integration.rubi_3_2_2_r16_nondegenerate",
+  "integration.rubi_6_7_7_r5_nondegenerate",
+  "integration.rubi_6_7_7_r6_nondegenerate",
+  "integration.rubi_1_2_1_2_r67_nondegenerate",
+  "integration.rubi_3_2_2_r3_nondegenerate",
+  "integration.rubi_3_3_r14_nondegenerate",
+  "integration.rubi_4_1_0_2_r2_nondegenerate",
+  "integration.rubi_4_1_12_r31_b_nondegenerate",
+  "integration.rubi_4_1_12_r32_nondegenerate",
+  "integration.rubi_4_1_2_2_r1_nondegenerate",
+  "integration.rubi_4_1_5_r4_nondegenerate",
+  "integration.rubi_4_3_4_2_r3_nondegenerate",
+  "integration.rubi_4_3_9_r13_nondegenerate",
+  "integration.rubi_4_3_9_r14_nondegenerate",
+  "integration.rubi_5_1_2_r10_nondegenerate",
+  "integration.rubi_5_1_2_r3_nondegenerate",
+  "integration.rubi_5_1_2_r4_nondegenerate",
+  "integration.rubi_5_1_2_r9_nondegenerate",
+  "integration.rubi_5_1_3_r3_nondegenerate",
+  "integration.rubi_5_1_3_r4_nondegenerate",
+  "integration.rubi_5_1_4_r33_nondegenerate",
+  "integration.rubi_5_1_4_r34_nondegenerate",
+  "integration.rubi_5_1_4_r45_nondegenerate",
+  "integration.rubi_5_1_4_r46_nondegenerate",
+  "integration.rubi_5_1_5_r3_nondegenerate",
+  "integration.rubi_5_1_5_r4_nondegenerate",
+  "integration.rubi_5_3_2_r15_nondegenerate",
+  "integration.rubi_5_3_2_r16_nondegenerate",
+  "integration.rubi_5_3_3_r10_nondegenerate",
+  "integration.rubi_5_3_4_r104_nondegenerate",
+  "integration.rubi_5_3_4_r11_nondegenerate",
+  "integration.rubi_5_3_4_r27_nondegenerate",
+  "integration.rubi_5_3_4_r31_nondegenerate",
+  "integration.rubi_5_3_4_r59_nondegenerate",
+  "integration.rubi_5_3_4_r60_nondegenerate",
+  "integration.rubi_5_3_4_r62_nondegenerate",
+  "integration.rubi_5_3_4_r63_nondegenerate",
+  "integration.rubi_5_3_4_r67_nondegenerate",
+  "integration.rubi_5_3_4_r69_nondegenerate",
+  "integration.rubi_5_3_4_r73_nondegenerate",
+  "integration.rubi_5_3_4_r74_nondegenerate",
+  "integration.rubi_5_3_4_r81_nondegenerate",
+  "integration.rubi_5_3_4_r9_nondegenerate",
+  "integration.rubi_5_3_5_r8_nondegenerate",
+  "integration.rubi_5_3_6_r60_nondegenerate",
+  "integration.rubi_3_1_5_r1_nondegenerate",
+  "integration.rubi_3_2_2_r17_nondegenerate",
+  "integration.rubi_3_2_2_r1_nondegenerate",
+  "integration.rubi_3_2_2_r2_nondegenerate",
+  "integration.rubi_3_5_r20_nondegenerate",
+  "integration.rubi_6_1_11_r13_nondegenerate",
+  "integration.rubi_6_1_11_r14_nondegenerate",
+  "integration.rubi_6_1_12_r41_nondegenerate",
+  "integration.rubi_6_1_12_r42_nondegenerate",
+  "integration.rubi_6_7_8_r13_nondegenerate",
+  "integration.rubi_6_7_8_r14_nondegenerate",
+  "integration.rubi_6_7_8_r15_nondegenerate",
+  "integration.rubi_6_7_8_r16_nondegenerate",
+  "integration.rubi_4_3_1_1_r11_nondegenerate",
+  "integration.rubi_4_3_1_1_r6_nondegenerate",
+  "integration.rubi_4_3_3_1_r18_nondegenerate",
+  "integration.rubi_4_3_4_2_r14_nondegenerate",
+  "integration.rubi_4_3_4_2_r15_nondegenerate",
+  "integration.rubi_4_1_0_2_r15_nondegenerate",
+  "integration.rubi_4_1_1_3_r1_nondegenerate",
+  "integration.rubi_4_3_11_r19_nondegenerate",
+  "integration.rubi_4_3_11_r20_nondegenerate",
+  "integration.rubi_4_3_1_2_r1_nondegenerate",
+  "integration.rubi_4_3_1_2_r22_nondegenerate",
+  "integration.rubi_4_3_1_2_r23_nondegenerate",
+  "integration.rubi_4_3_1_2_r25_nondegenerate",
+  "integration.rubi_4_5_10_r6_nondegenerate",
+  "integration.rubi_4_5_10_r7_nondegenerate",
+  "integration.rubi_4_5_10_r8_nondegenerate",
+  "integration.rubi_4_5_10_r9_nondegenerate",
+  "integration.rubi_4_5_11_r17_x_nondegenerate",
+  "integration.rubi_4_5_11_r18_nondegenerate",
+  "integration.rubi_4_5_1_2_r23_nondegenerate",
+  "integration.rubi_4_5_1_2_r55_nondegenerate",
+  "integration.rubi_4_5_1_2_r62_nondegenerate",
+  "integration.rubi_4_5_1_2_r75_nondegenerate",
+  "integration.rubi_4_5_1_2_r7_nondegenerate",
+  "integration.rubi_4_5_1_4_r12_nondegenerate",
+  "integration.rubi_4_5_2_2_r39_nondegenerate",
+  "integration.rubi_4_5_3_1_r18_nondegenerate",
+  "integration.rubi_4_5_3_1_r1_nondegenerate",
+  "integration.rubi_4_5_3_1_r22_nondegenerate",
+  "integration.rubi_4_5_3_1_r23_nondegenerate",
+  "integration.rubi_4_5_3_1_r26_nondegenerate",
+  "integration.rubi_4_5_3_1_r30_nondegenerate",
+  "integration.rubi_4_5_3_1_r34_nondegenerate",
+  "integration.rubi_4_5_3_1_r39_nondegenerate",
+  "integration.rubi_4_5_4_1_r16_nondegenerate",
+  "integration.rubi_4_5_4_1_r5_nondegenerate",
+  "integration.rubi_4_5_4_2_r23_nondegenerate",
+  "integration.rubi_4_5_4_2_r24_nondegenerate",
+  "integration.rubi_4_5_4_2_r27_nondegenerate",
+  "integration.rubi_4_5_4_2_r28_nondegenerate",
+  "integration.rubi_4_5_4_2_r31_nondegenerate",
+  "integration.rubi_4_5_4_2_r32_nondegenerate",
+  "integration.rubi_4_5_4_2_r33_nondegenerate",
+  "integration.rubi_4_5_4_2_r34_nondegenerate",
+  "integration.rubi_4_5_4_2_r3_nondegenerate",
+  "integration.rubi_4_5_4_2_r4_nondegenerate",
+  "integration.rubi_4_7_6_r6_nondegenerate",
+  "integration.rubi_4_7_6_r7_nondegenerate",
+  "integration.rubi_6_7_6_r18_nondegenerate",
+  "integration.rubi_6_7_6_r19_nondegenerate",
+  "integration.rubi_6_7_6_r20_nondegenerate",
+  "integration.rubi_6_7_6_r21_nondegenerate",
+  "integration.rubi_6_7_6_r6_nondegenerate",
+  "integration.rubi_6_7_6_r7_nondegenerate",
+  "integration.rubi_6_7_6_r8_nondegenerate",
+  "integration.rubi_6_7_6_r9_nondegenerate",
+  "integration.rubi_7_1_2_r5_nondegenerate",
+  "integration.rubi_7_1_4_r17_nondegenerate",
+  "integration.rubi_7_1_5_r8_nondegenerate",
+  "integration.rubi_7_2_2_r5_nondegenerate",
+  "integration.rubi_7_2_4_r42_nondegenerate",
+  "integration.rubi_7_2_4_r43_nondegenerate",
+  "integration.rubi_7_3_2_r15_nondegenerate",
+  "integration.rubi_7_3_2_r16_nondegenerate",
+  "integration.rubi_5_3_7_r47_nondegenerate",
+  "integration.rubi_5_3_7_r49_nondegenerate",
+  "integration.rubi_1_2_1_2_r62_nondegenerate",
+  "integration.rubi_1_2_1_2_r63_nondegenerate",
+  "integration.rubi_1_3_1_r1_nondegenerate",
+  "integration.rubi_1_3_3_r23_nondegenerate",
+  "integration.rubi_3_1_4_r3_nondegenerate",
+  "integration.rubi_3_1_5_r27_nondegenerate",
+  "integration.rubi_3_1_5_r4_nondegenerate",
+  "integration.rubi_3_2_1_r15_nondegenerate",
+  "integration.rubi_3_2_1_r16_nondegenerate",
+  "integration.rubi_3_2_1_r17_nondegenerate",
+  "integration.rubi_3_2_1_r18_nondegenerate",
+  "integration.rubi_3_2_2_r7_nondegenerate",
+  "integration.rubi_3_2_2_r8_nondegenerate",
+  "integration.rubi_3_2_3_r11_nondegenerate",
+  "integration.rubi_4_1_0_3_r2_nondegenerate",
+  "integration.rubi_4_1_1_1_r16_nondegenerate",
+  "integration.rubi_4_1_12_r11_x_nondegenerate",
+  "integration.rubi_4_1_12_r12_nondegenerate",
+  "integration.rubi_4_1_2_1_r49_nondegenerate",
+  "integration.rubi_4_3_1_2_r21_nondegenerate",
+  "integration.rubi_4_3_1_2_r24_nondegenerate",
+  "integration.rubi_4_5_1_3_r3_nondegenerate",
+  "integration.rubi_4_7_9_r49_nondegenerate",
+  "integration.rubi_4_7_9_r50_nondegenerate",
+  "integration.rubi_5_1_1_r5_nondegenerate",
+  "integration.rubi_5_1_1_r6_nondegenerate",
+  "integration.rubi_5_1_2_r11_nondegenerate",
+  "integration.rubi_5_1_2_r12_nondegenerate",
+  "integration.rubi_5_1_3_r13_nondegenerate",
+  "integration.rubi_5_1_3_r14_nondegenerate",
+  "integration.rubi_5_1_4_r1_nondegenerate",
+  "integration.rubi_5_1_4_r2_nondegenerate",
+  "integration.rubi_5_1_4_r41_nondegenerate",
+  "integration.rubi_5_1_4_r42_nondegenerate",
+  "integration.rubi_5_3_2_r5_nondegenerate",
+  "integration.rubi_5_3_2_r6_nondegenerate",
+  "integration.rubi_5_3_4_r19_nondegenerate",
+  "integration.rubi_6_7_9_r51_nondegenerate",
+  "integration.rubi_6_7_9_r52_nondegenerate",
+  "integration.rubi_7_1_4_r21_nondegenerate",
+  "integration.rubi_7_2_3_r18_nondegenerate",
+  "integration.rubi_7_2_4_r38_nondegenerate",
+  "integration.rubi_7_2_6_r17_nondegenerate"]
 
 /-- The unproved numerical candidates, excluding variants promoted to the verified catalogue. -/
 def pendingEntries : List CEntry :=
@@ -25135,7 +27125,7 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
     · rcases List.mem_append.mp he with he | h
       · have he := (List.mem_filter.mp he).1
         simp only [List.mem_append] at he
-        rcases he with (((((((((((((((((((((((((h | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h
+        rcases he with (((((((((((((((((((((((((((h | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h
         · exact catalogPart1_wellFormed e h
         · exact catalogPart2_wellFormed e h
         · exact catalogPart3_wellFormed e h
@@ -25163,6 +27153,8 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
         · exact catalogPart25_wellFormed e h
         · exact catalogPart26_wellFormed e h
         · exact catalogPart27_wellFormed e h
+        · exact catalogPart28_wellFormed e h
+        · exact catalogPart29_wellFormed e h
       · exact IntegrationNum1.entries_wellFormed e (List.mem_filter.mp h).1
     · exact IntegrationRecovered.entries_wellFormed e (List.mem_filter.mp h).1
   · exact IntegrationBounds.entries_wellFormed e h
