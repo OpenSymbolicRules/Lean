@@ -1,6 +1,7 @@
 import OSR.IntegrationBounds
 import OSR.IntegrationRecovered
 import OSR.IntegrationLp36
+import OSR.IntegrationLp37
 import OSR.Calculus
 import OSR.IntegrationCandidate
 import OSR.IntegrationAcosh
@@ -27292,25 +27293,27 @@ def inheritingVariantIds : List String :=
 
 /-- A verified entry with its later evidence (lot lp36) and inherited source findings. -/
 def laterEntry (e : CEntry) : CEntry :=
-  IntegrationLp36.apply
-    (if inheritingVariantIds.contains e.rule.id then inheritFindings catalogBase e else e)
+  IntegrationLp37.apply (IntegrationLp36.apply
+    (if inheritingVariantIds.contains e.rule.id then inheritFindings catalogBase e else e))
 
 theorem laterEntry_rule (e : CEntry) : (laterEntry e).rule = e.rule := by
-  unfold laterEntry; rw [IntegrationLp36.apply_rule]; split
+  unfold laterEntry; rw [IntegrationLp37.apply_rule, IntegrationLp36.apply_rule]; split
   · exact inheritFindings_rule _ _
   · rfl
 
 /-- The verified rules with the evidence of lot lp36 (`OSR.IntegrationLp36`) and its new
 strengthened variants. -/
 def catalogVerified : List CEntry :=
-  catalogVerifiedBase.map laterEntry ++ IntegrationLp36.variants.map (inheritFindings catalogBase)
+  catalogVerifiedBase.map laterEntry ++
+    IntegrationLp36.variants.map (IntegrationLp37.apply ∘ inheritFindings catalogBase) ++
+    IntegrationLp37.variants.map (inheritFindings catalogBase)
 
 /-- The Integration catalogue with the later evidence applied to every part. -/
 def catalog : List CEntry :=
   catalogVerified ++
     (pendingEntries ++
       IntegrationRecovered.entries.filter (fun e => !IntegrationBounds.replaced.contains e.rule.id) ++
-      boundsEntries).map IntegrationLp36.apply
+      boundsEntries).map (IntegrationLp37.apply ∘ IntegrationLp36.apply)
 
 /-- Every catalogue rule is well formed: recursive rules (with or without
 substitutions) by `recOk`, the others by `wellFormed`. -/
@@ -27364,14 +27367,18 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
   intro e he
   rcases List.mem_append.mp he with h | h
   · rcases List.mem_append.mp h with h | h
-    · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
-      rw [laterEntry_rule]
-      exact catalogBase_wellFormed e0 (List.mem_append_left _ (List.mem_append_left _ (List.mem_append_left _ h0)))
+    · rcases List.mem_append.mp h with h | h
+      · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
+        rw [laterEntry_rule]
+        exact catalogBase_wellFormed e0 (List.mem_append_left _ (List.mem_append_left _ (List.mem_append_left _ h0)))
+      · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
+        rw [Function.comp_apply, IntegrationLp37.apply_rule, inheritFindings_rule]
+        exact IntegrationLp36.variants_wellFormed e0 h0
     · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
       rw [inheritFindings_rule]
-      exact IntegrationLp36.variants_wellFormed e0 h0
+      exact IntegrationLp37.variants_wellFormed e0 h0
   · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
-    rw [IntegrationLp36.apply_rule]
+    rw [Function.comp_apply, IntegrationLp37.apply_rule, IntegrationLp36.apply_rule]
     apply catalogBase_wellFormed e0
     show e0 ∈ catalogVerifiedBase ++ pendingEntries ++
       IntegrationRecovered.entries.filter (fun e => !IntegrationBounds.replaced.contains e.rule.id) ++

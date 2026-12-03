@@ -109,3 +109,17 @@ conditions to refuted source rules (`IntegrationLp36.variants`): four proved ove
 over ℝ only and three over ℂ only. A strengthened variant carries the descriptive findings of its
 source rule (independence, transcription, matching; `Integration.inheritFindings`), as do the six
 6.1.12 variants of the previous lot.
+
+## Second evidence lot (lp37)
+
+`OSR/IntegrationLp37.lean` follows the same contract as `OSR/IntegrationLp36.lean` and is
+applied after it, including to the variants of lp36. It settles every entry that was still
+unproved over ℝ with a reviewed mapping and the reviewed complex ones: 61 proofs over ℝ (15 of
+them vacuous, the conditions leaving no point where the integrand is defined on a
+neighbourhood, which a `vacuous:` finding records), 4 over ℂ, and counterexamples for the rest,
+among them the twenty strengthened variants that were only checked numerically, refuted over ℝ.
+Eighteen of the counterexamples were already compiled in earlier hand-written modules and are now
+cited. It also adds 15 strengthened variants; three of them strengthen a source rule proved over ℝ
+and are proved over ℂ as well (6.7.7 #30, 6.7.8 #3, #4). A strengthened variant must prove its
+rule in a domain where the source rule is not proved. The proof of 4.5.2.1 #39 over ℝ is stated
+for the bounds definition of the rule, which the catalogue uses.

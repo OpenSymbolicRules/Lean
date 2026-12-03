@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Settle the Integration entries still unproved over ℝ (OSR/IntegrationLp37):
+  61 proofs over ℝ (15 vacuous) and 4 over ℂ, counterexamples for the others
+  (including the twenty numerically checked strengthened variants), and 15
+  more strengthened variants.
 - Add later evidence to existing Integration entries (OSR/IntegrationLp36):
   24 proofs (22 over ℝ, 2 over ℂ) and 252 counterexamples (61 over ℝ, 191 over
   ℂ), including the refutation over ℝ of RUBI 4.1.12 #83, #84, 1.1.4.1 #11,

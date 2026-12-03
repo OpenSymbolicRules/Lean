@@ -451,6 +451,61 @@ check:
 	lake env leanchecker OSR.Handoff.SourceTanPowers
 	lake env leanchecker OSR.Handoff.SourceTrigQuotient
 	lake env leanchecker OSR.IntegrationLp36
+	lake env leanchecker OSR.Handoff.ReauthLogLocal
+	lake env leanchecker OSR.Handoff.ReauthLogInteger
+	lake env leanchecker OSR.Handoff.ReauthLogRepair
+	lake env leanchecker OSR.Handoff.Lp37LogBoundary
+	lake env leanchecker OSR.Handoff.Lp37TrigStrict
+	lake env leanchecker OSR.Handoff.Lp37Algebra
+	lake env leanchecker OSR.Handoff.Lp37AlgebraBranches
+	lake env leanchecker OSR.Handoff.Lp37AlgebraCosh
+	lake env leanchecker OSR.Handoff.Lp37AlgebraHyper
+	lake env leanchecker OSR.Handoff.Lp37AlgebraPole
+	lake env leanchecker OSR.Handoff.Lp37AlgebraRec
+	lake env leanchecker OSR.Handoff.Lp37AlgebraTrig
+	lake env leanchecker OSR.Handoff.Lp37ComplexCotRepair
+	lake env leanchecker OSR.Handoff.Lp37ComplexTanRepair
+	lake env leanchecker OSR.Handoff.Lp37HalfExponent
+	lake env leanchecker OSR.Handoff.Lp37InverseCosh
+	lake env leanchecker OSR.Handoff.Lp37InverseCot
+	lake env leanchecker OSR.Handoff.Lp37InverseCotRepair
+	lake env leanchecker OSR.Handoff.Lp37InverseEmpty
+	lake env leanchecker OSR.Handoff.Lp37InverseHyper
+	lake env leanchecker OSR.Handoff.Lp37InverseHyperGeneral
+	lake env leanchecker OSR.Handoff.Lp37InverseHyperRepair
+	lake env leanchecker OSR.Handoff.Lp37InverseLog
+	lake env leanchecker OSR.Handoff.Lp37InverseRoots
+	lake env leanchecker OSR.Handoff.Lp37InverseScale
+	lake env leanchecker OSR.Handoff.Lp37InverseZeroSlope
+	lake env leanchecker OSR.Handoff.Lp37IteratedLog
+	lake env leanchecker OSR.Handoff.Lp37LogCut
+	lake env leanchecker OSR.Handoff.Lp37LogSetA
+	lake env leanchecker OSR.Handoff.Lp37LogSetB
+	lake env leanchecker OSR.Handoff.Lp37LogSetC
+	lake env leanchecker OSR.Handoff.Lp37OtherCarriers
+	lake env leanchecker OSR.Handoff.Lp37Partial
+	lake env leanchecker OSR.Handoff.Lp37RadicalSign
+	lake env leanchecker OSR.Handoff.Lp37RealIsotropic
+	lake env leanchecker OSR.Handoff.Lp37Reciprocal
+	lake env leanchecker OSR.Handoff.Lp37SecantPole
+	lake env leanchecker OSR.Handoff.Lp37SecantRec
+	lake env leanchecker OSR.Handoff.Lp37SineRoot
+	lake env leanchecker OSR.Handoff.Lp37SourceCuts
+	lake env leanchecker OSR.Handoff.Lp37Tangent
+	lake env leanchecker OSR.Handoff.Lp37Three
+	lake env leanchecker OSR.Handoff.Lp37Trig474
+	lake env leanchecker OSR.Handoff.Lp37Trig474Cut
+	lake env leanchecker OSR.Handoff.Lp37TrigChart
+	lake env leanchecker OSR.Handoff.Lp37TrigCosXLog
+	lake env leanchecker OSR.Handoff.Lp37TrigRadicalCuts
+	lake env leanchecker OSR.Handoff.Lp37TrigRadicals
+	lake env leanchecker OSR.Handoff.Lp37TrigRepairs
+	lake env leanchecker OSR.Handoff.Lp37TrigSinXLog
+	lake env leanchecker OSR.Handoff.Lp37TrigSineChart
+	lake env leanchecker OSR.Handoff.Lp37TrigSineStationary
+	lake env leanchecker OSR.Handoff.Lp37TrigStationary
+	lake env leanchecker OSR.Handoff.Lp39BoundsOwner
+	lake env leanchecker OSR.IntegrationLp37
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

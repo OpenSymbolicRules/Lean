@@ -39,7 +39,7 @@ private def t : Expr := .var "t"
 -- The twenty rules of the syntactic inventory (FreeQ or NeQ conditions,
 -- registered heads, no Int in the result) are migrated or reported, plus
 -- 110 rules with residual integrals and seven unmigrated ones.
-#guard Integration.catalogVerified.length + Integration.notMigrated.length == 3365
+#guard Integration.catalogVerified.length + Integration.notMigrated.length == 3380
 #guard Integration.notMigrated.length == 529
 -- A RUBI rule is catalogued once; independently identified strengthened and
 -- generalized variants may share the source rule's legacy id.
@@ -48,11 +48,11 @@ private def t : Expr := .var "t"
       !e.findings.any (·.startsWith "strengthened:") &&
       !e.findings.any (·.startsWith "generalized:")).filterMap (·.rule.legacyId)
   ls.eraseDups.length == ls.length
-#guard (Integration.catalogVerified.filter (·.rule.shape == .antiderivRec)).length == 2195
-#guard (Integration.catalogVerified.filter (!·.rule.conditions.isEmpty)).length == 2667
+#guard (Integration.catalogVerified.filter (·.rule.shape == .antiderivRec)).length == 2208
+#guard (Integration.catalogVerified.filter (!·.rule.conditions.isEmpty)).length == 2682
 -- RUBI rules with EqQ conditions are stated with relation1#eq (Cond.eq).
 #guard (Integration.catalogVerified.filter fun e =>
-    e.rule.conditions.any fun | .eq _ _ => true | _ => false).length == 1331
+    e.rule.conditions.any fun | .eq _ _ => true | _ => false).length == 1341
 
 -- RUBI 4.16.1: the new degenerate-coefficient cases are refuted in both
 -- domains, with no proof or unresolved domain accidentally attached.
@@ -75,6 +75,7 @@ private def degenerateCoefficientIds : List String := [
 -- least one, declares it in a `strengthened:` finding and is proved in both
 -- domains.
 private def strengthenedIds : List String := [
+  "integration.rubi_6_7_7_r30_nondegenerate", "integration.rubi_6_7_8_r3_nondegenerate", "integration.rubi_6_7_8_r4_nondegenerate", "integration.rubi_4_1_5_r1_nondegenerate",
   "integration.rubi_4_1_1_3_r3_nondegenerate", "integration.rubi_4_1_5_r5_nondegenerate", "integration.rubi_4_1_6_r36_nondegenerate", "integration.rubi_4_1_6_r37_nondegenerate",
   "integration.rubi_4_1_2_2_r38_nondegenerate", "integration.rubi_4_1_3_1_r5_nondegenerate",
   "integration.rubi_2_3_r37_nondegenerate", "integration.rubi_2_3_r54_nondegenerate", "integration.rubi_3_2_2_r16_nondegenerate", "integration.rubi_6_7_7_r5_nondegenerate", "integration.rubi_6_7_7_r6_nondegenerate", "integration.rubi_1_2_1_2_r67_nondegenerate", "integration.rubi_3_2_2_r3_nondegenerate", "integration.rubi_3_3_r14_nondegenerate", "integration.rubi_4_1_0_2_r2_nondegenerate", "integration.rubi_4_1_12_r31_b_nondegenerate", "integration.rubi_4_1_12_r32_nondegenerate", "integration.rubi_4_1_2_2_r1_nondegenerate", "integration.rubi_4_1_5_r4_nondegenerate", "integration.rubi_4_3_4_2_r3_nondegenerate", "integration.rubi_4_3_9_r13_nondegenerate", "integration.rubi_4_3_9_r14_nondegenerate",
@@ -219,7 +220,7 @@ private def strengthenedIds : List String := [
     match Integration.catalog.find? (·.rule.id ++ "_nondegenerate" == id) with
     | none => false
     | some o =>
-      o.rule.legacyId == v.rule.legacyId && o.proofs.isEmpty &&
+      o.rule.legacyId == v.rule.legacyId && v.proofs.any (fun p => (o.proofs.lookup p.1).isNone) &&
       o.rule.body == v.rule.body && o.rule.result == v.rule.result &&
       o.rule.conditions.length < v.rule.conditions.length &&
       v.rule.conditions.take o.rule.conditions.length == o.rule.conditions &&
@@ -228,6 +229,7 @@ private def strengthenedIds : List String := [
 -- Strengthened variants proved over ℝ only: the complex domain stays unproved, with a
 -- `domain:` finding replacing the `numerical:` one, or is refuted.
 private def strengthenedRealIds : List String := [
+  "integration.source_4_1_2_3_r17_nondegenerate", "integration.source_4_1_2_3_r21_nondegenerate", "integration.source_4_1_3_1_r40_nondegenerate", "integration.source_4_5_1_2_r43_nondegenerate", "integration.source_4_5_2_1_r14_nondegenerate", "integration.source_4_5_2_1_r29_nondegenerate", "integration.source_4_5_2_1_r33_nondegenerate", "integration.source_4_5_2_2_r32_nondegenerate", "integration.source_7_3_7_r35_nondegenerate", "integration.source_7_3_7_r47_nondegenerate",
   "integration.source_4_1_2_3_r13_nondegenerate", "integration.source_4_1_2_3_r20_nondegenerate", "integration.source_4_1_2_3_r7_nondegenerate", "integration.source_4_1_3_1_r41_nondegenerate", "integration.source_4_5_1_4_r14_nondegenerate", "integration.source_4_5_4_1_r11_nondegenerate", "integration.source_5_1_2_r2_nondegenerate", "integration.source_5_1_4_r6_nondegenerate",
   "integration.rubi_6_1_12_r35_nondegenerate", "integration.rubi_6_1_12_r36_nondegenerate", "integration.rubi_6_1_12_r43_nondegenerate", "integration.rubi_6_1_12_r44_nondegenerate", "integration.rubi_6_1_12_r67_nondegenerate", "integration.rubi_6_1_12_r68_nondegenerate",
   "integration.rubi_4_1_1_2_r33_nondegenerate", "integration.rubi_4_1_2_1_r90_nondegenerate", "integration.rubi_4_1_2_3_r8_nondegenerate", "integration.rubi_4_5_2_1_r24_nondegenerate", "integration.rubi_4_5_2_2_r20_nondegenerate",
@@ -325,7 +327,7 @@ private def strengthenedRealIds : List String := [
     match Integration.catalog.find? (·.rule.id ++ "_nondegenerate" == id) with
     | none => false
     | some o =>
-      o.rule.legacyId == v.rule.legacyId && o.proofs.isEmpty &&
+      o.rule.legacyId == v.rule.legacyId && v.proofs.any (fun p => (o.proofs.lookup p.1).isNone) &&
       o.rule.body == v.rule.body && o.rule.result == v.rule.result &&
       o.rule.conditions.length < v.rule.conditions.length &&
       v.rule.conditions.take o.rule.conditions.length == o.rule.conditions &&
@@ -335,7 +337,7 @@ private def strengthenedRealIds : List String := [
 
 -- Strengthened variants proved over ℂ only: the real domain stays unproved.
 private def strengthenedComplexIds : List String := [
-  "integration.rubi_4_1_5_r1_nondegenerate", "integration.rubi_4_1_6_r21_nondegenerate", "integration.rubi_4_1_6_r22_nondegenerate"]
+  "integration.rubi_4_1_6_r21_nondegenerate", "integration.rubi_4_1_6_r22_nondegenerate", "integration.source_4_3_10_r9_nondegenerate", "integration.source_4_3_12_r6_nondegenerate"]
 
 #guard strengthenedComplexIds.all fun id =>
   match Integration.catalogVerified.find? (·.rule.id == id) with
@@ -344,12 +346,13 @@ private def strengthenedComplexIds : List String := [
     match Integration.catalog.find? (·.rule.id ++ "_nondegenerate" == id) with
     | none => false
     | some o =>
-      o.rule.legacyId == v.rule.legacyId && o.proofs.isEmpty &&
+      o.rule.legacyId == v.rule.legacyId && v.proofs.any (fun p => (o.proofs.lookup p.1).isNone) &&
       o.rule.body == v.rule.body && o.rule.result == v.rule.result &&
       o.rule.conditions.length < v.rule.conditions.length &&
       v.rule.conditions.take o.rule.conditions.length == o.rule.conditions &&
       (v.proofs.lookup .complex).isSome && (v.proofs.lookup .real).isNone &&
-      v.unproved == [.real] && v.findings.any (·.startsWith "domain:")
+      ((v.unproved == [.real] && v.findings.any (·.startsWith "domain:")) ||
+        (v.unproved.isEmpty && (v.counterexamples.lookup .real).isSome))
 
 #guard
   let ids := (Integration.catalogVerified.filter fun e =>
@@ -941,18 +944,43 @@ private def rules : List CRule :=
   "integration.rubi_4_5_2_1_r24_nondegenerate", "integration.rubi_4_5_2_2_r20_nondegenerate", "integration.rubi_6_1_12_r35_nondegenerate",
   "integration.rubi_6_1_12_r36_nondegenerate", "integration.rubi_6_1_12_r43_nondegenerate", "integration.rubi_6_1_12_r44_nondegenerate",
   "integration.rubi_6_1_12_r67_nondegenerate", "integration.rubi_6_1_12_r68_nondegenerate", "integration.rubi_4_1_1_3_r3_nondegenerate",
-  "integration.rubi_4_1_5_r5_nondegenerate", "integration.rubi_4_1_6_r36_nondegenerate", "integration.rubi_4_1_6_r37_nondegenerate",
-  "integration.source_4_1_2_3_r13_nondegenerate", "integration.source_4_1_2_3_r20_nondegenerate", "integration.source_4_1_2_3_r7_nondegenerate",
-  "integration.source_4_1_3_1_r41_nondegenerate", "integration.source_4_5_1_4_r14_nondegenerate", "integration.source_4_5_4_1_r11_nondegenerate",
-  "integration.source_5_1_2_r2_nondegenerate", "integration.source_5_1_4_r6_nondegenerate", "integration.source_1_1_1_2_r22",
-  "integration.source_1_2_2_3_r34", "integration.source_1_2_2_3_r35", "integration.source_1_2_2_7_r11",
-  "integration.source_1_2_2_7_r12", "integration.source_1_4_3_r31", "integration.source_4_1_2_1_r47",
-  "integration.source_4_1_2_3_r11", "integration.source_4_1_3_1_r20", "integration.source_4_1_6_r44",
-  "integration.source_4_1_6_r45", "integration.source_4_5_1_4_r5", "integration.source_6_7_9_r46",
-  "integration.source_6_7_9_r47", "integration.source_4_1_6_r46", "integration.source_4_1_6_r47",
-  "integration.source_4_5_1_4_r20", "integration.source_4_7_9_r69", "integration.source_4_7_9_r70",
-  "integration.source_6_7_9_r71", "integration.source_6_7_9_r72", "integration.source_6_7_9_r74",
-  "integration.source_6_7_9_r77", "integration.rubi_6_1_12_r37", "integration.rubi_6_1_12_r38"]
+  "integration.rubi_4_1_5_r1_nondegenerate", "integration.rubi_4_1_5_r5_nondegenerate", "integration.rubi_4_1_6_r36_nondegenerate",
+  "integration.rubi_4_1_6_r37_nondegenerate", "integration.source_4_1_2_3_r13_nondegenerate", "integration.source_4_1_2_3_r20_nondegenerate",
+  "integration.source_4_1_2_3_r7_nondegenerate", "integration.source_4_1_3_1_r41_nondegenerate", "integration.source_4_5_1_4_r14_nondegenerate",
+  "integration.source_4_5_4_1_r11_nondegenerate", "integration.source_5_1_2_r2_nondegenerate", "integration.source_5_1_4_r6_nondegenerate",
+  "integration.rubi_6_7_7_r30_nondegenerate", "integration.rubi_6_7_8_r3_nondegenerate", "integration.rubi_6_7_8_r4_nondegenerate",
+  "integration.source_4_1_2_3_r17_nondegenerate", "integration.source_4_1_2_3_r21_nondegenerate", "integration.source_4_1_3_1_r40_nondegenerate",
+  "integration.source_4_5_1_2_r43_nondegenerate", "integration.source_4_5_2_1_r14_nondegenerate", "integration.source_4_5_2_1_r29_nondegenerate",
+  "integration.source_4_5_2_1_r33_nondegenerate", "integration.source_4_5_2_2_r32_nondegenerate", "integration.source_7_3_7_r35_nondegenerate",
+  "integration.source_7_3_7_r47_nondegenerate", "integration.source_1_1_1_2_r22", "integration.source_1_1_1_2_r23",
+  "integration.source_1_1_1_4_r28", "integration.source_1_2_1_1_r12", "integration.source_1_2_1_2_r97",
+  "integration.source_1_2_2_3_r34", "integration.source_1_2_2_3_r35", "integration.source_1_2_2_7_r10",
+  "integration.source_1_2_2_7_r11", "integration.source_1_2_2_7_r12", "integration.source_1_4_3_r31",
+  "integration.source_3_3_r5", "integration.source_4_1_2_1_r8", "integration.source_4_1_2_1_r47",
+  "integration.source_4_1_2_3_r11", "integration.source_4_1_2_3_r15", "integration.source_4_1_2_3_r19",
+  "integration.source_4_1_3_1_r4", "integration.source_4_1_3_1_r17", "integration.source_4_1_3_1_r20",
+  "integration.source_4_1_6_r44", "integration.source_4_1_6_r45", "integration.source_4_3_1_2_r4",
+  "integration.source_4_3_2_1_r22", "integration.source_4_3_2_1_r41", "integration.source_4_3_7_r3",
+  "integration.source_4_3_10_r9", "integration.source_4_3_10_r11", "integration.source_4_5_1_1_r10",
+  "integration.source_4_5_1_4_r5", "integration.source_4_5_2_1_r18", "integration.source_4_5_2_1_r31",
+  "integration.source_4_5_2_1_r35", "integration.source_4_5_2_2_r23", "integration.source_4_5_2_2_r27",
+  "integration.source_4_5_3_1_r42", "integration.source_4_7_4_r1", "integration.source_4_7_4_r2",
+  "integration.source_4_7_4_r3", "integration.source_5_3_7_r51", "integration.source_5_3_7_r53",
+  "integration.source_6_7_9_r46", "integration.source_6_7_9_r47", "integration.source_7_3_7_r25",
+  "integration.source_7_3_7_r27", "integration.source_7_3_7_r29", "integration.source_7_3_7_r31",
+  "integration.source_7_3_7_r43", "integration.source_1_2_2_8_r3", "integration.source_1_2_2_8_r4",
+  "integration.source_4_1_5_r41", "integration.source_4_1_5_r43", "integration.source_4_1_6_r46",
+  "integration.source_4_1_6_r47", "integration.source_4_1_12_r55", "integration.source_4_1_12_r56",
+  "integration.source_4_3_1_2_r26", "integration.source_4_5_1_4_r20", "integration.source_4_7_9_r69",
+  "integration.source_4_7_9_r70", "integration.source_5_3_4_r21", "integration.source_5_3_4_r87",
+  "integration.source_5_3_7_r59", "integration.source_5_3_7_r61", "integration.source_6_1_12_r5",
+  "integration.source_6_1_12_r6", "integration.source_6_1_12_r45", "integration.source_6_1_12_r46",
+  "integration.source_6_7_9_r3", "integration.source_6_7_9_r71", "integration.source_6_7_9_r72",
+  "integration.source_6_7_9_r74", "integration.source_6_7_9_r77", "integration.source_7_2_3_r14",
+  "integration.source_7_2_4_r2", "integration.source_7_2_4_r5", "integration.source_7_2_4_r32",
+  "integration.source_7_2_4_r33", "integration.source_7_2_5_r1", "integration.source_7_3_4_r21",
+  "integration.source_7_3_4_r87", "integration.source_7_3_4_r128", "integration.rubi_6_1_12_r37",
+  "integration.rubi_6_1_12_r38", "integration.source_4_5_2_1_r39"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),
