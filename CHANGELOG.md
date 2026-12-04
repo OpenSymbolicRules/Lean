@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Refute over ℝ 56 more rules of the RUBI 4.17.3.0 release by a second
+  witness search (OSR/Handoff/Lp53RefS1; OSR/IntegrationRelease4173 now holds
+  968 rules).
 - Refute over ℝ 412 more rules of the RUBI 4.17.3.0 release by definedness
   witnesses found mechanically (OSR/Handoff/Lp53RefR1–R8;
   OSR/IntegrationRelease4173 now holds 912 rules).

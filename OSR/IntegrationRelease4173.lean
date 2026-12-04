@@ -246,6 +246,7 @@ import OSR.Handoff.Lp53RefR5
 import OSR.Handoff.Lp53RefR6
 import OSR.Handoff.Lp53RefR7
 import OSR.Handoff.Lp53RefR8
+import OSR.Handoff.Lp53RefS1
 
 /-! # Integration rules of the RUBI 4.17.3.0 release
 
@@ -555,6 +556,13 @@ def entries1 : List CEntry := [
     findings := [
       "counterexample: with p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r32_counterexample_real).",
       "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r19, ruleDecl := ``OSR.Lp53RefS1.r19,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r19_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, c = -2, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r19_counterexample_real).",
+      "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp42Algebra.r1124c11, ruleDecl := ``OSR.Lp42Algebra.r1124c11,
     proofs := [],
     counterexamples := [(.real, ``OSR.Lp42AlgebraCounterexample.r1124c11_real), (.complex, ``OSR.Lp42AlgebraCounterexample.r1124c11_complex)],
@@ -724,6 +732,13 @@ def entries1 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR2.r41_counterexample_real)],
     findings := [
       "counterexample: with a = -1, c = -2, e = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r41_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r20, ruleDecl := ``OSR.Lp53RefS1.r20,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r20_counterexample_real)],
+    findings := [
+      "counterexample: with a = -2, c = 1, q = -2, r = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r20_counterexample_real).",
+      "independence: q, r are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR2.r43, ruleDecl := ``OSR.Lp53RefR2.r43,
     proofs := [],
     unproved := [.complex],
@@ -801,6 +816,13 @@ def entries1 : List CEntry := [
       "scope: The OSR real evaluation of the recurrence checks integer exponents m, p and q. The source also ranges over noninteger powers; verification of that larger branch-sensitive domain is open.",
       "strengthened: append a*g*(b*c-a*d) != 0. Definedness of the written output implies each factor is nonzero.",
       "independence: The source explicitly requires a, b, c, d, e, f, g, m, q free of x."] },
+  { rule := OSR.Lp53RefS1.r21, ruleDecl := ``OSR.Lp53RefS1.r21,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r21_counterexample_real)],
+    findings := [
+      "counterexample: with b = -1, c = -1, m = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r21_counterexample_real).",
+      "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp45Algebra.r1126c13, ruleDecl := ``OSR.Lp45Algebra.r1126c13,
     proofs := [],
     counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1126c13_real), (.complex, ``OSR.Lp45AlgebraWitnesses.r1126c13_complex)],
@@ -925,7 +947,15 @@ def entries1 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR2.r54_counterexample_real)],
     findings := [
       "counterexample: with c = -2, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r54_counterexample_real).",
-      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] }]
+
+theorem entries1_wellFormed : ∀ e ∈ entries1,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries1, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries2 : List CEntry := [
   { rule := OSR.Lp53RefR2.r55, ruleDecl := ``OSR.Lp53RefR2.r55,
     proofs := [],
     unproved := [.complex],
@@ -945,15 +975,7 @@ def entries1 : List CEntry := [
     unproved := [.complex],
     counterexamples := [(.real, ``OSR.Lp53RefR2.r57_counterexample_real)],
     findings := [
-      "counterexample: with a = 2, c = -1, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r57_counterexample_real)."] }]
-
-theorem entries1_wellFormed : ∀ e ∈ entries1,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries1, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries2 : List CEntry := [
+      "counterexample: with a = 2, c = -1, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r57_counterexample_real)."] },
   { rule := OSR.Lp53RefR2.r58, ruleDecl := ``OSR.Lp53RefR2.r58,
     proofs := [],
     unproved := [.complex],
@@ -1215,6 +1237,12 @@ def entries2 : List CEntry := [
     findings := [
       "scope: Shift a power between proportional affine factors; the positive slope ratio is already source-guarded. Lean evaluates the source powers with integer exponents.",
       "independence: The source explicitly requires a, c, d, e, f, g, m, n, p free of x."] },
+  { rule := OSR.Lp53RefS1.r31, ruleDecl := ``OSR.Lp53RefS1.r31,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r31_counterexample_real)],
+    findings := [
+      "counterexample: with m = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r31_counterexample_real)."] },
   { rule := OSR.Lp40Algebra.r1129c5, ruleDecl := ``OSR.Lp40Algebra.r1129c5,
     proofs := [(.real, ``OSR.Lp40AlgebraFolds.r1129c5_real)],
     unproved := [.complex],
@@ -1364,6 +1392,13 @@ def entries2 : List CEntry := [
     findings := [
       "counterexample: with e = -2, n = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r96_counterexample_real).",
       "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r32, ruleDecl := ``OSR.Lp53RefS1.r32,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r32_counterexample_real)],
+    findings := [
+      "counterexample: with a = -2, d = 2, f = 1, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r32_counterexample_real).",
+      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR2.r97, ruleDecl := ``OSR.Lp53RefR2.r97,
     proofs := [],
     unproved := [.complex],
@@ -1491,6 +1526,12 @@ def entries2 : List CEntry := [
     findings := [
       "counterexample: with a1 = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r119_counterexample_real).",
       "independence: non2 is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r41, ruleDecl := ``OSR.Lp53RefS1.r41,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r41_counterexample_real)],
+    findings := [
+      "counterexample: with a = 2, d = -2, n = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r41_counterexample_real)."] },
   { rule := OSR.Lp44Algebra.r1134c55, ruleDecl := ``OSR.Lp44Algebra.r1134c55,
     proofs := [],
     unproved := [.complex],
@@ -1578,6 +1619,13 @@ def entries2 : List CEntry := [
     findings := [
       "counterexample: with a = -2, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r0_counterexample_real).",
       "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r51, ruleDecl := ``OSR.Lp53RefS1.r51,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r51_counterexample_real)],
+    findings := [
+      "counterexample: with p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r51_counterexample_real).",
+      "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR3.r3, ruleDecl := ``OSR.Lp53RefR3.r3,
     proofs := [],
     unproved := [.complex],
@@ -1604,7 +1652,15 @@ def entries2 : List CEntry := [
     unproved := [.complex],
     counterexamples := [(.real, ``OSR.Lp53RefR3.r5_counterexample_real)],
     findings := [
-      "counterexample: with every metavariable 0 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r5_counterexample_real)."] },
+      "counterexample: with every metavariable 0 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r5_counterexample_real)."] }]
+
+theorem entries2_wellFormed : ∀ e ∈ entries2,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries2, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries3 : List CEntry := [
   { rule := OSR.Lp53RefR3.r6, ruleDecl := ``OSR.Lp53RefR3.r6,
     proofs := [],
     unproved := [.complex],
@@ -1647,15 +1703,21 @@ def entries2 : List CEntry := [
     unproved := [.complex],
     counterexamples := [(.real, ``OSR.Lp53RefR3.r13_counterexample_real)],
     findings := [
-      "counterexample: with a = -1, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r13_counterexample_real)."] }]
-
-theorem entries2_wellFormed : ∀ e ∈ entries2,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries2, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries3 : List CEntry := [
+      "counterexample: with a = -1, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r13_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r55, ruleDecl := ``OSR.Lp53RefS1.r55,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r55_counterexample_real)],
+    findings := [
+      "counterexample: with p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r55_counterexample_real).",
+      "independence: m, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r58, ruleDecl := ``OSR.Lp53RefS1.r58,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r58_counterexample_real)],
+    findings := [
+      "counterexample: with m = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r58_counterexample_real).",
+      "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR3.r18, ruleDecl := ``OSR.Lp53RefR3.r18,
     proofs := [],
     unproved := [.complex],
@@ -1706,6 +1768,12 @@ def entries3 : List CEntry := [
     findings := [
       "counterexample: with a = -1, m = 2, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r23_counterexample_real).",
       "independence: m, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r60, ruleDecl := ``OSR.Lp53RefS1.r60,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r60_counterexample_real)],
+    findings := [
+      "counterexample: with a = -1, e = -2, m = 1, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r60_counterexample_real)."] },
   { rule := OSR.Lp53RefR3.r26, ruleDecl := ``OSR.Lp53RefR3.r26,
     proofs := [],
     unproved := [.complex],
@@ -1831,6 +1899,13 @@ def entries3 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR3.r32_counterexample_real)],
     findings := [
       "counterexample: with f = 2, m = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r32_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r62, ruleDecl := ``OSR.Lp53RefS1.r62,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r62_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, f = 1, m = 3, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r62_counterexample_real).",
+      "independence: m, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR3.r34, ruleDecl := ``OSR.Lp53RefR3.r34,
     proofs := [],
     unproved := [.complex],
@@ -1866,6 +1941,13 @@ def entries3 : List CEntry := [
       "coverage: The square root is the ordinary real nonnegative root. Definedness and the reciprocal in the input give strict positivity at the differentiated point. The complex root mapping has not been reviewed.",
       "independence: The source explicitly requires a, b, c, f, g free of x.",
       "scope: The square root is the ordinary real nonnegative root. Definedness and the reciprocal in the input give strict positivity at the differentiated point. The complex root mapping has not been reviewed."] },
+  { rule := OSR.Lp53RefS1.r63, ruleDecl := ``OSR.Lp53RefS1.r63,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r63_counterexample_real)],
+    findings := [
+      "counterexample: with a = -2, d = -2, g = -1, n = 3, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r63_counterexample_real).",
+      "independence: n, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR3.r38, ruleDecl := ``OSR.Lp53RefR3.r38,
     proofs := [],
     unproved := [.complex],
@@ -1891,6 +1973,13 @@ def entries3 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR3.r40_counterexample_real)],
     findings := [
       "counterexample: with d = 1, e = -2, f = 1, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r40_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r64, ruleDecl := ``OSR.Lp53RefS1.r64,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r64_counterexample_real)],
+    findings := [
+      "counterexample: with a = 3, f = 2, m = 2, n = 3, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r64_counterexample_real).",
+      "independence: m, n, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR3.r42, ruleDecl := ``OSR.Lp53RefR3.r42,
     proofs := [],
     unproved := [.complex],
@@ -2166,6 +2255,13 @@ def entries3 : List CEntry := [
       "coverage: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point.",
       "independence: The source explicitly requires a, c, d, e, p, q free of x.",
       "scope: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point."] },
+  { rule := OSR.Lp53RefS1.r85, ruleDecl := ``OSR.Lp53RefS1.r85,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r85_counterexample_real)],
+    findings := [
+      "counterexample: with b = -1, p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r85_counterexample_real).",
+      "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR3.r82, ruleDecl := ``OSR.Lp53RefR3.r82,
     proofs := [],
     unproved := [.complex],
@@ -2173,6 +2269,20 @@ def entries3 : List CEntry := [
     findings := [
       "counterexample: with b = -2, e = -2, m = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r82_counterexample_real).",
       "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r91, ruleDecl := ``OSR.Lp53RefS1.r91,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r91_counterexample_real)],
+    findings := [
+      "counterexample: with m = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r91_counterexample_real).",
+      "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r93, ruleDecl := ``OSR.Lp53RefS1.r93,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r93_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, d = 2, m = 2, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r93_counterexample_real).",
+      "independence: m, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp44Algebra.r1224c89, ruleDecl := ``OSR.Lp44Algebra.r1224c89,
     proofs := [],
     unproved := [.complex],
@@ -2249,7 +2359,15 @@ def entries3 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR3.r86_counterexample_real)],
     findings := [
       "counterexample: with b = 2, m = 1, n = 1, n2 = 2, p = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r86_counterexample_real).",
-      "independence: m, n, n2, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+      "independence: m, n, n2, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] }]
+
+theorem entries3_wellFormed : ∀ e ∈ entries3,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries3, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries4 : List CEntry := [
   { rule := OSR.Lp53RefR3.r88, ruleDecl := ``OSR.Lp53RefR3.r88,
     proofs := [],
     unproved := [.complex],
@@ -2295,6 +2413,20 @@ def entries3 : List CEntry := [
     findings := [
       "counterexample: with b = 2, d = 1, e = 1, m = 1, n = 1, n2 = 2, p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR3.r92_counterexample_real).",
       "independence: m, n, n2 are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r99, ruleDecl := ``OSR.Lp53RefS1.r99,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r99_counterexample_real)],
+    findings := [
+      "counterexample: with d = -2, f = 1, m = 3, n = 1, n2 = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r99_counterexample_real).",
+      "independence: m, n, n2 are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r101, ruleDecl := ``OSR.Lp53RefS1.r101,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r101_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, d = 1, m = 1, n = 1, n2 = 2, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r101_counterexample_real).",
+      "independence: m, n2, p, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp41Algebra.r1234c75, ruleDecl := ``OSR.Lp41Algebra.r1234c75,
     proofs := [(.real, ``OSR.Lp41AlgebraInverse.r1234c75_real)],
     unproved := [.complex],
@@ -2368,15 +2500,7 @@ def entries3 : List CEntry := [
       "scope: Transfer v^m into (b*v)^(m+n) with the common weight Fx; both v and Fx may vary with x. Lean evaluates the source powers with integer exponents.",
       "independence: the typed CRule fixes v, while the pointwise certificate and varying-environment recurrence admit x-dependent instantiations of v; the typed CRule fixes Fx, while the pointwise certificate and varying-environment recurrence admit x-dependent instantiations of Fx; the source integer membership test constrains m.",
       "strengthened: append b≠0 or m=0. The separate necessity lemma follows from definedness of the actual printed coefficient or residual. Zero-exponent exceptions use the monoid convention 0^0=1.",
-      "independence: The source explicitly requires b, n free of x."] }]
-
-theorem entries3_wellFormed : ∀ e ∈ entries3,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries3, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries4 : List CEntry := [
+      "independence: The source explicitly requires b, n free of x."] },
   { rule := OSR.Lp48Algebra.r141c42, ruleDecl := ``OSR.Lp48Algebra.r141c42,
     proofs := [(.real, ``OSR.Lp48AlgebraProofs.r141c42_real)],
     unproved := [.complex],
@@ -2472,6 +2596,13 @@ def entries4 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR2.r130_counterexample_real)],
     findings := [
       "counterexample: with A = 3, B = 1, c = 2, e = 1, g = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r130_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r49, ruleDecl := ``OSR.Lp53RefS1.r49,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r49_counterexample_real)],
+    findings := [
+      "counterexample: with b = 3, c = 1, e = 3, g = 2, m = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r49_counterexample_real).",
+      "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR3.r96, ruleDecl := ``OSR.Lp53RefR3.r96,
     proofs := [],
     unproved := [.complex],
@@ -2812,6 +2943,12 @@ def entries4 : List CEntry := [
     findings := [
       "counterexample: with A = 1, a = 1, d = 1, e = 1, f = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR8.r59_counterexample_real).",
       "independence: mn is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r122, ruleDecl := ``OSR.Lp53RefS1.r122,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r122_counterexample_real)],
+    findings := [
+      "counterexample: with B = 1, b = 2, c = 1, e = 2, m = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r122_counterexample_real)."] },
   { rule := OSR.Lp48LogProportional.rule, ruleDecl := ``OSR.Lp48LogProportional.rule,
     proofs := [],
     counterexamples := [(.real, ``OSR.Lp48LogProportional.refuted_real), (.complex, ``OSR.Lp48LogProportional.refuted_complex)],
@@ -2827,6 +2964,12 @@ def entries4 : List CEntry := [
       "scope: The catalogue powers use integer exponents. The separate native theorem admits complex q, r and s on nonzero bases for the factored powers and leaves every outer argument unchanged.",
       "strengthened: append d distinct from zero or p equal to zero. The OSR coefficient 1/(d^p) forces exactly this disjunction. When p=0, OSR gives d^0=1 even at d=0; the native branch certificate requires nonzero bases.",
       "independence: The source explicitly requires a, b, c, d, e, f, p, q, r, s free of x."] },
+  { rule := OSR.Lp53RefS1.r123, ruleDecl := ``OSR.Lp53RefS1.r123,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r123_counterexample_real)],
+    findings := [
+      "counterexample: with a = -2, d = -1, e = 1, q = 2, s = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r123_counterexample_real)."] },
   { rule := OSR.Lp53RefR8.r62, ruleDecl := ``OSR.Lp53RefR8.r62,
     proofs := [],
     unproved := [.complex],
@@ -2905,7 +3048,15 @@ def entries4 : List CEntry := [
       "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
       "independence: m and n are scalar exponents subjected to strict numerical comparisons; the evaluator requires parameter bindings. Arbitrary functions m(x),n(x) are outside this derivative statement.",
       "domain: At zero frequency the integrand is nonzero and the explicit term divides by zero. An upstream evaluator may simplify degenerate inputs before rule matching.",
-      "independence: The source explicitly requires a, b, e, f free of x."] },
+      "independence: The source explicitly requires a, b, e, f free of x."] }]
+
+theorem entries4_wellFormed : ∀ e ∈ entries4,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries4, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries5 : List CEntry := [
   { rule := OSR.Lp47Elementary.r4101c5Nondeg, ruleDecl := ``OSR.Lp47Elementary.r4101c5Nondeg,
     proofs := [(.real, ``OSR.Lp47Elementary.r4101c5Nondeg_real)],
     unproved := [.complex],
@@ -3096,15 +3247,7 @@ def entries4 : List CEntry := [
       "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
       "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
       "strengthened: append f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
-      "independence: The source explicitly requires a, b, e, f, m free of x."] }]
-
-theorem entries4_wellFormed : ∀ e ∈ entries4,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries4, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries5 : List CEntry := [
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
   { rule := OSR.Lp45Elementary.r4102c24, ruleDecl := ``OSR.Lp45Elementary.r4102c24,
     proofs := [],
     unproved := [.complex],
@@ -3454,12 +3597,26 @@ def entries5 : List CEntry := [
     findings := [
       "counterexample: with a = 1, b = -1, m = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r32_counterexample_real).",
       "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r152, ruleDecl := ``OSR.Lp53RefS1.r152,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r152_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, b = 1, d = 1, m = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r152_counterexample_real).",
+      "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR1.r35, ruleDecl := ``OSR.Lp53RefR1.r35,
     proofs := [],
     unproved := [.complex],
     counterexamples := [(.real, ``OSR.Lp53RefR1.r35_counterexample_real)],
     findings := [
       "counterexample: with a = 1, b = -1, d = 1, n = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r35_counterexample_real).",
+      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r153, ruleDecl := ``OSR.Lp53RefS1.r153,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r153_counterexample_real)],
+    findings := [
+      "counterexample: with a = -1, b = 1, c = 2, n = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r153_counterexample_real).",
       "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp52Elementary.r4121c45, ruleDecl := ``OSR.Lp52Elementary.r4121c45,
     proofs := [],
@@ -3503,6 +3660,13 @@ def entries5 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR1.r40_counterexample_real)],
     findings := [
       "counterexample: with a = 1, d = -1, m = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r40_counterexample_real).",
+      "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r159, ruleDecl := ``OSR.Lp53RefS1.r159,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r159_counterexample_real)],
+    findings := [
+      "counterexample: with b = -2, c = -2, m = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r159_counterexample_real).",
       "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR1.r44, ruleDecl := ``OSR.Lp53RefR1.r44,
     proofs := [],
@@ -3700,7 +3864,15 @@ def entries5 : List CEntry := [
     unproved := [.complex],
     counterexamples := [(.real, ``OSR.Lp53RefR1.r60_counterexample_real)],
     findings := [
-      "counterexample: with b = 2, c = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r60_counterexample_real)."] },
+      "counterexample: with b = 2, c = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r60_counterexample_real)."] }]
+
+theorem entries5_wellFormed : ∀ e ∈ entries5,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries5, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries6 : List CEntry := [
   { rule := OSR.Lp53RefR1.r64, ruleDecl := ``OSR.Lp53RefR1.r64,
     proofs := [],
     unproved := [.complex],
@@ -3743,6 +3915,13 @@ def entries5 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR1.r66_counterexample_real)],
     findings := [
       "counterexample: with A = 1, f = 1, m = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r66_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r174, ruleDecl := ``OSR.Lp53RefS1.r174,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r174_counterexample_real)],
+    findings := [
+      "counterexample: with A = 1, a = 2, b = 2, d = 3, m = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r174_counterexample_real).",
+      "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR1.r71, ruleDecl := ``OSR.Lp53RefR1.r71,
     proofs := [],
     unproved := [.complex],
@@ -3768,6 +3947,12 @@ def entries5 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR1.r73_counterexample_real)],
     findings := [
       "counterexample: with b = 2, c = 2, e = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r73_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r175, ruleDecl := ``OSR.Lp53RefS1.r175,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r175_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, b = -2, c = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r175_counterexample_real)."] },
   { rule := OSR.Lp53RefR1.r75, ruleDecl := ``OSR.Lp53RefR1.r75,
     proofs := [],
     unproved := [.complex],
@@ -3799,6 +3984,12 @@ def entries5 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR1.r79_counterexample_real)],
     findings := [
       "counterexample: with a = -2, d = 3, e = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r79_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r176, ruleDecl := ``OSR.Lp53RefS1.r176,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r176_counterexample_real)],
+    findings := [
+      "counterexample: with a = 3, b = 1, c = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r176_counterexample_real)."] },
   { rule := OSR.Lp53RefR1.r81, ruleDecl := ``OSR.Lp53RefR1.r81,
     proofs := [],
     unproved := [.complex],
@@ -3829,6 +4020,12 @@ def entries5 : List CEntry := [
       "strengthened: append parameter guards required by the written residuals and primitive; source expressions and prior conditions are unchanged.",
       "domain: positive n forces the original negative cosine exponent to exclude poles; negative n and b=0 excludes the same poles via the binomial. For other admitted parameters a nonconstant real affine phase reaches a tangent pole, as does a constant phase with zero cosine.",
       "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp53RefS1.r180, ruleDecl := ``OSR.Lp53RefS1.r180,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r180_counterexample_real)],
+    findings := [
+      "counterexample: with b = -2, c = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r180_counterexample_real)."] },
   { rule := OSR.Lp53RefR1.r86, ruleDecl := ``OSR.Lp53RefR1.r86,
     proofs := [],
     unproved := [.complex],
@@ -3863,15 +4060,14 @@ def entries5 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR1.r90_counterexample_real)],
     findings := [
       "counterexample: with b = 1, c = 1, m = -2, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r90_counterexample_real).",
-      "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] }]
-
-theorem entries5_wellFormed : ∀ e ∈ entries5,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries5, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries6 : List CEntry := [
+      "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r181, ruleDecl := ``OSR.Lp53RefS1.r181,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r181_counterexample_real)],
+    findings := [
+      "counterexample: with a = 3, m = -2, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r181_counterexample_real).",
+      "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR1.r94, ruleDecl := ``OSR.Lp53RefR1.r94,
     proofs := [],
     unproved := [.complex],
@@ -3974,6 +4170,13 @@ def entries6 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR1.r121_counterexample_real)],
     findings := [
       "counterexample: with d = -2, m = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR1.r121_counterexample_real).",
+      "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r198, ruleDecl := ``OSR.Lp53RefS1.r198,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r198_counterexample_real)],
+    findings := [
+      "counterexample: with b = 2, e = 3, m = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r198_counterexample_real).",
       "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR1.r123, ruleDecl := ``OSR.Lp53RefR1.r123,
     proofs := [],
@@ -4161,6 +4364,12 @@ def entries6 : List CEntry := [
     findings := [
       "counterexample: with b = 3, c = -1, m = 2, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR6.r92_counterexample_real).",
       "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r204, ruleDecl := ``OSR.Lp53RefS1.r204,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r204_counterexample_real)],
+    findings := [
+      "counterexample: with a = 2, d = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r204_counterexample_real)."] },
   { rule := OSR.Lp40Elementary.r4331c27, ruleDecl := ``OSR.Lp40Elementary.r4331c27,
     proofs := [(.real, ``OSR.Lp40Elementary.r4331c27_real), (.complex, ``OSR.Lp40Elementary.r4331c27_complex)],
     findings := [
@@ -4189,6 +4398,12 @@ def entries6 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR6.r97_counterexample_real)],
     findings := [
       "counterexample: with a = 2, c = 2, d = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR6.r97_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r208, ruleDecl := ``OSR.Lp53RefS1.r208,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r208_counterexample_real)],
+    findings := [
+      "counterexample: with b = 1, c = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r208_counterexample_real)."] },
   { rule := OSR.Lp53RefR6.r100, ruleDecl := ``OSR.Lp53RefR6.r100,
     proofs := [],
     unproved := [.complex],
@@ -4372,7 +4587,15 @@ def entries6 : List CEntry := [
       "scope: The written source and result use integer-projected powers and the strict real square root. Native noninteger powers require a separate transfer proof.",
       "denominator: an affine phase of zero frequency leaves the source nonzero on an open neighbourhood but the written primitive divides by f.",
       "independence: the scalar projection fixes n independently of x.",
-      "independence: The source explicitly requires a, b, d, e, f free of x."] },
+      "independence: The source explicitly requires a, b, d, e, f free of x."] }]
+
+theorem entries6_wellFormed : ∀ e ∈ entries6,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries6, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries7 : List CEntry := [
   { rule := OSR.Lp52Elementary.r4512c37Nondeg, ruleDecl := ``OSR.Lp52Elementary.r4512c37Nondeg,
     proofs := [(.real, ``OSR.Lp52Elementary.r4512c37Nondeg_real)],
     unproved := [.complex],
@@ -4404,6 +4627,20 @@ def entries6 : List CEntry := [
       "scope: On the native real positive-root chart the result uses a 3/2 power. The source's roots are defined by the interpreter but 3/2 is never an admissible exponent in its residual.",
       "projection: the exact real CRule is refuted because its first residual is nowhere defined. An appended parameter guard cannot yield a nonempty repair; rewriting the residual power would change the expression.",
       "independence: The source explicitly requires a, b, d, e, f free of x."] },
+  { rule := OSR.Lp53RefS1.r238, ruleDecl := ``OSR.Lp53RefS1.r238,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r238_counterexample_real)],
+    findings := [
+      "counterexample: with b = 3, d = 2, e = 1, n = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r238_counterexample_real).",
+      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r240, ruleDecl := ``OSR.Lp53RefS1.r240,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r240_counterexample_real)],
+    findings := [
+      "counterexample: with b = 3, d = -2, e = 3, n = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r240_counterexample_real).",
+      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp52Elementary.r4512c75, ruleDecl := ``OSR.Lp52Elementary.r4512c75,
     proofs := [],
     unproved := [.complex],
@@ -4424,6 +4661,12 @@ def entries6 : List CEntry := [
       "native: even with the repaired denominator guards, zero scale gives a defined fractional input and an undefined negative half-power in its residual.",
       "strengthened: append the nonzero written denominator factors f, b; each is necessary at every admissible source point for an applicable rule.",
       "independence: The source explicitly requires a, b, d, e, f free of x."] },
+  { rule := OSR.Lp53RefS1.r241, ruleDecl := ``OSR.Lp53RefS1.r241,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r241_counterexample_real)],
+    findings := [
+      "counterexample: with a = 2, e = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r241_counterexample_real)."] },
   { rule := OSR.Lp52Elementary.r4512c78, ruleDecl := ``OSR.Lp52Elementary.r4512c78,
     proofs := [],
     unproved := [.complex],
@@ -4596,6 +4839,18 @@ def entries6 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR6.r41_counterexample_real)],
     findings := [
       "counterexample: with a = 1, d = -2, e = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR6.r41_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r252, ruleDecl := ``OSR.Lp53RefS1.r252,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r252_counterexample_real)],
+    findings := [
+      "counterexample: with b = 1, c = -2, e = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r252_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r253, ruleDecl := ``OSR.Lp53RefS1.r253,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r253_counterexample_real)],
+    findings := [
+      "counterexample: with b = 1, c = 3, e = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r253_counterexample_real)."] },
   { rule := OSR.Lp53RefR6.r51, ruleDecl := ``OSR.Lp53RefR6.r51,
     proofs := [],
     unproved := [.complex],
@@ -4609,6 +4864,20 @@ def entries6 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR6.r57_counterexample_real)],
     findings := [
       "counterexample: with A = 1, a = -2, b = -2, d = 3, e = 2, m = 1, n = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR6.r57_counterexample_real).",
+      "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r265, ruleDecl := ``OSR.Lp53RefS1.r265,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r265_counterexample_real)],
+    findings := [
+      "counterexample: with A = -2, a = 3, b = 3, d = -2, e = 2, n = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r265_counterexample_real).",
+      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r267, ruleDecl := ``OSR.Lp53RefS1.r267,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r267_counterexample_real)],
+    findings := [
+      "counterexample: with A = 2, b = -2, e = 2, m = -2, n = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r267_counterexample_real).",
       "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR6.r65, ruleDecl := ``OSR.Lp53RefR6.r65,
     proofs := [],
@@ -4631,15 +4900,7 @@ def entries6 : List CEntry := [
       "scope: The exact CRule theorem interprets powers at integer exponents. The source also admits noninteger m. Native fractional examples are checked separately in the positive-base real domain.",
       "independence: m is the scalar exponent tested in the source guard; the recurrence treats m as independent of x. The CRule theorem does not cover differentiation of varying m(x).",
       "domain: A constant phase satisfies the source guards; the integrand is nonzero and the replacement denominator contains f=0. An upstream evaluator may pre-simplify constant inputs.",
-      "independence: The source explicitly requires A, B, C, a, b, e, f free of x."] }]
-
-theorem entries6_wellFormed : ∀ e ∈ entries6,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries6, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries7 : List CEntry := [
+      "independence: The source explicitly requires A, B, C, a, b, e, f free of x."] },
   { rule := OSR.Lp48Elementary.r4541c12Nondeg, ruleDecl := ``OSR.Lp48Elementary.r4541c12Nondeg,
     proofs := [(.real, ``OSR.Lp48Elementary.r4541c12Nondeg_real)],
     unproved := [.complex],
@@ -4919,6 +5180,13 @@ def entries7 : List CEntry := [
     findings := [
       "counterexample: with a = 1, c = 2, m = 1, n = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r18_counterexample_real).",
       "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r288, ruleDecl := ``OSR.Lp53RefS1.r288,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r288_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, c = 1, m = 3, n = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r288_counterexample_real).",
+      "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR7.r24, ruleDecl := ``OSR.Lp53RefR7.r24,
     proofs := [],
     unproved := [.complex],
@@ -4932,6 +5200,13 @@ def entries7 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR7.r26_counterexample_real)],
     findings := [
       "counterexample: with a = -2, d = -2, m = 3, n = 2, p = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r26_counterexample_real).",
+      "independence: m, p, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r294, ruleDecl := ``OSR.Lp53RefS1.r294,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r294_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, f = -1, m = 1, n = 2, p = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r294_counterexample_real).",
       "independence: m, p, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR7.r28, ruleDecl := ``OSR.Lp53RefR7.r28,
     proofs := [],
@@ -5080,7 +5355,15 @@ def entries7 : List CEntry := [
     findings := [
       "scope: The input power requires integer p and the second residual requires integer p-1/2. Their domains are disjoint for all real p. At a=2, b=c=d=n=1, t=0, p=1 and the required e, all source guards hold with nonzero input. Any appended conditions preserving a source neighbourhood still fail. The native real-power formula is proved separately for positive quadratic scale and positive angle-power base.",
       "independence: FreeQ requires the parameters a, b, c, d and e to be independent of x. The release sign guards use n and p as evaluated scalar exponents. The catalogue binds these slots as constants. The separate native statement covers real exponents on the stated branch.",
-      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+      "independence: The source explicitly requires a, b, c, d, e free of x."] }]
+
+theorem entries7_wellFormed : ∀ e ∈ entries7,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries7, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries8 : List CEntry := [
   { rule := OSR.Lp51HyperRules.acosLowerPower, ruleDecl := ``OSR.Lp51HyperRules.acosLowerPower,
     proofs := [],
     unproved := [.complex],
@@ -5149,6 +5432,13 @@ def entries7 : List CEntry := [
       "scope: On the real source neighbourhood U is strictly positive and the relation Q=D*U implies D≥0. The exponent condition m<−1 makes f and x nonzero; the signed integer interpretation proves the statement at negative monomial bases, includes zero quadratic scale D=0 and angular base zero when n is positive integral. A separate native formula permits real m and n on the positive bases.",
       "independence: The source requires a, b, c, d, e, f free of x. The scalar guards m < −1 and n > 0 use m and n as fixed parameters; both are explicitly bound independently of x.",
       "independence: The source explicitly requires a, b, c, d, e, f free of x."] },
+  { rule := OSR.Lp53RefS1.r305, ruleDecl := ``OSR.Lp53RefS1.r305,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r305_counterexample_real)],
+    findings := [
+      "counterexample: with a = -2, n = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r305_counterexample_real).",
+      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR7.r84, ruleDecl := ``OSR.Lp53RefR7.r84,
     proofs := [],
     unproved := [.complex],
@@ -5198,6 +5488,13 @@ def entries7 : List CEntry := [
     findings := [
       "counterexample: with a = 2, b = -1, d = 3, f = 2, m = 1, n = -2, p = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r90_counterexample_real).",
       "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r306, ruleDecl := ``OSR.Lp53RefS1.r306,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r306_counterexample_real)],
+    findings := [
+      "counterexample: with a = 3, f = 2, n = -2, p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r306_counterexample_real).",
+      "independence: m, p, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR7.r92, ruleDecl := ``OSR.Lp53RefR7.r92,
     proofs := [],
     unproved := [.complex],
@@ -5378,15 +5675,7 @@ def entries7 : List CEntry := [
     unproved := [.complex],
     counterexamples := [(.real, ``OSR.Lp53RefR4.r2_counterexample_real)],
     findings := [
-      "counterexample: with c = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR4.r2_counterexample_real)."] }]
-
-theorem entries7_wellFormed : ∀ e ∈ entries7,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries7, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries8 : List CEntry := [
+      "counterexample: with c = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR4.r2_counterexample_real)."] },
   { rule := OSR.Lp53RefR4.r3, ruleDecl := ``OSR.Lp53RefR4.r3,
     proofs := [],
     unproved := [.complex],
@@ -5495,6 +5784,13 @@ def entries8 : List CEntry := [
       "scope: The source requires integer q with q < -1. The OSR input also admits only integer p, while the separate native positive-domain theorem permits a real p. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides by c.",
       "independence: p is covered by the released FreeQ, and q is explicitly constrained to be an integer with 2(q+1) a negative integer.",
       "independence: The source explicitly requires a, b, c, d, e, p free of x."] },
+  { rule := OSR.Lp53RefS1.r310, ruleDecl := ``OSR.Lp53RefS1.r310,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r310_counterexample_real)],
+    findings := [
+      "counterexample: with d = 3, f = -1, m = 3, p = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r310_counterexample_real).",
+      "independence: m, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR4.r12, ruleDecl := ``OSR.Lp53RefR4.r12,
     proofs := [],
     unproved := [.complex],
@@ -5544,6 +5840,20 @@ def entries8 : List CEntry := [
       "scope: The source fixes m=-2q-2 with q < -1 and p>1. The projection uses integer p,q,m; its real-power companion treats positive bases. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides by c.",
       "independence: m is explicitly covered by FreeQ. The numeric order comparisons fix p and q, and m=-2q-2.",
       "independence: The source explicitly requires a, b, c, d, e, f, m free of x."] },
+  { rule := OSR.Lp53RefS1.r312, ruleDecl := ``OSR.Lp53RefS1.r312,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r312_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, d = 3, f = 1, p = -2, q = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r312_counterexample_real).",
+      "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r313, ruleDecl := ``OSR.Lp53RefS1.r313,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r313_counterexample_real)],
+    findings := [
+      "counterexample: with b = -1, d = -1, m = 1, p = 1, q = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r313_counterexample_real).",
+      "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp53RefR4.r18, ruleDecl := ``OSR.Lp53RefR4.r18,
     proofs := [],
     unproved := [.complex],
@@ -5592,6 +5902,13 @@ def entries8 : List CEntry := [
       "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive quadratic branch.",
       "independence: Rubi explicitly checks integer m, p and 2*q; these scalar parameters are constant with respect to the integration variable. Source can admit half-integer q.",
       "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp53RefS1.r315, ruleDecl := ``OSR.Lp53RefS1.r315,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r315_counterexample_real)],
+    findings := [
+      "counterexample: with a = 1, d = 1, m = 1, p = -2, q = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r315_counterexample_real).",
+      "independence: q, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR4.r21, ruleDecl := ``OSR.Lp53RefR4.r21,
     proofs := [],
     unproved := [.complex],
@@ -5760,7 +6077,15 @@ def entries8 : List CEntry := [
       "independence: Rubi IGtQ[m,0] requires the evaluated m to be a positive integer, independent of x.",
       "scope: The pinned ArcCot(u) = atan(u^-1) projection requires u ≠ 0 on the neighbourhood. Native ArcCot(0) = π/2; no claim at that point.",
       "strengthened: Append f ≠ 0. Every admissible nonempty neighbourhood of any valid condition-only refinement requires f ≠ 0.",
-      "independence: The source explicitly requires a, b, e, f free of x."] },
+      "independence: The source explicitly requires a, b, e, f free of x."] }]
+
+theorem entries8_wellFormed : ∀ e ∈ entries8,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries8, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries9 : List CEntry := [
   { rule := OSR.Lp53RefR7.r123, ruleDecl := ``OSR.Lp53RefR7.r123,
     proofs := [],
     unproved := [.complex],
@@ -5795,6 +6120,12 @@ def entries8 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR7.r138_counterexample_real)],
     findings := [
       "counterexample: with b = -2, e = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r138_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r349, ruleDecl := ``OSR.Lp53RefS1.r349,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r349_counterexample_real)],
+    findings := [
+      "counterexample: with b = -1, e = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r349_counterexample_real)."] },
   { rule := OSR.Lp53RefR7.r140, ruleDecl := ``OSR.Lp53RefR7.r140,
     proofs := [],
     unproved := [.complex],
@@ -5968,12 +6299,33 @@ def entries8 : List CEntry := [
     findings := [
       "counterexample: with a = -1, e = -1, m = 3, n = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r55_counterexample_real).",
       "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r353, ruleDecl := ``OSR.Lp53RefS1.r353,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r353_counterexample_real)],
+    findings := [
+      "counterexample: with a = -2, c = -2, m = 1, n = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r353_counterexample_real).",
+      "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r355, ruleDecl := ``OSR.Lp53RefS1.r355,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r355_counterexample_real)],
+    findings := [
+      "counterexample: with b = -2, m = 3, n = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r355_counterexample_real).",
+      "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR7.r59, ruleDecl := ``OSR.Lp53RefR7.r59,
     proofs := [],
     unproved := [.complex],
     counterexamples := [(.real, ``OSR.Lp53RefR7.r59_counterexample_real)],
     findings := [
       "counterexample: with b = -1, c = 1, m = 2, n = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r59_counterexample_real).",
+      "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r356, ruleDecl := ``OSR.Lp53RefS1.r356,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r356_counterexample_real)],
+    findings := [
+      "counterexample: with b = 2, m = 2, n = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r356_counterexample_real).",
       "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR7.r61, ruleDecl := ``OSR.Lp53RefR7.r61,
     proofs := [],
@@ -6081,15 +6433,7 @@ def entries8 : List CEntry := [
     findings := [
       "independence: the source requires a and b free of x. The released order and parity guards constrain m and n. The reduction also holds pointwise for varying v, m and n whenever the original powers are defined and m+n=0.",
       "scope: the reciprocal base is nonzero at every admitted input. Factoring it out of the binomial before raising to the integer exponent preserves zero-base restrictions.",
-      "independence: The source explicitly requires a, b free of x."] }]
-
-theorem entries8_wellFormed : ∀ e ∈ entries8,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries8, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries9 : List CEntry := [
+      "independence: The source explicitly requires a, b free of x."] },
   { rule := OSR.Lp50HyperProducts.expReduce, ruleDecl := ``OSR.Lp50HyperProducts.expReduce,
     proofs := [],
     counterexamples := [(.real, ``OSR.Lp50HyperProducts.refuted_real), (.complex, ``OSR.Lp50HyperProducts.refuted_complex)],
@@ -6206,6 +6550,20 @@ def entries9 : List CEntry := [
     findings := [
       "counterexample: with a = 2, f = -1, m = 2, n = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r113_counterexample_real).",
       "independence: m, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp53RefS1.r363, ruleDecl := ``OSR.Lp53RefS1.r363,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r363_counterexample_real)],
+    findings := [
+      "counterexample: with a = 2, b = 1, d = 1, f = -1, m = 1, n = -2, p = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r363_counterexample_real).",
+      "independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp53RefS1.r364, ruleDecl := ``OSR.Lp53RefS1.r364,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r364_counterexample_real)],
+    findings := [
+      "counterexample: with a = -2, n = -2, p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r364_counterexample_real).",
+      "independence: m, p, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR7.r116, ruleDecl := ``OSR.Lp53RefR7.r116,
     proofs := [],
     unproved := [.complex],
@@ -6364,6 +6722,12 @@ def entries9 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR5.r5_counterexample_real)],
     findings := [
       "counterexample: with a = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR5.r5_counterexample_real)."] },
+  { rule := OSR.Lp53RefS1.r366, ruleDecl := ``OSR.Lp53RefS1.r366,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r366_counterexample_real)],
+    findings := [
+      "counterexample: with c = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r366_counterexample_real)."] },
   { rule := OSR.Lp53RefR5.r7, ruleDecl := ``OSR.Lp53RefR5.r7,
     proofs := [],
     unproved := [.complex],
@@ -6412,7 +6776,15 @@ def entries9 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR5.r9_counterexample_real)],
     findings := [
       "counterexample: with d = 1, p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR5.r9_counterexample_real).",
-      "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+      "independence: p is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] }]
+
+theorem entries9_wellFormed : ∀ e ∈ entries9,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries9, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries10 : List CEntry := [
   { rule := OSR.Lp47HyperRules.cothNegQuad, ruleDecl := ``OSR.Lp47HyperRules.cothNegQuad,
     proofs := [(.real, ``OSR.Lp47HyperRules.cothNegQuad_real)],
     unproved := [.complex],
@@ -6491,6 +6863,13 @@ def entries9 : List CEntry := [
       "scope: The source fixes m=-2q-2 and q < -1. For the integer-power projection q <= -2 entails m >= 2. Source exponent pairs can also be fractional. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.",
       "independence: The numeric comparison fixes q independently of x. The released equality determines m uniquely as -2q-2, so m is independent of x too.",
       "independence: The source explicitly requires a, b, c, d, e, f free of x."] },
+  { rule := OSR.Lp53RefS1.r368, ruleDecl := ``OSR.Lp53RefS1.r368,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r368_counterexample_real)],
+    findings := [
+      "counterexample: with a = 3, b = 1, d = -2, f = 2, m = 2, p = 3, q = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r368_counterexample_real).",
+      "independence: q, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp49HyperRules.cothPowerBalance, ruleDecl := ``OSR.Lp49HyperRules.cothPowerBalance,
     proofs := [(.real, ``OSR.Lp49HyperRules.cothPowerBalance_real)],
     unproved := [.complex],
@@ -6546,6 +6925,13 @@ def entries9 : List CEntry := [
       "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive quadratic branch.",
       "independence: Rubi explicitly checks integer m, p and 2*q; these scalar parameters are constant with respect to the integration variable. Source can admit half-integer q.",
       "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp53RefS1.r371, ruleDecl := ``OSR.Lp53RefS1.r371,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp53RefS1.r371_counterexample_real)],
+    findings := [
+      "counterexample: with a = 3, b = 2, d = -1, m = 1, p = -2, q = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefS1.r371_counterexample_real).",
+      "independence: m, q, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp53RefR5.r19, ruleDecl := ``OSR.Lp53RefR5.r19,
     proofs := [],
     unproved := [.complex],
@@ -6790,15 +7176,7 @@ def entries9 : List CEntry := [
     unproved := [.complex],
     findings := [
       "scope: The source guard (c-d)^2=1 and the strict ArcCoth domain imply that the reduced exponential denominator cannot vanish. The real ArcCoth interpretation requires |u|>1.",
-      "independence: The source explicitly requires a, b, c, d free of x."] }]
-
-theorem entries9_wellFormed : ∀ e ∈ entries9,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries9, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries10 : List CEntry := [
+      "independence: The source explicitly requires a, b, c, d free of x."] },
   { rule := OSR.Lp53RefR5.r42, ruleDecl := ``OSR.Lp53RefR5.r42,
     proofs := [],
     unproved := [.complex],
@@ -6892,7 +7270,7 @@ theorem entries10_wellFormed : ∀ e ∈ entries10,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries10, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- The release rules, in loader order. -/
 def entries : List CEntry := entries1 ++ entries2 ++ entries3 ++ entries4 ++ entries5 ++ entries6 ++ entries7 ++ entries8 ++ entries9 ++ entries10
