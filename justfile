@@ -753,6 +753,22 @@ check:
 	lake env leanchecker OSR.Handoff.Lp53RefR7
 	lake env leanchecker OSR.Handoff.Lp53RefR8
 	lake env leanchecker OSR.Handoff.Lp53RefS1
+	lake env leanchecker OSR.Handoff.Lp38Algebra
+	lake env leanchecker OSR.Handoff.Lp37LogConstant
+	lake env leanchecker OSR.Handoff.Lp38Branch71
+	lake env leanchecker OSR.Handoff.Lp38Branch73
+	lake env leanchecker OSR.Handoff.Lp38CBase
+	lake env leanchecker OSR.Handoff.Lp38CZeroBin
+	lake env leanchecker OSR.Handoff.Lp38CMatch
+	lake env leanchecker OSR.Handoff.Lp38CBinomial
+	lake env leanchecker OSR.Handoff.Lp38CMixed
+	lake env leanchecker OSR.Handoff.Lp38CQuadratic
+	lake env leanchecker OSR.Handoff.Lp38CWeighted
+	lake env leanchecker OSR.Handoff.Lp38CZeroLinear
+	lake env leanchecker OSR.Handoff.Lp38MiscLog
+	lake env leanchecker OSR.Handoff.Lp38Resonance
+	lake env leanchecker OSR.Handoff.Lp38TrigLog
+	lake env leanchecker OSR.IntegrationDescendants
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

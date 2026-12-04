@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Add 16 descendants of strengthened variants refuted over ℂ
+  (OSR/IntegrationDescendants): a further appended condition, proved over ℂ
+  and over ℝ from the parent's proof, with a `descendant:` finding.
 - Refute over ℝ 56 more rules of the RUBI 4.17.3.0 release by a second
   witness search (OSR/Handoff/Lp53RefS1; OSR/IntegrationRelease4173 now holds
   968 rules).

@@ -152,3 +152,13 @@ or a residual integrand is not defined at that point (`not_antiderivRecHolds_res
 `not_antiderivRecHolds_integrand`, `not_antiderivHoldsUnder`). Each such entry carries a
 `counterexample:` finding with the witness. These refutations hold for the rules as transcribed in
 the integer-exponent interpreter; strengthened variants for them are future work.
+
+## Strengthened variants of strengthened variants
+
+Some strengthened variants are proved over ℝ and refuted over ℂ, typically because a logarithm
+of the result crosses the principal branch cut. `OSR/IntegrationDescendants.lean` holds sixteen
+descendants: each appends a further parameter condition to such a variant
+(`{ parent with conditions := parent.conditions ++ [g] }`, an identifier extending the parent's),
+keeps the pattern, replacement and legacy identifier, and is proved over ℂ
+(`OSR/Handoff/Lp38*.lean`) and over ℝ from the parent's proof, its conditions containing the
+parent's. A `descendant:` finding names the parent, whose complex counterexample stays visible.
