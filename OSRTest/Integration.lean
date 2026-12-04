@@ -67,6 +67,19 @@ open OSR OSR.Calculus OSR.Integration
     (o.counterexamples.lookup .complex).isSome && (v.proofs.lookup .complex).isSome &&
     (v.proofs.lookup .real).isSome && v.findings.any (·.startsWith "descendant:")
 
+-- Corrected variants (V1-R-005g): each changes the replacement of a refuted parent, keeps its
+-- pattern, legacy identifier and conditions, and is proved.
+#guard IntegrationCorrected.entries.length == 14
+#guard IntegrationCorrected.entries.all fun v =>
+  match Integration.catalog.find? (fun o => o.rule.id != v.rule.id && v.rule.id.startsWith (o.rule.id ++ "_")) with
+  | none => false
+  | some o =>
+    o.rule.legacyId == v.rule.legacyId && o.rule.body == v.rule.body &&
+    (o.rule.result != v.rule.result || o.rule.integrals != v.rule.integrals) &&
+    v.rule.conditions.take o.rule.conditions.length == o.rule.conditions &&
+    o.proofs.isEmpty && !o.counterexamples.isEmpty && (v.proofs.lookup .real).isSome &&
+    v.rule.provenance.method == .derived && v.findings.any (·.startsWith "corrected:")
+
 private def t : Expr := .var "t"
 
 -- The twenty rules of the syntactic inventory (FreeQ or NeQ conditions,
@@ -1134,7 +1147,11 @@ private def rules : List CRule :=
   "integration.power_log_monomial_log_linear_nondegenerate_constant_log_product", "integration.power_log_ratio_nondegenerate_constant_log_term", "integration.power_sin_log_nondegenerate_periodic_log_phase",
   "integration.power_two_log_linear_nondegenerate_constant_log_polynomial", "integration.rubi_3_1_3_r1_nondegenerate_constant_log_term", "integration.rubi_3_1_4_r2_nondegenerate_constant_log_term",
   "integration.rubi_3_1_5_r3_nondegenerate_constant_log_term", "integration.rubi_3_5_r20_nondegenerate_zero_scale", "integration.rubi_3_5_r21_nondegenerate_constant_log_term",
-  "integration.rubi_3_5_r23_nondegenerate_constant_log_term"]
+  "integration.rubi_3_5_r23_nondegenerate_constant_log_term", "integration.rubi_7_1_4_r15_nondegenerate_corrected", "integration.rubi_7_2_4_r3_nondegenerate_corrected",
+  "integration.rubi_7_2_4_r4_nondegenerate_corrected", "integration.rubi_7_2_4_r6_nondegenerate_corrected", "integration.rubi_7_2_4_r19_nondegenerate_corrected",
+  "integration.rubi_5_1_4_r3_nondegenerate_corrected", "integration.rubi_5_1_4_r4_nondegenerate_corrected", "integration.rubi_5_1_4_r7_nondegenerate_corrected",
+  "integration.rubi_5_1_4_r8_nondegenerate_corrected", "integration.rubi_5_1_4_r29_nondegenerate_corrected", "integration.rubi_5_1_4_r30_nondegenerate_corrected",
+  "integration.rubi_4_7_9_r79_nondegenerate_corrected", "integration.release4173_7_3_7_r22_corrected_sign", "integration.release4173_7_3_7_r20_corrected_log_sign"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),

@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Add 14 corrected variants (Specification V1-R-005g,
+  OSR/IntegrationCorrected): restated residuals for 7.1.4 #15, 7.2.4 #3, #4,
+  #6, #19 and 5.1.4 #3, #4, #7, #8, #29, #30; a closed form for 4.7.9 #79; sign
+  corrections for the release rules 7.3.7 #20 and #22; all proved over ℝ.
 - Add 16 descendants of strengthened variants refuted over ℂ
   (OSR/IntegrationDescendants): a further appended condition, proved over ℂ
   and over ℝ from the parent's proof, with a `descendant:` finding.

@@ -4,6 +4,7 @@ import OSR.IntegrationLp36
 import OSR.IntegrationLp37
 import OSR.IntegrationRelease4173
 import OSR.IntegrationDescendants
+import OSR.IntegrationCorrected
 import OSR.Calculus
 import OSR.IntegrationCandidate
 import OSR.IntegrationAcosh
@@ -27394,15 +27395,18 @@ theorem catalogMain_wellFormed : ∀ e ∈ catalogMain,
 /-- The Integration catalogue: the v0.1 corpus, then the rules of the RUBI 4.17.3.0 release
 (`OSR.IntegrationRelease4173`). -/
 def catalog : List CEntry :=
-  catalogMain ++ IntegrationRelease4173.entries ++ IntegrationDescendants.entries
+  catalogMain ++ IntegrationRelease4173.entries ++ IntegrationDescendants.entries ++
+    IntegrationCorrected.entries
 
 theorem catalog_wellFormed : ∀ e ∈ catalog,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   rcases List.mem_append.mp he with h | h
   · rcases List.mem_append.mp h with h | h
-    · exact catalogMain_wellFormed e h
-    · exact IntegrationRelease4173.entries_wellFormed e h
-  · exact IntegrationDescendants.entries_wellFormed e h
+    · rcases List.mem_append.mp h with h | h
+      · exact catalogMain_wellFormed e h
+      · exact IntegrationRelease4173.entries_wellFormed e h
+    · exact IntegrationDescendants.entries_wellFormed e h
+  · exact IntegrationCorrected.entries_wellFormed e h
 
 end OSR.Integration

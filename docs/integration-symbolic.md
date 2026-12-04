@@ -162,3 +162,15 @@ descendants: each appends a further parameter condition to such a variant
 keeps the pattern, replacement and legacy identifier, and is proved over ℂ
 (`OSR/Handoff/Lp38*.lean`) and over ℝ from the parent's proof, its conditions containing the
 parent's. A `descendant:` finding names the parent, whose complex counterexample stays visible.
+
+## Corrected variants
+
+Specification V1-R-005g lets a derived variant change the replacement of a refuted rule.
+`OSR/IntegrationCorrected.lean` holds fourteen: five inverse-hyperbolic (7.1.4 #15, 7.2.4 #3, #4,
+#6, #19) and six inverse-sine (5.1.4 #3, #4, #7, #8, #29, #30) strengthened variants whose residual
+integral is restated so that it is defined wherever the integrand is (a fractional power becomes a
+square root, a constant factor moves into the coefficient); 4.7.9 #79, whose recurrence is replaced
+by a closed form; and two rules of the RUBI 4.17.3.0 release (7.3.7 #20, #22) whose printed result
+has a sign error. Each keeps the pattern, legacy identifier and conditions of its parent, has its own
+identifier, derived provenance and a `corrected:` finding naming the parent, and is proved over ℝ
+(4.7.9 #79 over ℂ as well). The parents stay with their counterexamples.

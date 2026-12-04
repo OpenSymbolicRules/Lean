@@ -769,6 +769,9 @@ check:
 	lake env leanchecker OSR.Handoff.Lp38Resonance
 	lake env leanchecker OSR.Handoff.Lp38TrigLog
 	lake env leanchecker OSR.IntegrationDescendants
+	lake env leanchecker OSR.Handoff.ReauthInv
+	lake env leanchecker OSR.Handoff.ReauthClosedForm
+	lake env leanchecker OSR.IntegrationCorrected
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":
