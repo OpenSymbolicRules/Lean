@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Add 35 more rules of the RUBI 4.17.3.0 release (OSR/IntegrationRelease4173,
+  now 500 rules): 25 source rules (9 proved over ℝ, 4 of them vacuously, 16
+  refuted) and 10 strengthened variants of refuted ones proved over ℝ (2 over
+  ℂ as well).
 - Add 157 more rules of the RUBI 4.17.3.0 release (OSR/IntegrationRelease4173,
   now 465 rules): 111 source rules (56 proved over ℝ, 55 refuted) and 46
   strengthened variants of refuted ones proved over ℝ (19 over ℂ as well).

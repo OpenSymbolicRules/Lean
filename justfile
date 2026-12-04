@@ -721,6 +721,29 @@ check:
 	lake env leanchecker OSR.Handoff.Lp51HyperBoundaries
 	lake env leanchecker OSR.Handoff.Lp51HyperRootKernel
 	lake env leanchecker OSR.Handoff.Lp51HyperRoots
+	lake env leanchecker OSR.Handoff.Lp52Algebra
+	lake env leanchecker OSR.Handoff.Lp52AlgebraBounds
+	lake env leanchecker OSR.Handoff.Lp52AlgebraPower
+	lake env leanchecker OSR.Handoff.Lp52Elementary
+	lake env leanchecker OSR.Handoff.Lp52ElementaryRepairs
+	lake env leanchecker OSR.Handoff.Lp52ElementaryNested1
+	lake env leanchecker OSR.Handoff.Lp52ElementaryNested2
+	lake env leanchecker OSR.Handoff.Lp52ElementaryRoot1
+	lake env leanchecker OSR.Handoff.Lp52ElementaryRoot2
+	lake env leanchecker OSR.Handoff.Lp52ElementaryRoot3
+	lake env leanchecker OSR.Handoff.Lp52ElementaryRoot4
+	lake env leanchecker OSR.Handoff.Lp52ElementaryRoot5
+	lake env leanchecker OSR.Handoff.Lp52ElementaryRoot6
+	lake env leanchecker OSR.Handoff.Lp52ElementaryWitnesses
+	lake env leanchecker OSR.Handoff.Lp52HyperRules
+	lake env leanchecker OSR.Handoff.Lp52HyperBoundaries
+	lake env leanchecker OSR.Handoff.Lp52HyperKernel
+	lake env leanchecker OSR.Handoff.Lp52HyperRoots
+	lake env leanchecker OSR.Handoff.Lp52LogWeights
+	lake env leanchecker OSR.Handoff.Lp52LogBoundary
+	lake env leanchecker OSR.Handoff.Lp52LogScale
+	lake env leanchecker OSR.Handoff.Lp52LogKernel
+	lake env leanchecker OSR.Handoff.Lp52LogExp
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":
