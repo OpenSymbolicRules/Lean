@@ -77,6 +77,69 @@ import OSR.Handoff.Lp43HyperSamples
 import OSR.Handoff.Lp43HyperSign
 import OSR.Handoff.Lp43HyperExp
 import OSR.Handoff.Lp43HyperWaves
+import OSR.Handoff.Lp44Algebra
+import OSR.Handoff.Lp44AlgebraCounterexamples
+import OSR.Handoff.Lp44AlgebraProofs
+import OSR.Handoff.Lp44Elementary
+import OSR.Handoff.Lp44ElementaryRepairs
+import OSR.Handoff.Lp44ElementaryProducts
+import OSR.Handoff.Lp44ElementarySine
+import OSR.Handoff.Lp44ElementaryWitnesses
+import OSR.Handoff.Lp44HyperRules
+import OSR.Handoff.Lp44HyperParts
+import OSR.Handoff.Lp44HyperSubst
+import OSR.Handoff.Lp45Algebra
+import OSR.Handoff.Lp45AlgebraProofs
+import OSR.Handoff.Lp45AlgebraWitnesses
+import OSR.Handoff.Lp45Elementary
+import OSR.Handoff.Lp45ElementaryPowers
+import OSR.Handoff.Lp45ElementaryRepairs
+import OSR.Handoff.Lp45ElementaryRec11
+import OSR.Handoff.Lp45ElementaryRec21
+import OSR.Handoff.Lp45ElementaryRec34
+import OSR.Handoff.Lp45ElementarySecants
+import OSR.Handoff.Lp45ElementaryWitnesses
+import OSR.Handoff.Lp45HyperRules
+import OSR.Handoff.Lp45HyperAffine
+import OSR.Handoff.Lp45HyperDivision
+import OSR.Handoff.Lp45HyperParts
+import OSR.Handoff.Lp45RepeatedQuadratic
+import OSR.Handoff.Lp45RepeatedQuadraticCases
+import OSR.Handoff.Lp45RepeatedQuadraticKernel
+import OSR.Handoff.Lp45RepeatedQuadraticProof
+import OSR.Handoff.Lp46Algebra
+import OSR.Handoff.Lp46AlgebraKernels
+import OSR.Handoff.Lp46AlgebraProofs
+import OSR.Handoff.Lp46AlgebraWitnesses
+import OSR.Handoff.Lp46Elementary
+import OSR.Handoff.Lp46ElementaryRepairs
+import OSR.Handoff.Lp46ElementarySlopes
+import OSR.Handoff.Lp46ElementaryBinomials
+import OSR.Handoff.Lp46ElementaryProducts
+import OSR.Handoff.Lp46ElementaryWitnesses
+import OSR.Handoff.Lp46HyperRules
+import OSR.Handoff.Lp46HyperAffine
+import OSR.Handoff.Lp46HyperDivision
+import OSR.Handoff.Lp46HyperRefutations
+import OSR.Handoff.Lp46LogSubstitution
+import OSR.Handoff.Lp46LogBranch
+import OSR.Handoff.Lp46LogChain
+import OSR.Handoff.Lp46LogReal
+import OSR.Handoff.Lp47Algebra
+import OSR.Handoff.Lp47AlgebraWeighted
+import OSR.Handoff.Lp47AlgebraProofs
+import OSR.Handoff.Lp47AlgebraWitnesses
+import OSR.Handoff.Lp47Elementary
+import OSR.Handoff.Lp47ElementaryRepairs
+import OSR.Handoff.Lp47ElementaryPole
+import OSR.Handoff.Lp47ElementaryPowers
+import OSR.Handoff.Lp47ElementaryProducts
+import OSR.Handoff.Lp47ElementaryWitnesses
+import OSR.Handoff.Lp47HyperRules
+import OSR.Handoff.Lp47HyperLog
+import OSR.Handoff.Lp47HyperQuadratic
+import OSR.Handoff.Lp47NestedExponential
+import OSR.Handoff.Lp47NestedRefutation
 
 /-! # Integration rules of the RUBI 4.17.3.0 release
 
@@ -89,6 +152,36 @@ namespace OSR.IntegrationRelease4173
 open OSR OSR.Calculus
 
 def entries1 : List CEntry := [
+  { rule := OSR.Lp47Algebra.r1111c2, ruleDecl := ``OSR.Lp47Algebra.r1111c2,
+    proofs := [(.real, ``OSR.Lp47AlgebraProofs.r1111c2_real), (.complex, ``OSR.Lp47AlgebraProofs.r1111c2_complex)],
+    findings := [
+      "scope: Drop the zero constant a from the binomial before applying its outer power. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. The separate pointwise certificate and weighted recurrence theorem admit every function u(x) on the source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, n, p free of x."] },
+  { rule := OSR.Lp47Algebra.r1111c3, ruleDecl := ``OSR.Lp47Algebra.r1111c3,
+    proofs := [(.real, ``OSR.Lp47AlgebraProofs.r1111c3_real), (.complex, ``OSR.Lp47AlgebraProofs.r1111c3_complex)],
+    findings := [
+      "scope: Drop the term b*x^n when b=0 on the original source domain. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. The separate pointwise certificate and weighted recurrence theorem admit every function u(x) on the source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, n, p free of x."] },
+  { rule := OSR.Lp47Algebra.r1111c4, ruleDecl := ``OSR.Lp47Algebra.r1111c4,
+    proofs := [(.real, ``OSR.Lp47AlgebraProofs.r1111c4_real), (.complex, ``OSR.Lp47AlgebraProofs.r1111c4_complex)],
+    findings := [
+      "scope: Use j=2n and remove the constant a=0, retaining both nonconstant terms. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. Its additional scalar j is fixed by the source equality j=2*n, with n free of x. The separate pointwise certificate and weighted recurrence theorem admit every function u(x) on the source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, n, p free of x."] },
+  { rule := OSR.Lp47Algebra.r1111c5, ruleDecl := ``OSR.Lp47Algebra.r1111c5,
+    proofs := [(.real, ``OSR.Lp47AlgebraProofs.r1111c5_real), (.complex, ``OSR.Lp47AlgebraProofs.r1111c5_complex)],
+    findings := [
+      "scope: Use j=2n and b=0; the surviving nonconstant term keeps its original exponent. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. Its additional scalar j is fixed by the source equality j=2*n, with n free of x. The separate pointwise certificate and weighted recurrence theorem admit every function u(x) on the source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, n, p free of x."] },
+  { rule := OSR.Lp47Algebra.r1111c6, ruleDecl := ``OSR.Lp47Algebra.r1111c6,
+    proofs := [(.real, ``OSR.Lp47AlgebraProofs.r1111c6_real), (.complex, ``OSR.Lp47AlgebraProofs.r1111c6_complex)],
+    findings := [
+      "scope: Drop the term c*x^j when c=0. The source guard j=2n is retained. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. Its additional scalar j is fixed by the source equality j=2*n, with n free of x. The separate pointwise certificate and weighted recurrence theorem admit every function u(x) on the source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, n, p free of x."] },
   { rule := OSR.Lp39NewAlgebra.scaledReciprocal, ruleDecl := ``OSR.Lp39NewAlgebra.scaledReciprocal,
     proofs := [],
     counterexamples := [(.real, ``OSR.Lp39AlgebraFalse.scaledReciprocal_refuted_real), (.complex, ``OSR.Lp39AlgebraFalse.scaledReciprocal_refuted_complex)],
@@ -173,6 +266,12 @@ def entries1 : List CEntry := [
       "coverage: The canonical OSR power interpreter checks integer exponents. The source also admits parameters outside that fragment.",
       "scope: The positive-coefficient alternatives admit noninteger powers in RUBI. The formal source interpretation only covers integer evaluations of all powers in the expression.",
       "independence: The source explicitly requires a, b, c, d, p free of x."] },
+  { rule := OSR.Lp44Algebra.r1123c24, ruleDecl := ``OSR.Lp44Algebra.r1123c24,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1123c24_real), (.complex, ``OSR.Lp44AlgebraProofs.r1123c24_complex)],
+    findings := [
+      "coverage: Integer powers and field operations are checked on both reviewed carriers.",
+      "independence: The source explicitly requires a, b, c, d free of x.",
+      "scope: Integer powers and field operations are checked on both reviewed carriers."] },
   { rule := OSR.Lp40Algebra.r1124c1, ruleDecl := ``OSR.Lp40Algebra.r1124c1,
     proofs := [(.real, ``OSR.Lp40AlgebraFolds.r1124c1_real)],
     unproved := [.complex],
@@ -253,12 +352,23 @@ def entries1 : List CEntry := [
       "coverage: The proof of the repair covers the canonical integer-exponent fragment.",
       "independence: The source explicitly requires a, b, c, d, e, m, p free of x.",
       "scope: The proof of the repair covers the canonical integer-exponent fragment."] },
+  { rule := OSR.Lp45Algebra.r1124c49, ruleDecl := ``OSR.Lp45Algebra.r1124c49,
+    proofs := [(.real, ``OSR.Lp45AlgebraProofs.r1124c49_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood. The source guard allows 2≤m≤3. The OSR interpreter verifies the integer cases m=2 and m=3.",
+      "independence: The source explicitly requires a, b, c, d, e, m free of x."] },
   { rule := OSR.Lp43Algebra.r1124c50, ruleDecl := ``OSR.Lp43Algebra.r1124c50,
     proofs := [(.real, ``OSR.Lp43AlgebraSplits.r1124c50_real), (.complex, ``OSR.Lp43AlgebraSplits.r1124c50_complex)],
     findings := [
       "coverage: FreeQ permits unrestricted m; the canonical interpreter evaluates the power for integer m. The division identity itself treats that common scalar factor in both integrals uniformly.",
       "independence: The source explicitly requires a, b, c, d, e, m free of x.",
       "scope: FreeQ permits unrestricted m; the canonical interpreter evaluates the power for integer m. The division identity itself treats that common scalar factor in both integrals uniformly."] },
+  { rule := OSR.Lp45Algebra.r1124c62, ruleDecl := ``OSR.Lp45Algebra.r1124c62,
+    proofs := [(.real, ``OSR.Lp45AlgebraProofs.r1124c62_real), (.complex, ``OSR.Lp45AlgebraProofs.r1124c62_complex)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, d, m free of x."] },
   { rule := OSR.Lp43Algebra.r1125c2, ruleDecl := ``OSR.Lp43Algebra.r1125c2,
     proofs := [],
     counterexamples := [(.real, ``OSR.Lp43AlgebraCounterexample.r1125c2_real), (.complex, ``OSR.Lp43AlgebraCounterexample.r1125c2_complex)],
@@ -275,6 +385,80 @@ def entries1 : List CEntry := [
       "strengthened: append b*c-a*d ≠ 0; a necessary condition even for definedness of the original output.",
       "independence: The source explicitly requires a, b, c, d, e, f free of x.",
       "scope: The integer-power and field operations on these integrands agree with the source, including the distinction between an undefined reciprocal and a zero numerator."] },
+  { rule := OSR.Lp44Algebra.r1125c3, ruleDecl := ``OSR.Lp44Algebra.r1125c3,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44AlgebraCounterexamples.r1125c3_real)],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by b or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "independence: The source explicitly requires a, b, c, d, e, f free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
+  { rule := OSR.Lp44Algebra.r1125c3Nondeg, ruleDecl := ``OSR.Lp44Algebra.r1125c3Nondeg,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1125c3Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by b or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "strengthened: append b ≠ 0, necessary for the displayed coefficient to be defined and sufficient for this exact statement.",
+      "independence: The source explicitly requires a, b, c, d, e, f free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
+  { rule := OSR.Lp44Algebra.r1125c10, ruleDecl := ``OSR.Lp44Algebra.r1125c10,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp44AlgebraCounterexamples.r1125c10_real), (.complex, ``OSR.Lp44AlgebraCounterexamples.r1125c10_complex)],
+    findings := [
+      "coverage: Integer powers and field operations are checked on both reviewed carriers. Free source exponents are evaluated on the integer-exponent fragment wherever the input is defined.",
+      "domain: the output divides by d or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "independence: The source explicitly requires a, b, c, d, e, f, p free of x.",
+      "scope: Integer powers and field operations are checked on both reviewed carriers. Free source exponents are evaluated on the integer-exponent fragment wherever the input is defined."] },
+  { rule := OSR.Lp44Algebra.r1125c10Nondeg, ruleDecl := ``OSR.Lp44Algebra.r1125c10Nondeg,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1125c10Nondeg_real), (.complex, ``OSR.Lp44AlgebraProofs.r1125c10Nondeg_complex)],
+    findings := [
+      "coverage: Integer powers and field operations are checked on both reviewed carriers. Free source exponents are evaluated on the integer-exponent fragment wherever the input is defined.",
+      "domain: the output divides by d or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "strengthened: append d ≠ 0, necessary for the displayed coefficient to be defined and sufficient for this exact statement.",
+      "independence: The source explicitly requires a, b, c, d, e, f, p free of x.",
+      "scope: Integer powers and field operations are checked on both reviewed carriers. Free source exponents are evaluated on the integer-exponent fragment wherever the input is defined."] },
+  { rule := OSR.Lp44Algebra.r1125c11, ruleDecl := ``OSR.Lp44Algebra.r1125c11,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1125c11_real), (.complex, ``OSR.Lp44AlgebraProofs.r1125c11_complex)],
+    findings := [
+      "coverage: Integer powers and field operations are checked on both reviewed carriers. Free source exponents are evaluated on the integer-exponent fragment wherever the input is defined.",
+      "independence: The source explicitly requires a, b, c, d, e, f, p, q free of x.",
+      "scope: Integer powers and field operations are checked on both reviewed carriers. Free source exponents are evaluated on the integer-exponent fragment wherever the input is defined."] },
+  { rule := OSR.Lp46Algebra.r1125c31, ruleDecl := ``OSR.Lp46Algebra.r1125c31,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46AlgebraWitnesses.r1125c31_real)],
+    findings := [
+      "scope: The multiplier on the first residual divides by b. The second exponent is lowered only inside its positive integer range. Free power exponents are interpreted as integers by OSR.",
+      "independence: the projected CRule takes p, q as constant scalar exponent parameters. These slots occur in the pointwise residual weights. The literal source FreeQ list is recorded separately and gives no general independence guarantee for these additional slots.",
+      "independence: The source explicitly requires a, b, c, d, e, f, r free of x."] },
+  { rule := OSR.Lp46Algebra.r1125c31Nondeg, ruleDecl := ``OSR.Lp46Algebra.r1125c31Nondeg,
+    proofs := [(.real, ``OSR.Lp46AlgebraProofs.r1125c31Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The multiplier on the first residual divides by b. The second exponent is lowered only inside its positive integer range. Free power exponents are interpreted as integers by OSR.",
+      "strengthened: append b≠0, required by the printed residual multiplier.",
+      "independence: the projected CRule takes p, q as constant scalar exponent parameters. These slots occur in the pointwise residual weights. The literal source FreeQ list is recorded separately and gives no general independence guarantee for these additional slots.",
+      "independence: The source explicitly requires a, b, c, d, e, f, r free of x."] },
+  { rule := OSR.Lp46Algebra.r1125c32, ruleDecl := ``OSR.Lp46Algebra.r1125c32,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46AlgebraWitnesses.r1125c32_real)],
+    findings := [
+      "scope: Both printed multipliers divide by b*c−a*d. The residual weights retain the same factor (e+f*x²)^r. Free power exponents are interpreted as integers by OSR.",
+      "independence: the projected CRule takes p, r as constant scalar exponent parameters. These slots occur in the pointwise residual weights. The literal source FreeQ list is recorded separately and gives no general independence guarantee for these additional slots.",
+      "scope: r has no FreeQ or numerical guard in the source. The original refutation uses a constant admissible r, so it also refutes the more general source claim permitting r to vary with x.",
+      "independence: The source explicitly requires a, b, c, d, e, f, q free of x."] },
+  { rule := OSR.Lp46Algebra.r1125c32Nondeg, ruleDecl := ``OSR.Lp46Algebra.r1125c32Nondeg,
+    proofs := [(.real, ``OSR.Lp46AlgebraProofs.r1125c32Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Both printed multipliers divide by b*c−a*d. The residual weights retain the same factor (e+f*x²)^r. Free power exponents are interpreted as integers by OSR.",
+      "strengthened: append b*c−a*d≠0, required by the two printed residual multipliers.",
+      "independence: the projected CRule takes p, r as constant scalar exponent parameters. These slots occur in the pointwise residual weights. The literal source FreeQ list is recorded separately and gives no general independence guarantee for these additional slots.",
+      "scope: r has no FreeQ or numerical guard in the source. The formal repaired CRule quantifies over constant scalar exponents. Its separate weighted identity admits every defined third weight W(x), including a varying exponent, and never differentiates W.",
+      "independence: The source explicitly requires a, b, c, d, e, f, q free of x."] },
   { rule := OSR.Lp42Algebra.r1126c1, ruleDecl := ``OSR.Lp42Algebra.r1126c1,
     proofs := [(.real, ``OSR.Lp42AlgebraSquares.r1126c1_real), (.complex, ``OSR.Lp42AlgebraSquares.r1126c1_complex)],
     findings := [
@@ -282,6 +466,79 @@ def entries1 : List CEntry := [
       "coverage: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point.",
       "independence: The source explicitly requires a, b, c, d, e, f, p, q, r free of x.",
       "scope: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point."] },
+  { rule := OSR.Lp45RepeatedQuadratic.source, ruleDecl := ``OSR.Lp45RepeatedQuadratic.source,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45RepeatedQuadratic.refuted)],
+    findings := [
+      "independence: p is an x-independent numeric parameter in the source dispatch. Upstream LtQ[p,-1] evaluates nonliteral p with N[Together[p]] and requires a real numeric value. The other nine coefficients and exponents occur in FreeQ.",
+      "scope: The OSR real evaluation of the recurrence checks integer exponents m, p and q. The source also ranges over noninteger powers; verification of that larger branch-sensitive domain is open.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, q free of x."] },
+  { rule := OSR.Lp45RepeatedQuadratic.fixed, ruleDecl := ``OSR.Lp45RepeatedQuadratic.fixed,
+    proofs := [(.real, ``OSR.Lp45RepeatedQuadratic.repaired)],
+    unproved := [.complex],
+    findings := [
+      "independence: p is an x-independent numeric parameter in the source dispatch. Upstream LtQ[p,-1] evaluates nonliteral p with N[Together[p]] and requires a real numeric value. The other nine coefficients and exponents occur in FreeQ.",
+      "scope: The OSR real evaluation of the recurrence checks integer exponents m, p and q. The source also ranges over noninteger powers; verification of that larger branch-sensitive domain is open.",
+      "strengthened: append a*g*(b*c-a*d) != 0. Definedness of the written output implies each factor is nonzero.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, q free of x."] },
+  { rule := OSR.Lp45Algebra.r1126c13, ruleDecl := ``OSR.Lp45Algebra.r1126c13,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1126c13_real), (.complex, ``OSR.Lp45AlgebraWitnesses.r1126c13_complex)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "source: the printed f/e² multiplies a residual whose exponent on g*x increases by two. With e=2 and g=f=1 at x=1 the source is 12 and the predicted derivative is 9 on a regular domain.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p, q free of x."] },
+  { rule := OSR.Lp45Algebra.r1126c13Nondeg, ruleDecl := ``OSR.Lp45Algebra.r1126c13Nondeg,
+    proofs := [(.real, ``OSR.Lp45AlgebraProofs.r1126c13Nondeg_real), (.complex, ``OSR.Lp45AlgebraProofs.r1126c13Nondeg_complex)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "source: the printed f/e² multiplies a residual whose exponent on g*x increases by two. With e=2 and g=f=1 at x=1 the source is 12 and the predicted derivative is 9 on a regular domain.",
+      "strengthened: append e≠0 and f*e²=f*g². The latter is weaker than e²=g² when f=0. Removing each individual guard admits a checked counterexample. These conditions preserve the written coefficients; they do not amend the source formula.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p, q free of x."] },
+  { rule := OSR.Lp45Algebra.r1126c14, ruleDecl := ``OSR.Lp45Algebra.r1126c14,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1126c14_real)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "independence: the source IGtQ[r,0] makes r an integer independent of x.",
+      "source: the printed f/e² multiplies a residual whose exponent on g*x increases by two. With e=2 and g=f=1 at x=1 the source is 12 and the predicted derivative is 9 on a regular domain.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p, q free of x."] },
+  { rule := OSR.Lp45Algebra.r1126c14Nondeg, ruleDecl := ``OSR.Lp45Algebra.r1126c14Nondeg,
+    proofs := [(.real, ``OSR.Lp45AlgebraProofs.r1126c14Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "independence: the source IGtQ[r,0] makes r an integer independent of x.",
+      "source: the printed f/e² multiplies a residual whose exponent on g*x increases by two. With e=2 and g=f=1 at x=1 the source is 12 and the predicted derivative is 9 on a regular domain.",
+      "strengthened: append e≠0 and f*e²=f*g². The latter is weaker than e²=g² when f=0. Removing each individual guard admits a checked counterexample. These conditions preserve the written coefficients; they do not amend the source formula.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p, q free of x."] },
+  { rule := OSR.Lp46Algebra.r1126c19, ruleDecl := ``OSR.Lp46Algebra.r1126c19,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp46AlgebraWitnesses.r1126c19_real), (.complex, ``OSR.Lp46AlgebraWitnesses.r1126c19_complex)],
+    findings := [
+      "scope: The written coefficient contains (g*x)^m/x^m. A positive integer m loses x=0. For m≤0 the ratio is locally constant and defined on the source domain. The added order condition has a reviewed interpretation over the reals. Free power exponents are interpreted as integers by OSR.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p, q free of x."] },
+  { rule := OSR.Lp46Algebra.r1126c19Nondeg, ruleDecl := ``OSR.Lp46Algebra.r1126c19Nondeg,
+    proofs := [(.real, ``OSR.Lp46AlgebraProofs.r1126c19Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The written coefficient contains (g*x)^m/x^m. A positive integer m loses x=0. For m≤0 the ratio is locally constant and defined on the source domain. The added order condition has a reviewed interpretation over the reals. Free power exponents are interpreted as integers by OSR.",
+      "strengthened: append m≤0, the weakest restriction on the integer exponent alone valid uniformly over the remaining parameters. If a separate factor already excludes x=0, some positive m are possible.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p, q free of x."] },
+  { rule := OSR.Lp46Algebra.r1127c1, ruleDecl := ``OSR.Lp46Algebra.r1127c1,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp46AlgebraWitnesses.r1127c1_real), (.complex, ``OSR.Lp46AlgebraWitnesses.r1127c1_complex)],
+    findings := [
+      "scope: The ambient coefficient relation forces a≠0 and a nonzero conjugate denominator at source-defined points as soon as c≠0.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Algebra.r1127c1Nondeg, ruleDecl := ``OSR.Lp46Algebra.r1127c1Nondeg,
+    proofs := [(.real, ``OSR.Lp46AlgebraProofs.r1127c1Nondeg_real), (.complex, ``OSR.Lp46AlgebraProofs.r1127c1Nondeg_complex)],
+    findings := [
+      "scope: The ambient coefficient relation forces a≠0 and a nonzero conjugate denominator at source-defined points as soon as c≠0.",
+      "strengthened: append c≠0; the original coefficient relation then suffices for both divisions.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
   { rule := OSR.Lp43Algebra.r1127c2, ruleDecl := ``OSR.Lp43Algebra.r1127c2,
     proofs := [(.real, ``OSR.Lp43AlgebraSplits.r1127c2_real), (.complex, ``OSR.Lp43AlgebraSplits.r1127c2_complex)],
     findings := [
@@ -302,6 +559,13 @@ def entries1 : List CEntry := [
       "strengthened: append b*c*n ≠ 0, the exact nonvanishing requirement for the explicit denominator.",
       "scope: The differentiation proof covers all integer powers admitted by the OSR interpreter, including at a zero of a nonnegatively powered base.",
       "independence: The source explicitly requires a, b, c, d, n, p free of x."] },
+  { rule := OSR.Lp45Algebra.r1127c55, ruleDecl := ``OSR.Lp45Algebra.r1127c55,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1127c55_real), (.complex, ``OSR.Lp45AlgebraWitnesses.r1127c55_complex)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "domain: multiplication by the affine conjugate introduces a pole at c=d*x, even when c+d*x is nonzero. A parameter-only guard cannot preserve the exact valid locus at each point. The separate domain and value lemmas give the local repair.",
+      "independence: The source explicitly requires a, b, c, d, p free of x."] },
   { rule := OSR.Lp43Algebra.r1128c23, ruleDecl := ``OSR.Lp43Algebra.r1128c23,
     proofs := [(.real, ``OSR.Lp43AlgebraSplits.r1128c23_real)],
     unproved := [.complex],
@@ -325,12 +589,83 @@ def entries1 : List CEntry := [
       "coverage: The square root is the ordinary real nonnegative root. Definedness and the reciprocal in the input give strict positivity at the differentiated point. The complex root mapping has not been reviewed.",
       "independence: The source explicitly requires a, b, c, d free of x.",
       "scope: The square root is the ordinary real nonnegative root. Definedness and the reciprocal in the input give strict positivity at the differentiated point. The complex root mapping has not been reviewed."] },
+  { rule := OSR.Lp45Algebra.r1128c43, ruleDecl := ``OSR.Lp45Algebra.r1128c43,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1128c43_real), (.complex, ``OSR.Lp45AlgebraWitnesses.r1128c43_complex)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "domain: an admitted zero coefficient makes a written divisor vanish on a source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, d, e, m, p free of x."] },
+  { rule := OSR.Lp45Algebra.r1128c43Nondeg, ruleDecl := ``OSR.Lp45Algebra.r1128c43Nondeg,
+    proofs := [(.real, ``OSR.Lp45AlgebraProofs.r1128c43Nondeg_real), (.complex, ``OSR.Lp45AlgebraProofs.r1128c43Nondeg_complex)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "domain: an admitted zero coefficient makes a written divisor vanish on a source-defined neighbourhood.",
+      "strengthened: the suffix retains the original ordered guards and excludes the exhibited zero denominator.",
+      "independence: The source explicitly requires a, b, c, d, e, m, p free of x."] },
   { rule := OSR.Lp43Algebra.r1128c75, ruleDecl := ``OSR.Lp43Algebra.r1128c75,
     proofs := [(.real, ``OSR.Lp43AlgebraSplits.r1128c75_real), (.complex, ``OSR.Lp43AlgebraSplits.r1128c75_complex)],
     findings := [
       "coverage: The integer-power and field operations on these integrands agree with the source, including the distinction between an undefined reciprocal and a zero numerator.",
       "independence: The source explicitly requires a, b, c, d free of x.",
       "scope: The integer-power and field operations on these integrands agree with the source, including the distinction between an undefined reciprocal and a zero numerator."] },
+  { rule := OSR.Lp46Algebra.r1128c94, ruleDecl := ``OSR.Lp46Algebra.r1128c94,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46AlgebraWitnesses.r1128c94_real)],
+    findings := [
+      "scope: The printed multiplier divides by c. Positive and negative integer shifts are justified separately at zeros of their bases. Free power exponents are interpreted as integers by OSR.",
+      "independence: the projected CRule takes n, p as constant scalar exponent parameters. These slots occur in the pointwise residual weights. The literal source FreeQ list is recorded separately and gives no general independence guarantee for these additional slots.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Algebra.r1128c94Nondeg, ruleDecl := ``OSR.Lp46Algebra.r1128c94Nondeg,
+    proofs := [(.real, ``OSR.Lp46AlgebraProofs.r1128c94Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The printed multiplier divides by c. Positive and negative integer shifts are justified separately at zeros of their bases. Free power exponents are interpreted as integers by OSR.",
+      "strengthened: append c≠0, required by the printed residual multiplier.",
+      "independence: the projected CRule takes n, p as constant scalar exponent parameters. These slots occur in the pointwise residual weights. The literal source FreeQ list is recorded separately and gives no general independence guarantee for these additional slots.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp45Algebra.r1128c106, ruleDecl := ``OSR.Lp45Algebra.r1128c106,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1128c106_real)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "domain: an admitted zero coefficient makes a written divisor vanish on a source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp45Algebra.r1128c106Nondeg, ruleDecl := ``OSR.Lp45Algebra.r1128c106Nondeg,
+    proofs := [(.real, ``OSR.Lp45AlgebraProofs.r1128c106Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "domain: an admitted zero coefficient makes a written divisor vanish on a source-defined neighbourhood.",
+      "strengthened: the suffix retains the original ordered guards and excludes the exhibited zero denominator.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp45Algebra.r1128c109, ruleDecl := ``OSR.Lp45Algebra.r1128c109,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1128c109_real), (.complex, ``OSR.Lp45AlgebraWitnesses.r1128c109_complex)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "domain: multiplication by the affine conjugate introduces a pole at c=d*x, even when c+d*x is nonzero. A parameter-only guard cannot preserve the exact valid locus at each point. The separate domain and value lemmas give the local repair.",
+      "independence: The source explicitly requires a, b, c, d, m, p free of x."] },
+  { rule := OSR.Lp45Algebra.r1128c112, ruleDecl := ``OSR.Lp45Algebra.r1128c112,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1128c112_real)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "independence: the source IGtQ[m,0] makes m an integer independent of x.",
+      "domain: an admitted zero coefficient makes a written divisor vanish on a source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, d, n, p free of x."] },
+  { rule := OSR.Lp45Algebra.r1128c112Nondeg, ruleDecl := ``OSR.Lp45Algebra.r1128c112Nondeg,
+    proofs := [(.real, ``OSR.Lp45AlgebraProofs.r1128c112Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "independence: the source IGtQ[m,0] makes m an integer independent of x.",
+      "domain: an admitted zero coefficient makes a written divisor vanish on a source-defined neighbourhood.",
+      "strengthened: the suffix retains the original ordered guards and excludes the exhibited zero denominator.",
+      "independence: The source explicitly requires a, b, c, d, n, p free of x."] },
   { rule := OSR.Lp40Algebra.r1129c5, ruleDecl := ``OSR.Lp40Algebra.r1129c5,
     proofs := [(.real, ``OSR.Lp40AlgebraFolds.r1129c5_real)],
     unproved := [.complex],
@@ -398,6 +733,24 @@ def entries1 : List CEntry := [
       "independence: n is a scalar integer parameter under a source integer guard and is fixed throughout differentiation with respect to x.",
       "scope: Integer negative inner exponent enforced by the source; outer binomial exponents are unspecified. The auxiliary inverse_outer transports an arbitrary outer function on the source chart.",
       "independence: The source explicitly requires a, b, c, d, p, q free of x."] },
+  { rule := OSR.Lp44Algebra.r1134c55, ruleDecl := ``OSR.Lp44Algebra.r1134c55,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44AlgebraCounterexamples.r1134c55_real)],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by b or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "independence: The source explicitly requires a, b, c, d free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
+  { rule := OSR.Lp44Algebra.r1134c55Nondeg, ruleDecl := ``OSR.Lp44Algebra.r1134c55Nondeg,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1134c55Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by b or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "strengthened: append b ≠ 0, necessary for the displayed coefficient to be defined and sufficient for this exact statement.",
+      "independence: The source explicitly requires a, b, c, d free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
   { rule := OSR.Lp41Algebra.r1134c57, ruleDecl := ``OSR.Lp41Algebra.r1134c57,
     proofs := [(.real, ``OSR.Lp41AlgebraInverse.r1134c57_real)],
     unproved := [.complex],
@@ -406,6 +759,11 @@ def entries1 : List CEntry := [
       "coverage: The negative integer inner exponent excludes x=0 on the source domain. The OSR interpreter verifies integer evaluations of the unconstrained outer exponents; RUBI also accepts other exponents.",
       "independence: The source explicitly requires a, b, c, d, p, q free of x.",
       "scope: The negative integer inner exponent excludes x=0 on the source domain. The OSR interpreter verifies integer evaluations of the unconstrained outer exponents; RUBI also accepts other exponents."] },
+  { rule := OSR.Lp46Algebra.r1134c70, ruleDecl := ``OSR.Lp46Algebra.r1134c70,
+    proofs := [(.real, ``OSR.Lp46AlgebraProofs.r1134c70_real), (.complex, ``OSR.Lp46AlgebraProofs.r1134c70_complex)],
+    findings := [
+      "scope: The original source guard admits m=n or m=2n−1. On the integer-power interpretation, both make the lowered exponent defined wherever the input is defined. Free power exponents are interpreted as integers by OSR.",
+      "independence: The source explicitly requires a, b, c, d, m, n free of x."] },
   { rule := OSR.Lp40Algebra.r1135c14, ruleDecl := ``OSR.Lp40Algebra.r1135c14,
     proofs := [(.real, ``OSR.Lp40AlgebraInverse.r1135c14_real)],
     unproved := [.complex],
@@ -414,6 +772,22 @@ def entries1 : List CEntry := [
       "independence: n is a scalar integer parameter under a source integer guard and is fixed throughout differentiation with respect to x.",
       "scope: Integer negative inner exponent enforced by the source; outer binomial exponents are unspecified. The auxiliary inverse_outer transports an arbitrary outer function on the source chart.",
       "independence: The source explicitly requires a, b, c, d, e, f, p, q, r free of x."] },
+  { rule := OSR.Lp44Algebra.r1212c46, ruleDecl := ``OSR.Lp44Algebra.r1212c46,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp44AlgebraCounterexamples.r1212c46_real), (.complex, ``OSR.Lp44AlgebraCounterexamples.r1212c46_complex)],
+    findings := [
+      "coverage: Integer powers and field operations are checked on both reviewed carriers.",
+      "domain: the output divides by c or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "independence: The source explicitly requires a, b, c, d, e free of x.",
+      "scope: Integer powers and field operations are checked on both reviewed carriers."] },
+  { rule := OSR.Lp44Algebra.r1212c46Nondeg, ruleDecl := ``OSR.Lp44Algebra.r1212c46Nondeg,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1212c46Nondeg_real), (.complex, ``OSR.Lp44AlgebraProofs.r1212c46Nondeg_complex)],
+    findings := [
+      "coverage: Integer powers and field operations are checked on both reviewed carriers.",
+      "domain: the output divides by c or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "strengthened: append c ≠ 0, necessary for the displayed coefficient to be defined and sufficient for this exact statement.",
+      "independence: The source explicitly requires a, b, c, d, e free of x.",
+      "scope: Integer powers and field operations are checked on both reviewed carriers."] },
   { rule := OSR.Lp40Algebra.r1213c8, ruleDecl := ``OSR.Lp40Algebra.r1213c8,
     proofs := [(.real, ``OSR.Lp40AlgebraFolds.r1213c8_real)],
     unproved := [.complex],
@@ -421,6 +795,12 @@ def entries1 : List CEntry := [
       "coverage: The canonical OSR power interpreter checks integer exponents. The source also admits parameters outside that fragment.",
       "scope: The positive-coefficient alternatives admit noninteger powers in RUBI. The formal source interpretation only covers integer evaluations of all powers in the expression.",
       "independence: The source explicitly requires a, b, c, d, e, f, g, m, n, p free of x."] },
+  { rule := OSR.Lp44Algebra.r1213c9, ruleDecl := ``OSR.Lp44Algebra.r1213c9,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1213c9_real), (.complex, ``OSR.Lp44AlgebraProofs.r1213c9_complex)],
+    findings := [
+      "coverage: Integer powers and field operations are checked on both reviewed carriers. Free source exponents are evaluated on the integer-exponent fragment wherever the input is defined.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, n free of x.",
+      "scope: Integer powers and field operations are checked on both reviewed carriers. Free source exponents are evaluated on the integer-exponent fragment wherever the input is defined."] },
   { rule := OSR.Lp41Algebra.r1213c28, ruleDecl := ``OSR.Lp41Algebra.r1213c28,
     proofs := [],
     counterexamples := [(.real, ``OSR.Lp41AlgebraRefutations.r1213c28_real), (.complex, ``OSR.Lp41AlgebraRefutations.r1213c28_complex)],
@@ -477,6 +857,34 @@ def entries1 : List CEntry := [
       "coverage: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point.",
       "independence: The source explicitly requires a, b, c, p free of x.",
       "scope: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point."] },
+  { rule := OSR.Lp46Algebra.r1223c62, ruleDecl := ``OSR.Lp46Algebra.r1223c62,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46AlgebraWitnesses.r1223c62_real)],
+    findings := [
+      "scope: With a=0, b>0 allowed, the square root can vanish at x=0 on the interior of the source domain. With a≠0 the nonzero discriminant excludes tangential zeros. With a=0 and b<0 there is no source-defined neighbourhood; the repair also has nonzero applicable parameters.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp46Algebra.r1223c62Nondeg, ruleDecl := ``OSR.Lp46Algebra.r1223c62Nondeg,
+    proofs := [(.real, ``OSR.Lp46AlgebraProofs.r1223c62Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: With a=0, b>0 allowed, the square root can vanish at x=0 on the interior of the source domain. With a≠0 the nonzero discriminant excludes tangential zeros. With a=0 and b<0 there is no source-defined neighbourhood; the repair also has nonzero applicable parameters.",
+      "strengthened: append a≠0 or b<0, excluding just the parameter sets which admit a real quartic zero on a source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] }]
+
+theorem entries1_wellFormed : ∀ e ∈ entries1,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries1, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries2 : List CEntry := [
+  { rule := OSR.Lp46Algebra.r1223c63, ruleDecl := ``OSR.Lp46Algebra.r1223c63,
+    proofs := [(.real, ``OSR.Lp46AlgebraProofs.r1223c63_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The original guards already force nonzero scaling and strict positivity of the radicand throughout its real domain.",
+      "independence: The source explicitly requires a, c, d, e free of x."] },
   { rule := OSR.Lp42Algebra.r1224c7, ruleDecl := ``OSR.Lp42Algebra.r1224c7,
     proofs := [(.real, ``OSR.Lp42AlgebraSquares.r1224c7_real), (.complex, ``OSR.Lp42AlgebraSquares.r1224c7_complex)],
     findings := [
@@ -504,6 +912,76 @@ def entries1 : List CEntry := [
       "coverage: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point.",
       "independence: The source explicitly requires a, c, d, e, p, q free of x.",
       "scope: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point."] },
+  { rule := OSR.Lp44Algebra.r1224c89, ruleDecl := ``OSR.Lp44Algebra.r1224c89,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44AlgebraCounterexamples.r1224c89_real)],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by e or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "independence: The source explicitly requires a, b, c, d, e free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
+  { rule := OSR.Lp44Algebra.r1224c89Nondeg, ruleDecl := ``OSR.Lp44Algebra.r1224c89Nondeg,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1224c89Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by e or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "strengthened: append e ≠ 0, necessary for the displayed coefficient to be defined and sufficient for this exact statement.",
+      "independence: The source explicitly requires a, b, c, d, e free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
+  { rule := OSR.Lp44Algebra.r1224c90, ruleDecl := ``OSR.Lp44Algebra.r1224c90,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44AlgebraCounterexamples.r1224c90_real)],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by e or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "independence: The source explicitly requires a, c, d, e free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
+  { rule := OSR.Lp44Algebra.r1224c90Nondeg, ruleDecl := ``OSR.Lp44Algebra.r1224c90Nondeg,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1224c90Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by e or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "strengthened: append e ≠ 0, necessary for the displayed coefficient to be defined and sufficient for this exact statement.",
+      "independence: The source explicitly requires a, c, d, e free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
+  { rule := OSR.Lp45Algebra.r1224c95, ruleDecl := ``OSR.Lp45Algebra.r1224c95,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45AlgebraWitnesses.r1224c95_real)],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "domain: an admitted zero coefficient makes a written divisor vanish on a source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp45Algebra.r1224c95Nondeg, ruleDecl := ``OSR.Lp45Algebra.r1224c95Nondeg,
+    proofs := [(.real, ``OSR.Lp45AlgebraProofs.r1224c95Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Free scalar powers are verified under the OSR integer-exponent interpretation. The nonzero witnesses exercise a source-defined neighbourhood.",
+      "domain: an admitted zero coefficient makes a written divisor vanish on a source-defined neighbourhood.",
+      "strengthened: the suffix retains the original ordered guards and excludes the exhibited zero denominator.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp44Algebra.r1224c96, ruleDecl := ``OSR.Lp44Algebra.r1224c96,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44AlgebraCounterexamples.r1224c96_real)],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by e or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "independence: The source explicitly requires a, c, d, e free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
+  { rule := OSR.Lp44Algebra.r1224c96Nondeg, ruleDecl := ``OSR.Lp44Algebra.r1224c96Nondeg,
+    proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1224c96Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "coverage: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable.",
+      "domain: the output divides by e or a scalar multiple or power of it; a zero value leaves the input defined at the exhibited parameters. A formal counterexample supplies differentiable representatives for both residual slots.",
+      "strengthened: append e ≠ 0, necessary for the displayed coefficient to be defined and sufficient for this exact statement.",
+      "independence: The source explicitly requires a, c, d, e free of x.",
+      "scope: Original square roots are interpreted over the real nonnegative radicand domain. The complex square-root mapping is unavailable."] },
   { rule := OSR.Lp41Algebra.r1232c27, ruleDecl := ``OSR.Lp41Algebra.r1232c27,
     proofs := [(.real, ``OSR.Lp41AlgebraInverse.r1232c27_real)],
     unproved := [.complex],
@@ -544,12 +1022,480 @@ def entries1 : List CEntry := [
       "coverage: The negative integer inner exponent excludes x=0 on the source domain. The OSR interpreter verifies integer evaluations of the unconstrained outer exponents; RUBI also accepts other exponents.",
       "independence: The source explicitly requires a, c, d, e, p, q free of x.",
       "scope: The negative integer inner exponent excludes x=0 on the source domain. The OSR interpreter verifies integer evaluations of the unconstrained outer exponents; RUBI also accepts other exponents."] },
+  { rule := OSR.Lp47Algebra.r141c56, ruleDecl := ``OSR.Lp47Algebra.r141c56,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp47AlgebraWitnesses.r141c56_real), (.complex, ``OSR.Lp47AlgebraWitnesses.r141c56_complex)],
+    findings := [
+      "scope: A proportional numerator and denominator give b*e/d on the source domain when d is nonzero. The original source includes d=0. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. The counterexample uses an admissible constant u and hence refutes the original wildcard rule as well.",
+      "independence: The source explicitly requires a, b, c, d, e, n, p free of x."] },
+  { rule := OSR.Lp47Algebra.r141c56Nondeg, ruleDecl := ``OSR.Lp47Algebra.r141c56Nondeg,
+    proofs := [(.real, ``OSR.Lp47AlgebraProofs.r141c56Nondeg_real), (.complex, ``OSR.Lp47AlgebraProofs.r141c56Nondeg_complex)],
+    findings := [
+      "scope: A proportional numerator and denominator give b*e/d on the source domain when d is nonzero. The original source includes d=0. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. The separate pointwise certificate and weighted recurrence theorem admit every function u(x) on the source-defined neighbourhood.",
+      "strengthened: append d≠0; the result evaluates d^(-1) for every p, including p=0. A source-defined example with a=c=e=u=1 and b=d=0 refutes the original over both carriers.",
+      "independence: The source explicitly requires a, b, c, d, e, n, p free of x."] },
+  { rule := OSR.Lp47Algebra.r141c57, ruleDecl := ``OSR.Lp47Algebra.r141c57,
+    proofs := [(.real, ``OSR.Lp47AlgebraProofs.r141c57_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Distribute the integer power over the numerator and denominator. Rational noninteger exponents have different native real domain behavior. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. The separate pointwise certificate and weighted recurrence theorem admit every function u(x) on the source-defined neighbourhood.",
+      "domain: at a=0, b=c=d=e=n=u=1, p=1/2, x=-2, both original order guards hold. The source ratio is positive on (-3,-1), but the residual takes real square roots of two negative numbers. The formal integer-exponent theorem and the native real refutation concern different claims.",
+      "independence: The source explicitly requires a, b, c, d, e, n, p free of x."] },
+  { rule := OSR.Lp47Algebra.r141c66, ruleDecl := ``OSR.Lp47Algebra.r141c66,
+    proofs := [(.real, ``OSR.Lp47AlgebraProofs.r141c66_real), (.complex, ``OSR.Lp47AlgebraProofs.r141c66_complex)],
+    findings := [
+      "scope: Combine a and b/(c+d*x^n) over their common nonzero denominator. The CRule theorem uses integer-valued powers. Its scalar u specialization is accompanied by a formal recurrence allowing an arbitrary u(x).",
+      "independence: the typed CRule treats u as constant; the source wildcard can depend on x. The separate pointwise certificate and weighted recurrence theorem admit every function u(x) on the source-defined neighbourhood.",
+      "independence: The source explicitly requires a, b, c, d, n, p free of x."] },
+  { rule := OSR.Lp47NestedExponential.rule, ruleDecl := ``OSR.Lp47NestedExponential.rule,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp47NestedExponential.refuted_real), (.complex, ``OSR.Lp47NestedExponential.refuted_complex)],
+    findings := [
+      "domain: Set b=0, F=2 and a=c=d=m=n=1. The input is constantly 2 and the written output divides by zero.",
+      "scope: In the integer-power interpreter, where m*n=1 the inner exponent reduces to an affine function. A locally integer-valued affine exponent has zero slope, forcing the written denominator to vanish. No appended guard can repair this formula with a nonempty source domain.",
+      "native: For positive F and c, F different from 1, nonzero b and d, and a+b*x positive, the printed expression has the required derivative for all reciprocal real powers m*n=1.",
+      "native: On complex charts where a+b*x and c*(a+b*x)^n avoid the principal branch cut, the derivative identity also holds for reciprocal complex exponents and nonzero F, b, d and log(F).",
+      "independence: The source explicitly requires F, a, b, c, d, m, n free of x."] },
+  { rule := OSR.Lp46LogSubstitution.rule, ruleDecl := ``OSR.Lp46LogSubstitution.rule,
+    proofs := [(.real, ``OSR.Lp46LogSubstitution.proved_real)],
+    counterexamples := [(.complex, ``OSR.Lp46LogSubstitution.refuted_complex)],
+    findings := [
+      "independence: the source IntegerQ[m] accepts an integer value independent of the integration variable.",
+      "scope: The catalogue proof ranges over the integer exponents p supported by the OSR interpreter. The separate chain rule accepts an arbitrary residual weight at the point, including noninteger native cases on their chosen domain.",
+      "branch: With m=-1, p=0 and a=b=c=1, the identity residual primitive gives log(x). The input is defined on a neighbourhood of -1, where this output is discontinuous.",
+      "independence: The source explicitly requires a, b, c, p free of x."] },
   { rule := OSR.Lp40Elementary.r314c10, ruleDecl := ``OSR.Lp40Elementary.r314c10,
     proofs := [(.real, ``OSR.Lp40Elementary.r314c10_real), (.complex, ``OSR.Lp40Elementary.r314c10_complex)],
     findings := [
       "Rubi requires integer r/n; definedness of that guard implies n ≠ 0. The source also permits noninteger n and r. The proof covers all integer-power source instances of x^n and x^r, with arbitrary positive or negative integer n, on the full defined input neighbourhood. No guards were added.",
       "Both the substituted argument and the residual domain are checked in neighbourhoods. On ℂ the principal log is evaluated without being differentiated.",
       "independence: The source explicitly requires a, b, c, d, e, n, r free of x."] },
+  { rule := OSR.Lp47Elementary.r4101c5, ruleDecl := ``OSR.Lp47Elementary.r4101c5,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp47Elementary.r4101c5_refuted_real)],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: m and n are scalar exponents subjected to strict numerical comparisons; the evaluator requires parameter bindings. Arbitrary functions m(x),n(x) are outside this derivative statement.",
+      "domain: At zero frequency the integrand is nonzero and the explicit term divides by zero. An upstream evaluator may simplify degenerate inputs before rule matching.",
+      "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp47Elementary.r4101c5Nondeg, ruleDecl := ``OSR.Lp47Elementary.r4101c5Nondeg,
+    proofs := [(.real, ``OSR.Lp47Elementary.r4101c5Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: m and n are scalar exponents subjected to strict numerical comparisons; the evaluator requires parameter bindings. Arbitrary functions m(x),n(x) are outside this derivative statement.",
+      "scope: a native half-power counterexample survives this integer-interpreter proof. See the exact source location and compiled witness.",
+      "strengthened: append f ≠ 0. Removing each guard individually reintroduces the relevant compiled counterexample.",
+      "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp47Elementary.r4101c6, ruleDecl := ``OSR.Lp47Elementary.r4101c6,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp47Elementary.r4101c6_refuted_real)],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: m and n are scalar exponents subjected to strict numerical comparisons; the evaluator requires parameter bindings. Arbitrary functions m(x),n(x) are outside this derivative statement.",
+      "domain: At zero frequency the integrand is nonzero and the explicit term divides by zero. An upstream evaluator may simplify degenerate inputs before rule matching.",
+      "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp47Elementary.r4101c6Nondeg, ruleDecl := ``OSR.Lp47Elementary.r4101c6Nondeg,
+    proofs := [(.real, ``OSR.Lp47Elementary.r4101c6Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: m and n are scalar exponents subjected to strict numerical comparisons; the evaluator requires parameter bindings. Arbitrary functions m(x),n(x) are outside this derivative statement.",
+      "scope: a native half-power counterexample survives this integer-interpreter proof. See the exact source location and compiled witness.",
+      "strengthened: append f ≠ 0. Removing each guard individually reintroduces the relevant compiled counterexample.",
+      "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp44Elementary.r4101c7, ruleDecl := ``OSR.Lp44Elementary.r4101c7,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44Elementary.r4101c7_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice m for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: the source permits the falling exponent 3/2. If its trig scale is zero, the literal input is zero and the residual contains a reciprocal square root of zero even with the appended guards. These guards repair the OSR integer-power contract only.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp44Elementary.r4101c7Nondeg, ruleDecl := ``OSR.Lp44Elementary.r4101c7Nondeg,
+    proofs := [(.real, ``OSR.Lp44Elementary.r4101c7Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice m for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: the source permits the falling exponent 3/2. If its trig scale is zero, the literal input is zero and the residual contains a reciprocal square root of zero even with the appended guards. These guards repair the OSR integer-power contract only.",
+      "strengthened: append b ≠ 0 and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp44Elementary.r4101c8, ruleDecl := ``OSR.Lp44Elementary.r4101c8,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44Elementary.r4101c8_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice m for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: the source permits the falling exponent 3/2. If its trig scale is zero, the literal input is zero and the residual contains a reciprocal square root of zero even with the appended guards. These guards repair the OSR integer-power contract only.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp44Elementary.r4101c8Nondeg, ruleDecl := ``OSR.Lp44Elementary.r4101c8Nondeg,
+    proofs := [(.real, ``OSR.Lp44Elementary.r4101c8Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice m for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: the source permits the falling exponent 3/2. If its trig scale is zero, the literal input is zero and the residual contains a reciprocal square root of zero even with the appended guards. These guards repair the OSR integer-power contract only.",
+      "strengthened: append b ≠ 0 and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp44Elementary.r4101c9, ruleDecl := ``OSR.Lp44Elementary.r4101c9,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44Elementary.r4101c9_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice m for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp44Elementary.r4101c9Nondeg, ruleDecl := ``OSR.Lp44Elementary.r4101c9Nondeg,
+    proofs := [(.real, ``OSR.Lp44Elementary.r4101c9Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice m for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append b ≠ 0 and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp44Elementary.r4101c10, ruleDecl := ``OSR.Lp44Elementary.r4101c10,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44Elementary.r4101c10_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice m for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp44Elementary.r4101c10Nondeg, ruleDecl := ``OSR.Lp44Elementary.r4101c10Nondeg,
+    proofs := [(.real, ``OSR.Lp44Elementary.r4101c10Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice m for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append b ≠ 0 and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c11, ruleDecl := ``OSR.Lp45Elementary.r4102c11,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45Elementary.r4102c11_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c11Nondeg, ruleDecl := ``OSR.Lp45Elementary.r4102c11Nondeg,
+    proofs := [(.real, ``OSR.Lp45Elementary.r4102c11Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append (b ≠ 0 or n ≠ 0) and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c20, ruleDecl := ``OSR.Lp45Elementary.r4102c20,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45Elementary.r4102c20_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c20Nondeg, ruleDecl := ``OSR.Lp45Elementary.r4102c20Nondeg,
+    proofs := [(.real, ``OSR.Lp45Elementary.r4102c20Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c21, ruleDecl := ``OSR.Lp45Elementary.r4102c21,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45Elementary.r4102c21_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c21Nondeg, ruleDecl := ``OSR.Lp45Elementary.r4102c21Nondeg,
+    proofs := [(.real, ``OSR.Lp45Elementary.r4102c21Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c22, ruleDecl := ``OSR.Lp45Elementary.r4102c22,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45Elementary.r4102c22_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c22Nondeg, ruleDecl := ``OSR.Lp45Elementary.r4102c22Nondeg,
+    proofs := [(.real, ``OSR.Lp45Elementary.r4102c22Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c23, ruleDecl := ``OSR.Lp45Elementary.r4102c23,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45Elementary.r4102c23_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c23Nondeg, ruleDecl := ``OSR.Lp45Elementary.r4102c23Nondeg,
+    proofs := [(.real, ``OSR.Lp45Elementary.r4102c23Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c24, ruleDecl := ``OSR.Lp45Elementary.r4102c24,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45Elementary.r4102c24_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c24Nondeg, ruleDecl := ``OSR.Lp45Elementary.r4102c24Nondeg,
+    proofs := [(.real, ``OSR.Lp45Elementary.r4102c24Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append b ≠ 0 and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c25, ruleDecl := ``OSR.Lp45Elementary.r4102c25,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45Elementary.r4102c25_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp45Elementary.r4102c25Nondeg, ruleDecl := ``OSR.Lp45Elementary.r4102c25Nondeg,
+    proofs := [(.real, ``OSR.Lp45Elementary.r4102c25Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice each of the exponents m, n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append b ≠ 0 and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp46Elementary.r4103c7, ruleDecl := ``OSR.Lp46Elementary.r4103c7,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46Elementary.r4103c7_refuted_real)],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [m, n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp46Elementary.r4103c7Nondeg, ruleDecl := ``OSR.Lp46Elementary.r4103c7Nondeg,
+    proofs := [(.real, ``OSR.Lp46Elementary.r4103c7Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [m, n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append (b ≠ 0 or n ≠ 0) and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp46Elementary.r4103c8, ruleDecl := ``OSR.Lp46Elementary.r4103c8,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46Elementary.r4103c8_refuted_real)],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [m, n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp46Elementary.r4103c8Nondeg, ruleDecl := ``OSR.Lp46Elementary.r4103c8Nondeg,
+    proofs := [(.real, ``OSR.Lp46Elementary.r4103c8Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [m, n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append (a ≠ 0 or m ≠ 0) and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp46Elementary.r4103c9, ruleDecl := ``OSR.Lp46Elementary.r4103c9,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46Elementary.r4103c9_refuted_real)],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [m, n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp46Elementary.r4103c9Nondeg, ruleDecl := ``OSR.Lp46Elementary.r4103c9Nondeg,
+    proofs := [(.real, ``OSR.Lp46Elementary.r4103c9Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [m, n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append (b ≠ 0 or n ≠ 0) and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, n free of x."] },
+  { rule := OSR.Lp46Elementary.r4103c10, ruleDecl := ``OSR.Lp46Elementary.r4103c10,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46Elementary.r4103c10_refuted_real)],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [m, n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp46Elementary.r4103c10Nondeg, ruleDecl := ``OSR.Lp46Elementary.r4103c10Nondeg,
+    proofs := [(.real, ``OSR.Lp46Elementary.r4103c10Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [m, n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append (a ≠ 0 or m ≠ 0) and f ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp47Elementary.r4103c14, ruleDecl := ``OSR.Lp47Elementary.r4103c14,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp47Elementary.r4103c14_refuted_real)],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "domain: At scale b=0 and m=n=0 the integrand is one but the coefficient divides by b². An upstream evaluator may simplify degenerate inputs before rule matching.",
+      "independence: The source explicitly requires a, b, e, f, m, n free of x."] },
+  { rule := OSR.Lp47Elementary.r4103c14Nondeg, ruleDecl := ``OSR.Lp47Elementary.r4103c14Nondeg,
+    proofs := [(.real, ``OSR.Lp47Elementary.r4103c14Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "scope: native noninteger exponents still need separate branch analysis.",
+      "strengthened: append a ≠ 0; b ≠ 0. Removing each guard individually reintroduces the relevant compiled counterexample.",
+      "independence: The source explicitly requires a, b, e, f, m, n free of x."] },
+  { rule := OSR.Lp44Elementary.r4111c3, ruleDecl := ``OSR.Lp44Elementary.r4111c3,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44Elementary.r4111c3_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice n for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: the source permits the falling exponent 3/2. If its trig scale is zero, the literal input is zero and the residual contains a reciprocal square root of zero even with the appended guards. These guards repair the OSR integer-power contract only.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires b, c, d free of x."] },
+  { rule := OSR.Lp44Elementary.r4111c3Nondeg, ruleDecl := ``OSR.Lp44Elementary.r4111c3Nondeg,
+    proofs := [(.real, ``OSR.Lp44Elementary.r4111c3Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice n for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: the source permits the falling exponent 3/2. If its trig scale is zero, the literal input is zero and the residual contains a reciprocal square root of zero even with the appended guards. These guards repair the OSR integer-power contract only.",
+      "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires b, c, d free of x."] },
+  { rule := OSR.Lp44Elementary.r4111c4, ruleDecl := ``OSR.Lp44Elementary.r4111c4,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44Elementary.r4111c4_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice n for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires b, c, d free of x."] },
+  { rule := OSR.Lp44Elementary.r4111c4Nondeg, ruleDecl := ``OSR.Lp44Elementary.r4111c4Nondeg,
+    proofs := [(.real, ``OSR.Lp44Elementary.r4111c4Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice n for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires b, c, d free of x."] },
+  { rule := OSR.Lp47Elementary.r4111c10, ruleDecl := ``OSR.Lp47Elementary.r4111c10,
+    proofs := [(.real, ``OSR.Lp47Elementary.r4111c10_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents. Its strict exponent bounds force n = 0 on the OSR domain.",
+      "independence: The source tests that 2*n is an integer and that -1<n<1. The projection binds n as a scalar independent of x.",
+      "scope: a native half-power counterexample survives this integer-interpreter proof. See the exact source location and compiled witness.",
+      "independence: The source explicitly requires b, c, d free of x."] },
+  { rule := OSR.Lp44Elementary.r4111c19, ruleDecl := ``OSR.Lp44Elementary.r4111c19,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44Elementary.r4111c19_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice n for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp44Elementary.r4111c19Nondeg, ruleDecl := ``OSR.Lp44Elementary.r4111c19Nondeg,
+    proofs := [(.real, ``OSR.Lp44Elementary.r4111c19Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice n for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp44Elementary.r4111c26, ruleDecl := ``OSR.Lp44Elementary.r4111c26,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp44Elementary.r4111c26_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice n for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp44Elementary.r4111c26Nondeg, ruleDecl := ``OSR.Lp44Elementary.r4111c26Nondeg,
+    proofs := [(.real, ``OSR.Lp44Elementary.r4111c26Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice n for an integer value after evaluation. That exponent is independent of x.",
+      "scope: The source tests that twice the exponent is an integer; definedness in the OSR integer-power interpreter restricts each symbolic power exponent to an integer. The compiled proof covers all integers permitted by the original inequalities, including zero bases whenever the source powers there are defined. Native strict half-integer powers are outside that proof.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp45Elementary.r4111c34, ruleDecl := ``OSR.Lp45Elementary.r4111c34,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45Elementary.r4111c34_refuted_real)],
+    findings := [
+      "independence: Rubi tests twice each of the exponents n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp45Elementary.r4111c34Nondeg, ruleDecl := ``OSR.Lp45Elementary.r4111c34Nondeg,
+    proofs := [(.real, ``OSR.Lp45Elementary.r4111c34Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi tests twice each of the exponents n for an integer value after evaluation. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
   { rule := OSR.Lp39Elementary.r4111c36, ruleDecl := ``OSR.Lp39Elementary.r4111c36,
     proofs := [(.real, ``OSR.Lp39Elementary.r4111c36_real), (.complex, ``OSR.Lp39Elementary.r4111c36_complex)],
     findings := [
@@ -718,6 +1664,25 @@ def entries1 : List CEntry := [
     findings := [
       "independence: The source explicitly requires a, b, c, d, e, f, m, n free of x.",
       "scope: The original guard allows positive integer m with unrestricted constant n, or m and n for which 2m and 2n are integers. The proof covers integer m and n at defined source arguments, including negative values. Arbitrary n and the strict half-integer cases are outside this interpretation."] },
+  { rule := OSR.Lp47Elementary.r4123c29, ruleDecl := ``OSR.Lp47Elementary.r4123c29,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp47Elementary.r4123c29_refuted_real)],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: The source IntegerQ[n] guard binds n as an integer parameter independent of x.",
+      "domain: At g=0, n=-1, p=0 the source is nonzero and g^n is undefined. An upstream evaluator may simplify degenerate inputs before rule matching.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p free of x."] },
+  { rule := OSR.Lp47Elementary.r4123c29Nondeg, ruleDecl := ``OSR.Lp47Elementary.r4123c29Nondeg,
+    proofs := [(.real, ``OSR.Lp47Elementary.r4123c29Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: The source IntegerQ[n] guard binds n as an integer parameter independent of x.",
+      "scope: native noninteger exponents still need separate branch analysis.",
+      "strengthened: append g^n defined; g^(p-n) defined. Removing each guard individually reintroduces the relevant compiled counterexample.",
+      "domain: the reflexive equalities require their power expressions to be defined. They retain g=0 for integer 0≤n≤p.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p free of x."] },
   { rule := OSR.Lp39Elementary.r4131c3, ruleDecl := ``OSR.Lp39Elementary.r4131c3,
     proofs := [(.real, ``OSR.Lp39Elementary.r4131c3_real), (.complex, ``OSR.Lp39Elementary.r4131c3_complex)],
     findings := [
@@ -743,7 +1708,15 @@ def entries1 : List CEntry := [
       "independence: The evaluated test that (m−1)/2 is an integer supplies a literal k and therefore the parameter m=2k+1 is independent of x.",
       "scope: The source admits m=2k+1 with integer k>0. The theorem covers every admitted exponent. Source-defined tangent/secant requires nonzero cosine.",
       "domain: A zero denominator refutes the universal rule under its written guards. Actual dispatch on an already simplified Wolfram expression with zero coefficients is a separate matcher question.",
-      "independence: The source explicitly requires a, b, e, f free of x."] },
+      "independence: The source explicitly requires a, b, e, f free of x."] }]
+
+theorem entries2_wellFormed : ∀ e ∈ entries2,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries2, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries3 : List CEntry := [
   { rule := OSR.Lp42Elementary.r4312c25Nondeg, ruleDecl := ``OSR.Lp42Elementary.r4312c25Nondeg,
     proofs := [(.real, ``OSR.Lp42Elementary.r4312c25Nondeg_real)],
     unproved := [.complex],
@@ -778,6 +1751,23 @@ def entries1 : List CEntry := [
       "independence: IntegerQ[n] requires a literal integer result after evaluation. The evaluated parameter is independent of the integration variable.",
       "scope: Rubi requires integer n and permits unrestricted constant m and p. The theorem covers integer m and p. Source-defined cotangent gives the nonzero sine required by the exponent shift.",
       "independence: The source explicitly requires a, b, e, f, m, p free of x."] },
+  { rule := OSR.Lp47Elementary.r4323c5, ruleDecl := ``OSR.Lp47Elementary.r4323c5,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp47Elementary.r4323c5_refuted_real), (.complex, ``OSR.Lp47Elementary.r4323c5_refuted_complex)],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: The source IntegerQ[n] guard binds n as an integer parameter independent of x.",
+      "domain: At g=0, n=-1, p=0 the source is nonzero and g^n is undefined. An upstream evaluator may simplify degenerate inputs before rule matching.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p free of x."] },
+  { rule := OSR.Lp47Elementary.r4323c5Nondeg, ruleDecl := ``OSR.Lp47Elementary.r4323c5Nondeg,
+    proofs := [(.real, ``OSR.Lp47Elementary.r4323c5Nondeg_real), (.complex, ``OSR.Lp47Elementary.r4323c5Nondeg_complex)],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: The source IntegerQ[n] guard binds n as an integer parameter independent of x.",
+      "scope: native noninteger exponents still need separate branch analysis.",
+      "strengthened: append g^n defined; g^(p-n) defined. Removing each guard individually reintroduces the relevant compiled counterexample.",
+      "domain: the reflexive equalities require their power expressions to be defined. They retain g=0 for integer 0≤n≤p.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, m, p free of x."] },
   { rule := OSR.Lp40Elementary.r4331c27, ruleDecl := ``OSR.Lp40Elementary.r4331c27,
     proofs := [(.real, ``OSR.Lp40Elementary.r4331c27_real), (.complex, ``OSR.Lp40Elementary.r4331c27_complex)],
     findings := [
@@ -804,15 +1794,7 @@ def entries1 : List CEntry := [
     findings := [
       "independence: the source evaluates 1/n to a positive integer k, so n=1/k is constant in x.",
       "scope: On the native rule n=1/k for every positive integer k and p is integral. The projected source is defined only for the integer n=1, which makes the substitution the identity. An evaluated Wolfram expression x^1 normally simplifies before dispatch; no native matcher firing is asserted for n=1. The supplementary native_positive_binomial theorem proves local definedness and the substitution derivative on x>0 for every k, including k>1, when the trigonometric denominator and any negative-power base are nonzero. Its continuous numerator/denominator are respectively sin/cos (tan), cos/sin (cot), 1/cos (sec), or 1/sin (csc). Negative or zero x and branch choices outside that interval are outside the supplementary theorem.",
-      "independence: The source explicitly requires a, b, c, d, p free of x."] }]
-
-theorem entries1_wellFormed : ∀ e ∈ entries1,
-    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [entries1, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-
-def entries2 : List CEntry := [
+      "independence: The source explicitly requires a, b, c, d, p free of x."] },
   { rule := OSR.Lp43Elementary.r4311c2, ruleDecl := ``OSR.Lp43Elementary.r4311c2,
     proofs := [(.real, ``OSR.Lp43Elementary.r4311c2_real)],
     unproved := [.complex],
@@ -820,6 +1802,86 @@ def entries2 : List CEntry := [
       "independence: the source evaluates 1/n to a positive integer k, so n=1/k is constant in x.",
       "scope: On the native rule n=1/k for every positive integer k and p is integral. The projected source is defined only for the integer n=1, which makes the substitution the identity. An evaluated Wolfram expression x^1 normally simplifies before dispatch; no native matcher firing is asserted for n=1. The supplementary native_positive_binomial theorem proves local definedness and the substitution derivative on x>0 for every k, including k>1, when the trigonometric denominator and any negative-power base are nonzero. Its continuous numerator/denominator are respectively sin/cos (tan), cos/sin (cot), 1/cos (sec), or 1/sin (csc). Negative or zero x and branch choices outside that interval are outside the supplementary theorem.",
       "independence: The source explicitly requires a, b, c, d, p free of x."] },
+  { rule := OSR.Lp46Elementary.r4511c10, ruleDecl := ``OSR.Lp46Elementary.r4511c10,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46Elementary.r4511c10_refuted_real)],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Elementary.r4511c10Nondeg, ruleDecl := ``OSR.Lp46Elementary.r4511c10Nondeg,
+    proofs := [(.real, ``OSR.Lp46Elementary.r4511c10Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: original half-integer guards admit a zero base with a negative half-power in this repaired replacement. The compiled proof covers the OSR integer-power interpretation.",
+      "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Elementary.r4511c12, ruleDecl := ``OSR.Lp46Elementary.r4511c12,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46Elementary.r4511c12_refuted_real)],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Elementary.r4511c12Nondeg, ruleDecl := ``OSR.Lp46Elementary.r4511c12Nondeg,
+    proofs := [(.real, ``OSR.Lp46Elementary.r4511c12Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Elementary.r4511c17, ruleDecl := ``OSR.Lp46Elementary.r4511c17,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46Elementary.r4511c17_refuted_real)],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Elementary.r4511c17Nondeg, ruleDecl := ``OSR.Lp46Elementary.r4511c17Nondeg,
+    proofs := [(.real, ``OSR.Lp46Elementary.r4511c17Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Elementary.r4511c20, ruleDecl := ``OSR.Lp46Elementary.r4511c20,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46Elementary.r4511c20_refuted_real)],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "domain: a constant phase with zero frequency satisfies all source guards. The source integrand is defined and nonzero while the explicit replacement denominator vanishes. An upstream matcher may simplify particular degenerate inputs before dispatch.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp46Elementary.r4511c20Nondeg, ruleDecl := ``OSR.Lp46Elementary.r4511c20Nondeg,
+    proofs := [(.real, ``OSR.Lp46Elementary.r4511c20Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: Rubi requires twice the value of each exponent in [n] to be an integer. These exponent parameters are independent of x.",
+      "scope: Source evaluation in the OSR integer-power contract covers every integer exponent admitted by the original inequalities, including zero trig scales where permitted. Rubi also admits native half-integers; their transfer requires separate evidence.",
+      "scope: formal verification of the full native half-integer power statement is pending.",
+      "strengthened: append a ≠ 0 and d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
+      "independence: The source explicitly requires a, b, c, d free of x."] },
+  { rule := OSR.Lp47Elementary.r4512c84, ruleDecl := ``OSR.Lp47Elementary.r4512c84,
+    proofs := [(.real, ``OSR.Lp47Elementary.r4512c84_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "independence: The source IntegerQ[m] guard binds m as an integer parameter independent of x.",
+      "scope: a native half-power counterexample survives this integer-interpreter proof. See the exact source location and compiled witness.",
+      "independence: The source explicitly requires a, b, d, e, f, n free of x."] },
   { rule := OSR.Lp41Elementary.r4513c1, ruleDecl := ``OSR.Lp41Elementary.r4513c1,
     proofs := [(.real, ``OSR.Lp41Elementary.r4513c1_real)],
     unproved := [.complex],
@@ -834,6 +1896,22 @@ def entries2 : List CEntry := [
       "independence: IntegerQ[m] requires a literal integer result after evaluation. The evaluated parameter is independent of the integration variable.",
       "scope: Rubi requires integer m and permits unrestricted constant p. The theorem covers integer p, carrying its original weight and domain to the residual.",
       "independence: The source explicitly requires a, b, e, f, g, p free of x."] },
+  { rule := OSR.Lp47Elementary.r4513c5, ruleDecl := ``OSR.Lp47Elementary.r4513c5,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp47Elementary.r4513c5_refuted_real)],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "domain: At zero frequency an admissible nonzero integrand produces a division by zero. An upstream evaluator may simplify degenerate inputs before rule matching.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
+  { rule := OSR.Lp47Elementary.r4513c5Nondeg, ruleDecl := ``OSR.Lp47Elementary.r4513c5Nondeg,
+    proofs := [(.real, ``OSR.Lp47Elementary.r4513c5Nondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Lean checks exact CRule.Holds in the partial integer-power interpreter. The separate native status uses real square roots for half-exponents.",
+      "scope: a native half-power counterexample survives this integer-interpreter proof. See the exact source location and compiled witness.",
+      "strengthened: append f ≠ 0; m ≠ 0 or a ≠ 0 or b ≠ 0; m ≠ 0 or b = 0 or b² ≥ a². Removing each guard individually reintroduces the relevant compiled counterexample.",
+      "independence: The source explicitly requires a, b, e, f, m free of x."] },
   { rule := OSR.Lp40Elementary.r4514c6, ruleDecl := ``OSR.Lp40Elementary.r4514c6,
     proofs := [(.real, ``OSR.Lp40Elementary.r4514c6_real)],
     unproved := [.complex],
@@ -890,6 +1968,84 @@ def entries2 : List CEntry := [
       "independence: IGtQ[p/2,0] supplies an evaluated positive integer k, giving p=2k. The evaluated parameter is independent of the integration variable.",
       "scope: All positive even integers p allowed by the source are covered. The affine phase guards justify the doubled angle and the unchanged coefficient 1/4.",
       "independence: The source explicitly requires a, b, c, d, g free of x."] },
+  { rule := OSR.Lp45HyperRules.asinAffineSubst, ruleDecl := ``OSR.Lp45HyperRules.asinAffineSubst,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45HyperRules.asinAffineSubst_refuted_real)],
+    findings := [
+      "scope: The native original has c=0 as an admissible scale with a nonzero integrand and an undefined written output. The reconstruction for c != 0 uses the nonzero cosine or sine of the principal angle in its open interior and the positive integer affine weight. The remaining exponent n is evaluated in the integer-power fragment.",
+      "independence: Rubi IGtQ[m,0] requires the evaluated m to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, d, e, n free of x."] },
+  { rule := OSR.Lp45HyperRules.asinAffineSubstNondeg, ruleDecl := ``OSR.Lp45HyperRules.asinAffineSubstNondeg,
+    proofs := [(.real, ``OSR.Lp45HyperRules.asinAffineSubstNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The native original has c=0 as an admissible scale with a nonzero integrand and an undefined written output. The reconstruction for c != 0 uses the nonzero cosine or sine of the principal angle in its open interior and the positive integer affine weight. The remaining exponent n is evaluated in the integer-power fragment.",
+      "independence: Rubi IGtQ[m,0] requires the evaluated m to be a positive integer independent of x.",
+      "strengthened: append c != 0. For every admitted positive integer m, definedness of the reciprocal of c^(m+1) forces c != 0.",
+      "independence: The source explicitly requires a, b, c, d, e, n free of x."] },
+  { rule := OSR.Lp45HyperRules.acosAffineSubst, ruleDecl := ``OSR.Lp45HyperRules.acosAffineSubst,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp45HyperRules.acosAffineSubst_refuted_real)],
+    findings := [
+      "scope: The native original has c=0 as an admissible scale with a nonzero integrand and an undefined written output. The reconstruction for c != 0 uses the nonzero cosine or sine of the principal angle in its open interior and the positive integer affine weight. The remaining exponent n is evaluated in the integer-power fragment.",
+      "independence: Rubi IGtQ[m,0] requires the evaluated m to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, d, e, n free of x."] },
+  { rule := OSR.Lp45HyperRules.acosAffineSubstNondeg, ruleDecl := ``OSR.Lp45HyperRules.acosAffineSubstNondeg,
+    proofs := [(.real, ``OSR.Lp45HyperRules.acosAffineSubstNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The native original has c=0 as an admissible scale with a nonzero integrand and an undefined written output. The reconstruction for c != 0 uses the nonzero cosine or sine of the principal angle in its open interior and the positive integer affine weight. The remaining exponent n is evaluated in the integer-power fragment.",
+      "independence: Rubi IGtQ[m,0] requires the evaluated m to be a positive integer independent of x.",
+      "strengthened: append c != 0. For every admitted positive integer m, definedness of the reciprocal of c^(m+1) forces c != 0.",
+      "independence: The source explicitly requires a, b, c, d, e, n free of x."] },
+  { rule := OSR.Lp46HyperRules.asinRootSubst, ruleDecl := ``OSR.Lp46HyperRules.asinRootSubst,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46HyperRules.asinRootSubst_refuted_real)],
+    findings := [
+      "scope: The original permits c=0, so a nonzero integrand can have an undefined output. The repair appends c != 0. For m=-1 its necessity follows from the pole of the residual at the substituted argument. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.",
+      "independence: Rubi requires integer m, fixing its value independently of x. The remaining declared parameters occur in the explicit FreeQ.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, n free of x."] },
+  { rule := OSR.Lp46HyperRules.asinRootSubstNondeg, ruleDecl := ``OSR.Lp46HyperRules.asinRootSubstNondeg,
+    proofs := [(.real, ``OSR.Lp46HyperRules.asinRootSubstNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The original permits c=0, so a nonzero integrand can have an undefined output. The repair appends c != 0. For m=-1 its necessity follows from the pole of the residual at the substituted argument. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.",
+      "independence: Rubi requires integer m, fixing its value independently of x. The remaining declared parameters occur in the explicit FreeQ.",
+      "strengthened: append c != 0. For every integer m, definedness of the coefficient AND the substituted residual forces c != 0, including m=-1.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, n free of x."] },
+  { rule := OSR.Lp46HyperRules.acosRootSubst, ruleDecl := ``OSR.Lp46HyperRules.acosRootSubst,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46HyperRules.acosRootSubst_refuted_real)],
+    findings := [
+      "scope: The original permits c=0, so a nonzero integrand can have an undefined output. The repair appends c != 0. For m=-1 its necessity follows from the pole of the residual at the substituted argument. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.",
+      "independence: Rubi requires integer m, fixing its value independently of x. The remaining declared parameters occur in the explicit FreeQ.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, n free of x."] },
+  { rule := OSR.Lp46HyperRules.acosRootSubstNondeg, ruleDecl := ``OSR.Lp46HyperRules.acosRootSubstNondeg,
+    proofs := [(.real, ``OSR.Lp46HyperRules.acosRootSubstNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The original permits c=0, so a nonzero integrand can have an undefined output. The repair appends c != 0. For m=-1 its necessity follows from the pole of the residual at the substituted argument. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.",
+      "independence: Rubi requires integer m, fixing its value independently of x. The remaining declared parameters occur in the explicit FreeQ.",
+      "strengthened: append c != 0. For every integer m, definedness of the coefficient AND the substituted residual forces c != 0, including m=-1.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, n free of x."] },
+  { rule := OSR.Lp44HyperRules.atanPowerParts, ruleDecl := ``OSR.Lp44HyperRules.atanPowerParts,
+    proofs := [(.real, ``OSR.Lp44HyperRules.atanPowerParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The monomial exponent n must evaluate to an integer. The derivative proof covers every point in the represented open input domain including negative exponents where the base is nonzero.",
+      "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, n free of x."] },
+  { rule := OSR.Lp44HyperRules.cotPowerParts, ruleDecl := ``OSR.Lp44HyperRules.cotPowerParts,
+    proofs := [(.real, ``OSR.Lp44HyperRules.cotPowerParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The monomial exponent n must evaluate to an integer. The derivative proof covers every point in the represented open input domain including negative exponents where the base is nonzero. The real ArcCot to reciprocal-arctan lowering excludes c*x^n=0. The principal real source fails at a=0,b=c=n=p=1,t=0 where the angle equals π/2 and the residual slope is zero.",
+      "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, n free of x."] },
   { rule := OSR.Lp40HyperRules.cotPower, ruleDecl := ``OSR.Lp40HyperRules.cotPower,
     proofs := [(.real, ``OSR.Lp40HyperRules.cotPower_real)],
     unproved := [.complex],
@@ -898,6 +2054,55 @@ def entries2 : List CEntry := [
       "scope: The real Wolfram ArcCot(0) equals pi/2. The pinned source projection encodes ArcCot(u) as atan(u^-1), which excludes u=0. The Lean proof applies on that represented domain. Native zero-input evidence is in Lp40ArcCotBoundary.lean.",
       "source domain: the native rule fails at c=0 under its written guards. The real OSR proof applies only after the ArcCot-to-reciprocal projection.",
       "independence: The source explicitly requires a, b, c free of x."] },
+  { rule := OSR.Lp45HyperRules.atanWeightedParts, ruleDecl := ``OSR.Lp45HyperRules.atanWeightedParts,
+    proofs := [(.real, ``OSR.Lp45HyperRules.atanWeightedParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The source excludes m=-1. The proof covers all represented integer monomial exponents m and n, including zero and negative values wherever the source is defined in a neighbourhood. The real source also permits noninteger powers in some branches, outside the interpreter.",
+      "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, m, n free of x."] },
+  { rule := OSR.Lp45HyperRules.cotWeightedParts, ruleDecl := ``OSR.Lp45HyperRules.cotWeightedParts,
+    proofs := [(.real, ``OSR.Lp45HyperRules.cotWeightedParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The source excludes m=-1. The proof covers all represented integer monomial exponents m and n, including zero and negative values wherever the source is defined in a neighbourhood. The real source also permits noninteger powers in some branches, outside the interpreter. The real ArcCot to reciprocal-arctan lowering excludes c*x^n=0. At m=a=0, b=c=p=n=1 and t=0, the native principal ArcCot equals π/2 and the residual slope is zero; the native rule is false there.",
+      "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, m, n free of x."] },
+  { rule := OSR.Lp47HyperRules.cotPosQuad, ruleDecl := ``OSR.Lp47HyperRules.cotPosQuad,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cotPosQuad_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The projected angle is arctan(1/(c*x)) on c*x != 0. The native original admits c=e=0: its input is nonzero near t=1 but its first coefficient then divides by zero.",
+      "independence: RUBI fixes q with a strict numeric order guard. FreeQ covers all other scalar parameters; q is constant across the integration variable. Integer q is an OSR projection requirement.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp47HyperRules.cotNegQuad, ruleDecl := ``OSR.Lp47HyperRules.cotNegQuad,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cotNegQuad_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The projected angle is arctan(1/(c*x)) on c*x != 0. The native original admits c=e=0: its input is nonzero near t=1 but its first coefficient then divides by zero.",
+      "independence: RUBI fixes q with a strict numeric order guard. FreeQ covers all other scalar parameters; q is constant across the integration variable. Integer q is an OSR projection requirement.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp47HyperRules.cotNegQuadX2, ruleDecl := ``OSR.Lp47HyperRules.cotNegQuadX2,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cotNegQuadX2_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The projected angle is arctan(1/(c*x)) on c*x != 0. The native original admits c=e=0: its input is nonzero near t=1 but its first coefficient then divides by zero.",
+      "independence: RUBI fixes q with a strict numeric order guard. FreeQ covers all other scalar parameters; q is constant across the integration variable. Integer q is an OSR projection requirement.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp46HyperRules.cotLowerTwo, ruleDecl := ``OSR.Lp46HyperRules.cotLowerTwo,
+    proofs := [(.real, ``OSR.Lp46HyperRules.cotLowerTwo_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive quadratic branch. At c=e=0 native ArcCot is defined and the coefficient 1/e is undefined. This native counterexample is outside the projected source.",
+      "independence: Rubi explicitly checks integer m, p and 2*q; these scalar parameters are constant with respect to the integration variable. Source can admit half-integer q.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp46HyperRules.cotRaiseTwo, ruleDecl := ``OSR.Lp46HyperRules.cotRaiseTwo,
+    proofs := [(.real, ``OSR.Lp46HyperRules.cotRaiseTwo_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive quadratic branch.",
+      "independence: Rubi explicitly checks integer m, p and 2*q; these scalar parameters are constant with respect to the integration variable. Source can admit half-integer q.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
   { rule := OSR.Lp42HyperRules.cotPolynomialSplit, ruleDecl := ``OSR.Lp42HyperRules.cotPolynomialSplit,
     proofs := [(.real, ``OSR.Lp42HyperRules.cotPolynomialSplit_real)],
     unproved := [.complex],
@@ -910,6 +2115,20 @@ def entries2 : List CEntry := [
     findings := [
       "scope: The pinned reciprocal ArcCot representation covers nonzero arguments; the native zero argument has value π/2. Each unconstrained power in a defined source term has integer exponent in the pinned interpreter.",
       "independence: The source explicitly requires a, b, c, d, m, n free of x."] },
+  { rule := OSR.Lp47HyperRules.cotLogParts, ruleDecl := ``OSR.Lp47HyperRules.cotLogParts,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cotLogParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. No explicit parameter guards are required. The projected angle is arctan(1/(c*x)) on c*x != 0. The principal native ArcCot at zero makes the output nondifferentiable for a=e=g=0, b=c=d=f=1, t=0.",
+      "independence: All seven parameter variables are listed in the released FreeQ.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g free of x."] },
+  { rule := OSR.Lp47HyperRules.cotWeightedLogParts, ruleDecl := ``OSR.Lp47HyperRules.cotWeightedLogParts,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cotWeightedLogParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. The source requires m/2 to be a negative integer, ensuring m+1 is nonzero. The projected angle is arctan(1/(c*x)) on c*x != 0. The negative weight excludes t=0. A separate native derivative proof includes c=0 on the full real input domain with positive logarithm argument.",
+      "independence: RUBI fixes m by requiring m/2 to be a negative integer and FreeQ covers the other scalar parameters.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g free of x."] },
   { rule := OSR.Lp43HyperRules.cotMonomialParts, ruleDecl := ``OSR.Lp43HyperRules.cotMonomialParts,
     proofs := [(.real, ``OSR.Lp43HyperRules.cotMonomialParts_real)],
     unproved := [.complex],
@@ -986,6 +2205,71 @@ def entries2 : List CEntry := [
       "scope: The pinned ArcCot(u) = atan(u^-1) projection requires u ≠ 0 on the neighbourhood. Native ArcCot(0) = π/2; no claim at that point.",
       "strengthened: Append f ≠ 0. Every admissible nonempty neighbourhood of any valid condition-only refinement requires f ≠ 0.",
       "independence: The source explicitly requires a, b, e, f free of x."] },
+  { rule := OSR.Lp44HyperRules.tanhRootSubst, ruleDecl := ``OSR.Lp44HyperRules.tanhRootSubst,
+    proofs := [(.real, ``OSR.Lp44HyperRules.tanhRootSubst_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: On the represented domain n and its reciprocal are integers with positive reciprocal, hence n=1. A separate native theorem proves the genuine root substitution on x>0 for every n=1/k, k a positive integer, including the open domains of both the input and the residual.",
+      "independence: Rubi IGtQ[1/n,0] requires the evaluated reciprocal of n to be a positive integer independent of x, so n is its reciprocal.",
+      "independence: The source explicitly requires a, b, c, d, p free of x."] },
+  { rule := OSR.Lp44HyperRules.cothRootSubst, ruleDecl := ``OSR.Lp44HyperRules.cothRootSubst,
+    proofs := [(.real, ``OSR.Lp44HyperRules.cothRootSubst_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: On the represented domain n and its reciprocal are integers with positive reciprocal, hence n=1. A separate native theorem proves the genuine root substitution on x>0 for every n=1/k, k a positive integer, including the open domains of both the input and the residual.",
+      "independence: Rubi IGtQ[1/n,0] requires the evaluated reciprocal of n to be a positive integer independent of x, so n is its reciprocal.",
+      "independence: The source explicitly requires a, b, c, d, p free of x."] },
+  { rule := OSR.Lp44HyperRules.sechRootSubst, ruleDecl := ``OSR.Lp44HyperRules.sechRootSubst,
+    proofs := [(.real, ``OSR.Lp44HyperRules.sechRootSubst_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: On the represented domain n and its reciprocal are integers with positive reciprocal, hence n=1. A separate native theorem proves the genuine root substitution on x>0 for every n=1/k, k a positive integer, including the open domains of both the input and the residual.",
+      "independence: Rubi IGtQ[1/n,0] requires the evaluated reciprocal of n to be a positive integer independent of x, so n is its reciprocal.",
+      "independence: The source explicitly requires a, b, c, d, p free of x."] },
+  { rule := OSR.Lp44HyperRules.cschRootSubst, ruleDecl := ``OSR.Lp44HyperRules.cschRootSubst,
+    proofs := [(.real, ``OSR.Lp44HyperRules.cschRootSubst_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: On the represented domain n and its reciprocal are integers with positive reciprocal, hence n=1. A separate native theorem proves the genuine root substitution on x>0 for every n=1/k, k a positive integer, including the open domains of both the input and the residual.",
+      "independence: Rubi IGtQ[1/n,0] requires the evaluated reciprocal of n to be a positive integer independent of x, so n is its reciprocal.",
+      "independence: The source explicitly requires a, b, c, d, p free of x."] },
+  { rule := OSR.Lp46HyperRules.asinhRootSubst, ruleDecl := ``OSR.Lp46HyperRules.asinhRootSubst,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp46HyperRules.asinhRootSubst_refuted_real)],
+    findings := [
+      "scope: The original permits c=0, so a nonzero integrand can have an undefined output. The repair appends c != 0. For m=-1 its necessity follows from the pole of the residual at the substituted argument. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.",
+      "independence: Rubi requires integer m, fixing its value independently of x. The remaining declared parameters occur in the explicit FreeQ.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, n free of x."] },
+  { rule := OSR.Lp46HyperRules.asinhRootSubstNondeg, ruleDecl := ``OSR.Lp46HyperRules.asinhRootSubstNondeg,
+    proofs := [(.real, ``OSR.Lp46HyperRules.asinhRootSubstNondeg_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The original permits c=0, so a nonzero integrand can have an undefined output. The repair appends c != 0. For m=-1 its necessity follows from the pole of the residual at the substituted argument. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.",
+      "independence: Rubi requires integer m, fixing its value independently of x. The remaining declared parameters occur in the explicit FreeQ.",
+      "strengthened: append c != 0. For every integer m, definedness of the coefficient AND the substituted residual forces c != 0, including m=-1.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g, n free of x."] },
+  { rule := OSR.Lp46HyperRules.acoshRootSubst, ruleDecl := ``OSR.Lp46HyperRules.acoshRootSubst,
+    proofs := [(.real, ``OSR.Lp46HyperRules.acoshRootSubst_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The positive and negative factor scales together with the nonzero real roots in the input force c*x>1 on the source neighbourhood, and consequently c != 0. The principal arcosh derivative applies on that open component. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.",
+      "independence: Rubi requires integer m, fixing its value independently of x. The remaining declared parameters occur in the explicit FreeQ.",
+      "independence: The source explicitly requires a, b, c, d1, d2, e1, e2, f, g, n free of x."] },
+  { rule := OSR.Lp44HyperRules.atanhPowerParts, ruleDecl := ``OSR.Lp44HyperRules.atanhPowerParts,
+    proofs := [(.real, ``OSR.Lp44HyperRules.atanhPowerParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The monomial exponent n must evaluate to an integer. The derivative proof covers every point in the represented open input domain including negative exponents where the base is nonzero.",
+      "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, n free of x."] },
+  { rule := OSR.Lp44HyperRules.cothPowerParts, ruleDecl := ``OSR.Lp44HyperRules.cothPowerParts,
+    proofs := [(.real, ``OSR.Lp44HyperRules.cothPowerParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The monomial exponent n must evaluate to an integer. The derivative proof covers every point in the represented open input domain including negative exponents where the base is nonzero. The real ArcCoth interpretation requires |c*x^n|>1.",
+      "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, n free of x."] },
   { rule := OSR.Lp40HyperRules.cothPower, ruleDecl := ``OSR.Lp40HyperRules.cothPower,
     proofs := [(.real, ``OSR.Lp40HyperRules.cothPower_real)],
     unproved := [.complex],
@@ -993,6 +2277,20 @@ def entries2 : List CEntry := [
       "independence: Rubi IGtQ[p,1] and ILtQ[n,0] test evaluated integers. Both matched integer values are independent of x.",
       "scope: The pinned ArcCoth(u) projection uses artanh(u^-1); the real claim covers |u|>1 with the integer-exponent source semantics.",
       "independence: The source explicitly requires a, b, c free of x."] },
+  { rule := OSR.Lp45HyperRules.atanhWeightedParts, ruleDecl := ``OSR.Lp45HyperRules.atanhWeightedParts,
+    proofs := [(.real, ``OSR.Lp45HyperRules.atanhWeightedParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The source excludes m=-1. The proof covers all represented integer monomial exponents m and n, including zero and negative values wherever the source is defined in a neighbourhood. The real source also permits noninteger powers in some branches, outside the interpreter.",
+      "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, m, n free of x."] },
+  { rule := OSR.Lp45HyperRules.cothWeightedParts, ruleDecl := ``OSR.Lp45HyperRules.cothWeightedParts,
+    proofs := [(.real, ``OSR.Lp45HyperRules.cothWeightedParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The source excludes m=-1. The proof covers all represented integer monomial exponents m and n, including zero and negative values wherever the source is defined in a neighbourhood. The real source also permits noninteger powers in some branches, outside the interpreter.",
+      "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
+      "independence: The source explicitly requires a, b, c, m, n free of x."] },
   { rule := OSR.Lp40HyperRules.weightedCothPower, ruleDecl := ``OSR.Lp40HyperRules.weightedCothPower,
     proofs := [(.real, ``OSR.Lp40HyperRules.weightedCothPower_real)],
     unproved := [.complex],
@@ -1000,12 +2298,61 @@ def entries2 : List CEntry := [
       "independence: Rubi IGtQ[p,1] and ILtQ[n,0] test evaluated integers. Both matched integer values are independent of x.",
       "scope: The pinned ArcCoth(u) projection uses artanh(u^-1); the real claim covers |u|>1 with the integer-exponent source semantics.",
       "independence: The source explicitly requires a, b, c, m free of x."] },
+  { rule := OSR.Lp45HyperRules.cothLowerWeight, ruleDecl := ``OSR.Lp45HyperRules.cothLowerWeight,
+    proofs := [(.real, ``OSR.Lp45HyperRules.cothLowerWeight_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The equality of c²d² and e² and definedness of the input imply d and e are nonzero. The source coefficient f is also forced nonzero for the negative-exponent recurrence. Arbitrary real powers lie outside the OSR integer interpreter.",
+      "independence: Rubi IGtQ[p,0] makes p a positive integer. Its numeric GtQ/LtQ dispatch selects a scalar exponent m; its occurrence as a power additionally requires an integer in this interpreter. These are parameter-only guards evaluated independently of x.",
+      "independence: The source explicitly requires a, b, c, d, e, f free of x."] },
+  { rule := OSR.Lp45HyperRules.cothRaiseWeight, ruleDecl := ``OSR.Lp45HyperRules.cothRaiseWeight,
+    proofs := [(.real, ``OSR.Lp45HyperRules.cothRaiseWeight_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The equality of c²d² and e² and definedness of the input imply d and e are nonzero. The source coefficient f is also forced nonzero for the negative-exponent recurrence. Arbitrary real powers lie outside the OSR integer interpreter.",
+      "independence: Rubi IGtQ[p,0] makes p a positive integer. Its numeric GtQ/LtQ dispatch selects a scalar exponent m; its occurrence as a power additionally requires an integer in this interpreter. These are parameter-only guards evaluated independently of x.",
+      "independence: The source explicitly requires a, b, c, d, e, f free of x."] },
+  { rule := OSR.Lp47HyperRules.cothPosQuad, ruleDecl := ``OSR.Lp47HyperRules.cothPosQuad,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cothPosQuad_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.",
+      "independence: RUBI fixes q with a strict numeric order guard. FreeQ covers all other scalar parameters; q is constant across the integration variable. Integer q is an OSR projection requirement.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp47HyperRules.cothNegQuad, ruleDecl := ``OSR.Lp47HyperRules.cothNegQuad,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cothNegQuad_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.",
+      "independence: RUBI fixes q with a strict numeric order guard. FreeQ covers all other scalar parameters; q is constant across the integration variable. Integer q is an OSR projection requirement.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
   { rule := OSR.Lp43HyperRules.cothQuadraticLogs, ruleDecl := ``OSR.Lp43HyperRules.cothQuadraticLogs,
     proofs := [(.real, ``OSR.Lp43HyperRules.cothQuadraticLogs_real)],
     unproved := [.complex],
     findings := [
       "scope: Both real logarithm arguments are positive on the interior domain of artanh(1/u). The real ArcCoth interpretation requires |u|>1.",
       "independence: The source explicitly requires c, d, e free of x."] },
+  { rule := OSR.Lp47HyperRules.cothNegQuadX2, ruleDecl := ``OSR.Lp47HyperRules.cothNegQuadX2,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cothNegQuadX2_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.",
+      "independence: RUBI fixes q with a strict numeric order guard. FreeQ covers all other scalar parameters; q is constant across the integration variable. Integer q is an OSR projection requirement.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp46HyperRules.cothLowerTwo, ruleDecl := ``OSR.Lp46HyperRules.cothLowerTwo,
+    proofs := [(.real, ``OSR.Lp46HyperRules.cothLowerTwo_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive quadratic branch.",
+      "independence: Rubi explicitly checks integer m, p and 2*q; these scalar parameters are constant with respect to the integration variable. Source can admit half-integer q.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
+  { rule := OSR.Lp46HyperRules.cothRaiseTwo, ruleDecl := ``OSR.Lp46HyperRules.cothRaiseTwo,
+    proofs := [(.real, ``OSR.Lp46HyperRules.cothRaiseTwo_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive quadratic branch.",
+      "independence: Rubi explicitly checks integer m, p and 2*q; these scalar parameters are constant with respect to the integration variable. Source can admit half-integer q.",
+      "independence: The source explicitly requires a, b, c, d, e free of x."] },
   { rule := OSR.Lp42HyperRules.cothPolynomialSplit, ruleDecl := ``OSR.Lp42HyperRules.cothPolynomialSplit,
     proofs := [(.real, ``OSR.Lp42HyperRules.cothPolynomialSplit_real)],
     unproved := [.complex],
@@ -1031,6 +2378,20 @@ def entries2 : List CEntry := [
     findings := [
       "scope: The real reciprocal ArcCoth representation covers real |u|>1. Each unconstrained power in a defined source term has integer exponent in the pinned interpreter.",
       "independence: The source explicitly requires a, b, c, d, m, n free of x."] },
+  { rule := OSR.Lp47HyperRules.cothLogParts, ruleDecl := ``OSR.Lp47HyperRules.cothLogParts,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cothLogParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. No explicit parameter guards are required. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.",
+      "independence: All seven parameter variables are listed in the released FreeQ.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g free of x."] },
+  { rule := OSR.Lp47HyperRules.cothWeightedLogParts, ruleDecl := ``OSR.Lp47HyperRules.cothWeightedLogParts,
+    proofs := [(.real, ``OSR.Lp47HyperRules.cothWeightedLogParts_real)],
+    unproved := [.complex],
+    findings := [
+      "scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. The source requires m/2 to be a negative integer, ensuring m+1 is nonzero. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.",
+      "independence: RUBI fixes m by requiring m/2 to be a negative integer and FreeQ covers the other scalar parameters.",
+      "independence: The source explicitly requires a, b, c, d, e, f, g free of x."] },
   { rule := OSR.Lp39HyperRules.oddExpArtanh, ruleDecl := ``OSR.Lp39HyperRules.oddExpArtanh,
     proofs := [(.real, ``OSR.Lp39HyperRules.oddExpArtanh_real)],
     unproved := [.complex],
@@ -1086,7 +2447,15 @@ def entries2 : List CEntry := [
     unproved := [.complex],
     findings := [
       "scope: Both roots are positive on the source domain. The relation b*d=a*e makes the derivative of their ratio zero; m must evaluate to an integer. The real ArcCoth interpretation requires |u|>1.",
-      "independence: The source explicitly requires a, b, c, d, e, m free of x."] },
+      "independence: The source explicitly requires a, b, c, d, e, m free of x."] }]
+
+theorem entries3_wellFormed : ∀ e ∈ entries3,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  simp only [entries3, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+def entries4 : List CEntry := [
   { rule := OSR.Lp43HyperRules.cothTanhExpParts, ruleDecl := ``OSR.Lp43HyperRules.cothTanhExpParts,
     proofs := [(.real, ``OSR.Lp43HyperRules.cothTanhExpParts_real)],
     unproved := [.complex],
@@ -1146,20 +2515,23 @@ def entries2 : List CEntry := [
       "strengthened: Append f ≠ 0. Every admissible nonempty neighbourhood of any valid condition-only refinement requires f ≠ 0.",
       "independence: The source explicitly requires a, b, e, f free of x."] }]
 
-theorem entries2_wellFormed : ∀ e ∈ entries2,
+theorem entries4_wellFormed : ∀ e ∈ entries4,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
-  simp only [entries2, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  simp only [entries4, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- The release rules, in loader order. -/
-def entries : List CEntry := entries1 ++ entries2
+def entries : List CEntry := entries1 ++ entries2 ++ entries3 ++ entries4
 
 theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
-  rcases List.mem_append.mp he with h | h
-  · exact entries1_wellFormed e h
-  · exact entries2_wellFormed e h
+  simp only [entries, List.mem_append] at he
+  rcases he with ((h1 | h2) | h3) | h4
+  · exact entries1_wellFormed e h1
+  · exact entries2_wellFormed e h2
+  · exact entries3_wellFormed e h3
+  · exact entries4_wellFormed e h4
 
 end OSR.IntegrationRelease4173

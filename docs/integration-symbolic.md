@@ -131,10 +131,11 @@ rules of the pinned release (revision `f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4`
 v0.1 catalogue nor its not-migrated list contains: identifiers `integration.release4173_*`,
 legacy identifiers `rubi@<revision>:<file>:<n>`, ordered by their position in the release loader
 order and appended to the catalogue after the v0.1 rules. Each transcription is checked against
-the converted release cell (`editions/rubi-4.17.3.0` in Integration). This first group has 122
-source rules (94 proved over ℝ, 28 refuted; 25 proved and 13 refuted over ℂ) and 25 strengthened
-variants of refuted ones, proved
-over ℝ (12 of them over ℂ as well); over ℂ, 97 entries stay unsupported by the pinned registry.
+the converted release cell (`editions/rubi-4.17.3.0` in Integration). The catalogue now has 227
+source rules (140 proved over ℝ, 87 refuted; 36 proved and 25 refuted over ℂ) and 81 strengthened
+variants of refuted ones, proved over ℝ (19 of them over ℂ as well); over ℂ, the other entries
+stay unsupported by the pinned registry. A strengthened variant enters the catalogue only if it
+proves a domain where its source rule is not proved.
 Several proofs cover integer exponents only, which their findings state. Cells whose release
 conversion turns `Pi` or `ImaginaryI` into a free variable are left out until the converter is
 corrected.
