@@ -34,6 +34,24 @@ open OSR OSR.Calculus OSR.Integration
       e.counterexamples.any (fun p => p.1 == Domain.complex) &&
       e.proofs.isEmpty && e.unproved.isEmpty
 
+-- The RUBI 4.17.3.0 release rules: identifiers and legacy identifiers are new, and each
+-- strengthened variant appends conditions to a refuted release rule and proves a domain where
+-- that rule is not proved.
+#guard IntegrationRelease4173.entries.length == 147
+#guard IntegrationRelease4173.entries.all fun e =>
+  e.rule.id.startsWith "integration.release4173_" &&
+  (e.rule.legacyId.getD "").startsWith "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:" &&
+  (Integration.catalogMain.find? (·.rule.id == e.rule.id)).isNone
+#guard (IntegrationRelease4173.entries.filter (·.findings.any (·.startsWith "strengthened:"))).all fun v =>
+  match IntegrationRelease4173.entries.find? (·.rule.id ++ "_nondegenerate" == v.rule.id) with
+  | none => false
+  | some o =>
+    o.rule.legacyId == v.rule.legacyId && v.proofs.any (fun p => (o.proofs.lookup p.1).isNone) &&
+    o.rule.body == v.rule.body && o.rule.result == v.rule.result &&
+    o.rule.conditions.length < v.rule.conditions.length &&
+    v.rule.conditions.take o.rule.conditions.length == o.rule.conditions
+#guard (IntegrationRelease4173.entries.filter (·.findings.any (·.startsWith "strengthened:"))).length == 25
+
 private def t : Expr := .var "t"
 
 -- The twenty rules of the syntactic inventory (FreeQ or NeQ conditions,
@@ -75,6 +93,7 @@ private def degenerateCoefficientIds : List String := [
 -- least one, declares it in a `strengthened:` finding and is proved in both
 -- domains.
 private def strengthenedIds : List String := [
+  "integration.source_4_3_10_r9_nondegenerate",
   "integration.rubi_6_7_7_r30_nondegenerate", "integration.rubi_6_7_8_r3_nondegenerate", "integration.rubi_6_7_8_r4_nondegenerate", "integration.rubi_4_1_5_r1_nondegenerate",
   "integration.rubi_4_1_1_3_r3_nondegenerate", "integration.rubi_4_1_5_r5_nondegenerate", "integration.rubi_4_1_6_r36_nondegenerate", "integration.rubi_4_1_6_r37_nondegenerate",
   "integration.rubi_4_1_2_2_r38_nondegenerate", "integration.rubi_4_1_3_1_r5_nondegenerate",
@@ -337,7 +356,7 @@ private def strengthenedRealIds : List String := [
 
 -- Strengthened variants proved over ℂ only: the real domain stays unproved.
 private def strengthenedComplexIds : List String := [
-  "integration.rubi_4_1_6_r21_nondegenerate", "integration.rubi_4_1_6_r22_nondegenerate", "integration.source_4_3_10_r9_nondegenerate", "integration.source_4_3_12_r6_nondegenerate"]
+  "integration.rubi_4_1_6_r21_nondegenerate", "integration.rubi_4_1_6_r22_nondegenerate", "integration.source_4_3_12_r6_nondegenerate"]
 
 #guard strengthenedComplexIds.all fun id =>
   match Integration.catalogVerified.find? (·.rule.id == id) with
@@ -950,37 +969,77 @@ private def rules : List CRule :=
   "integration.source_4_5_4_1_r11_nondegenerate", "integration.source_5_1_2_r2_nondegenerate", "integration.source_5_1_4_r6_nondegenerate",
   "integration.rubi_6_7_7_r30_nondegenerate", "integration.rubi_6_7_8_r3_nondegenerate", "integration.rubi_6_7_8_r4_nondegenerate",
   "integration.source_4_1_2_3_r17_nondegenerate", "integration.source_4_1_2_3_r21_nondegenerate", "integration.source_4_1_3_1_r40_nondegenerate",
-  "integration.source_4_5_1_2_r43_nondegenerate", "integration.source_4_5_2_1_r14_nondegenerate", "integration.source_4_5_2_1_r29_nondegenerate",
-  "integration.source_4_5_2_1_r33_nondegenerate", "integration.source_4_5_2_2_r32_nondegenerate", "integration.source_7_3_7_r35_nondegenerate",
-  "integration.source_7_3_7_r47_nondegenerate", "integration.source_1_1_1_2_r22", "integration.source_1_1_1_2_r23",
-  "integration.source_1_1_1_4_r28", "integration.source_1_2_1_1_r12", "integration.source_1_2_1_2_r97",
-  "integration.source_1_2_2_3_r34", "integration.source_1_2_2_3_r35", "integration.source_1_2_2_7_r10",
-  "integration.source_1_2_2_7_r11", "integration.source_1_2_2_7_r12", "integration.source_1_4_3_r31",
-  "integration.source_3_3_r5", "integration.source_4_1_2_1_r8", "integration.source_4_1_2_1_r47",
-  "integration.source_4_1_2_3_r11", "integration.source_4_1_2_3_r15", "integration.source_4_1_2_3_r19",
-  "integration.source_4_1_3_1_r4", "integration.source_4_1_3_1_r17", "integration.source_4_1_3_1_r20",
-  "integration.source_4_1_6_r44", "integration.source_4_1_6_r45", "integration.source_4_3_1_2_r4",
-  "integration.source_4_3_2_1_r22", "integration.source_4_3_2_1_r41", "integration.source_4_3_7_r3",
-  "integration.source_4_3_10_r9", "integration.source_4_3_10_r11", "integration.source_4_5_1_1_r10",
-  "integration.source_4_5_1_4_r5", "integration.source_4_5_2_1_r18", "integration.source_4_5_2_1_r31",
-  "integration.source_4_5_2_1_r35", "integration.source_4_5_2_2_r23", "integration.source_4_5_2_2_r27",
-  "integration.source_4_5_3_1_r42", "integration.source_4_7_4_r1", "integration.source_4_7_4_r2",
-  "integration.source_4_7_4_r3", "integration.source_5_3_7_r51", "integration.source_5_3_7_r53",
-  "integration.source_6_7_9_r46", "integration.source_6_7_9_r47", "integration.source_7_3_7_r25",
-  "integration.source_7_3_7_r27", "integration.source_7_3_7_r29", "integration.source_7_3_7_r31",
-  "integration.source_7_3_7_r43", "integration.source_1_2_2_8_r3", "integration.source_1_2_2_8_r4",
-  "integration.source_4_1_5_r41", "integration.source_4_1_5_r43", "integration.source_4_1_6_r46",
-  "integration.source_4_1_6_r47", "integration.source_4_1_12_r55", "integration.source_4_1_12_r56",
-  "integration.source_4_3_1_2_r26", "integration.source_4_5_1_4_r20", "integration.source_4_7_9_r69",
-  "integration.source_4_7_9_r70", "integration.source_5_3_4_r21", "integration.source_5_3_4_r87",
-  "integration.source_5_3_7_r59", "integration.source_5_3_7_r61", "integration.source_6_1_12_r5",
-  "integration.source_6_1_12_r6", "integration.source_6_1_12_r45", "integration.source_6_1_12_r46",
-  "integration.source_6_7_9_r3", "integration.source_6_7_9_r71", "integration.source_6_7_9_r72",
-  "integration.source_6_7_9_r74", "integration.source_6_7_9_r77", "integration.source_7_2_3_r14",
-  "integration.source_7_2_4_r2", "integration.source_7_2_4_r5", "integration.source_7_2_4_r32",
-  "integration.source_7_2_4_r33", "integration.source_7_2_5_r1", "integration.source_7_3_4_r21",
-  "integration.source_7_3_4_r87", "integration.source_7_3_4_r128", "integration.rubi_6_1_12_r37",
-  "integration.rubi_6_1_12_r38", "integration.source_4_5_2_1_r39"]
+  "integration.source_4_3_10_r9_nondegenerate", "integration.source_4_5_1_2_r43_nondegenerate", "integration.source_4_5_2_1_r14_nondegenerate",
+  "integration.source_4_5_2_1_r29_nondegenerate", "integration.source_4_5_2_1_r33_nondegenerate", "integration.source_4_5_2_2_r32_nondegenerate",
+  "integration.source_7_3_7_r35_nondegenerate", "integration.source_7_3_7_r47_nondegenerate", "integration.source_1_1_1_2_r22",
+  "integration.source_1_1_1_2_r23", "integration.source_1_1_1_4_r28", "integration.source_1_2_1_1_r12",
+  "integration.source_1_2_1_2_r97", "integration.source_1_2_2_3_r34", "integration.source_1_2_2_3_r35",
+  "integration.source_1_2_2_7_r10", "integration.source_1_2_2_7_r11", "integration.source_1_2_2_7_r12",
+  "integration.source_1_4_3_r31", "integration.source_3_3_r5", "integration.source_4_1_2_1_r8",
+  "integration.source_4_1_2_1_r47", "integration.source_4_1_2_3_r11", "integration.source_4_1_2_3_r15",
+  "integration.source_4_1_2_3_r19", "integration.source_4_1_3_1_r4", "integration.source_4_1_3_1_r17",
+  "integration.source_4_1_3_1_r20", "integration.source_4_1_6_r44", "integration.source_4_1_6_r45",
+  "integration.source_4_3_1_2_r4", "integration.source_4_3_2_1_r22", "integration.source_4_3_2_1_r41",
+  "integration.source_4_3_7_r3", "integration.source_4_3_10_r9", "integration.source_4_3_10_r11",
+  "integration.source_4_5_1_1_r10", "integration.source_4_5_1_4_r5", "integration.source_4_5_2_1_r18",
+  "integration.source_4_5_2_1_r31", "integration.source_4_5_2_1_r35", "integration.source_4_5_2_2_r23",
+  "integration.source_4_5_2_2_r27", "integration.source_4_5_3_1_r42", "integration.source_4_7_4_r1",
+  "integration.source_4_7_4_r2", "integration.source_4_7_4_r3", "integration.source_5_3_7_r51",
+  "integration.source_5_3_7_r53", "integration.source_6_7_9_r46", "integration.source_6_7_9_r47",
+  "integration.source_7_3_7_r25", "integration.source_7_3_7_r27", "integration.source_7_3_7_r29",
+  "integration.source_7_3_7_r31", "integration.source_7_3_7_r43", "integration.source_1_2_2_8_r3",
+  "integration.source_1_2_2_8_r4", "integration.source_4_1_5_r41", "integration.source_4_1_5_r43",
+  "integration.source_4_1_6_r46", "integration.source_4_1_6_r47", "integration.source_4_1_12_r55",
+  "integration.source_4_1_12_r56", "integration.source_4_3_1_2_r26", "integration.source_4_5_1_4_r20",
+  "integration.source_4_7_9_r69", "integration.source_4_7_9_r70", "integration.source_5_3_4_r21",
+  "integration.source_5_3_4_r87", "integration.source_5_3_7_r59", "integration.source_5_3_7_r61",
+  "integration.source_6_1_12_r5", "integration.source_6_1_12_r6", "integration.source_6_1_12_r45",
+  "integration.source_6_1_12_r46", "integration.source_6_7_9_r3", "integration.source_6_7_9_r71",
+  "integration.source_6_7_9_r72", "integration.source_6_7_9_r74", "integration.source_6_7_9_r77",
+  "integration.source_7_2_3_r14", "integration.source_7_2_4_r2", "integration.source_7_2_4_r5",
+  "integration.source_7_2_4_r32", "integration.source_7_2_4_r33", "integration.source_7_2_5_r1",
+  "integration.source_7_3_4_r21", "integration.source_7_3_4_r87", "integration.source_7_3_4_r128",
+  "integration.rubi_6_1_12_r37", "integration.rubi_6_1_12_r38", "integration.source_4_5_2_1_r39",
+  "integration.release4173_1_1_1_1_r16", "integration.release4173_1_1_1_1_r23_nondegenerate", "integration.release4173_1_1_1_2_r5",
+  "integration.release4173_1_1_1_2_r31", "integration.release4173_1_1_1_3_r1", "integration.release4173_1_1_2_2_r2_nondegenerate",
+  "integration.release4173_1_1_2_2_r3_nondegenerate", "integration.release4173_1_1_2_2_r4", "integration.release4173_1_1_2_3_r5",
+  "integration.release4173_1_1_2_4_r1", "integration.release4173_1_1_2_4_r2_nondegenerate", "integration.release4173_1_1_2_4_r3_nondegenerate",
+  "integration.release4173_1_1_2_4_r11_nondegenerate", "integration.release4173_1_1_2_4_r19", "integration.release4173_1_1_2_4_r20",
+  "integration.release4173_1_1_2_4_r22_nondegenerate", "integration.release4173_1_1_2_4_r50", "integration.release4173_1_1_2_5_r2_nondegenerate",
+  "integration.release4173_1_1_2_6_r1", "integration.release4173_1_1_2_7_r2", "integration.release4173_1_1_2_7_r10_nondegenerate",
+  "integration.release4173_1_1_2_8_r23", "integration.release4173_1_1_2_8_r39", "integration.release4173_1_1_2_8_r41",
+  "integration.release4173_1_1_2_8_r75", "integration.release4173_1_1_2_9_r5", "integration.release4173_1_1_2_9_r6_nondegenerate",
+  "integration.release4173_1_1_2_9_r26_nondegenerate", "integration.release4173_1_1_3_1_r47", "integration.release4173_1_1_3_1_r56",
+  "integration.release4173_1_1_3_2_r1", "integration.release4173_1_1_3_3_r3", "integration.release4173_1_1_3_4_r57",
+  "integration.release4173_1_1_3_5_r14", "integration.release4173_1_2_1_3_r8", "integration.release4173_1_2_1_3_r28_nondegenerate",
+  "integration.release4173_1_2_1_3_r60", "integration.release4173_1_2_2_1_r21", "integration.release4173_1_2_2_1_r24_nondegenerate",
+  "integration.release4173_1_2_2_2_r14", "integration.release4173_1_2_2_2_r16", "integration.release4173_1_2_2_4_r7",
+  "integration.release4173_1_2_2_4_r8", "integration.release4173_1_2_2_4_r9", "integration.release4173_1_2_2_4_r10",
+  "integration.release4173_1_2_3_2_r27", "integration.release4173_1_2_3_3_r3", "integration.release4173_1_2_3_3_r4",
+  "integration.release4173_1_2_3_4_r75", "integration.release4173_1_2_3_4_r76", "integration.release4173_3_1_4_r10",
+  "integration.release4173_4_1_1_1_r36", "integration.release4173_4_1_1_3_r18", "integration.release4173_4_1_1_3_r24_nondegenerate",
+  "integration.release4173_4_1_2_1_r100", "integration.release4173_4_1_2_2_r2_nondegenerate", "integration.release4173_4_1_2_2_r57",
+  "integration.release4173_4_1_2_2_r68_nondegenerate", "integration.release4173_4_1_2_2_r69_nondegenerate", "integration.release4173_4_1_2_2_r70_nondegenerate",
+  "integration.release4173_4_1_2_2_r72", "integration.release4173_4_1_2_2_r73", "integration.release4173_4_1_2_2_r74",
+  "integration.release4173_4_1_2_2_r79_nondegenerate", "integration.release4173_4_1_2_2_r80_nondegenerate", "integration.release4173_4_1_2_2_r92",
+  "integration.release4173_4_1_3_1_r3", "integration.release4173_4_1_3_1_r22", "integration.release4173_4_1_10_r14",
+  "integration.release4173_4_3_1_2_r25_nondegenerate", "integration.release4173_4_3_1_2_r26", "integration.release4173_4_3_1_3_r3",
+  "integration.release4173_4_3_1_3_r5", "integration.release4173_4_3_1_3_r6", "integration.release4173_4_3_3_1_r27",
+  "integration.release4173_4_3_4_2_r22", "integration.release4173_4_3_4_2_r23", "integration.release4173_4_3_11_r1",
+  "integration.release4173_4_3_11_r2", "integration.release4173_4_5_1_3_r1", "integration.release4173_4_5_1_3_r2",
+  "integration.release4173_4_5_1_4_r6", "integration.release4173_4_5_1_4_r16", "integration.release4173_4_5_4_1_r4",
+  "integration.release4173_4_5_11_r1", "integration.release4173_4_5_11_r2", "integration.release4173_4_7_4_r4",
+  "integration.release4173_4_7_4_r5", "integration.release4173_4_7_4_r32", "integration.release4173_5_3_1_r6",
+  "integration.release4173_5_3_4_r120", "integration.release4173_5_3_4_r145",
+  "integration.release4173_5_3_7_r2", "integration.release4173_5_3_7_r14", "integration.release4173_5_3_7_r22",
+  "integration.release4173_5_3_7_r24", "integration.release4173_5_3_7_r46", "integration.release4173_5_3_7_r48",
+  "integration.release4173_5_3_7_r50_nondegenerate", "integration.release4173_5_3_7_r52_nondegenerate", "integration.release4173_7_3_1_r6",
+  "integration.release4173_7_3_2_r16", "integration.release4173_7_3_4_r46", "integration.release4173_7_3_4_r120",
+  "integration.release4173_7_3_4_r141", "integration.release4173_7_3_4_r143", "integration.release4173_7_3_4_r145",
+  "integration.release4173_7_3_6_r1", "integration.release4173_7_3_6_r2", "integration.release4173_7_3_7_r2",
+  "integration.release4173_7_3_7_r4", "integration.release4173_7_3_7_r14", "integration.release4173_7_3_7_r24",
+  "integration.release4173_7_3_7_r28", "integration.release4173_7_3_7_r30", "integration.release4173_7_3_7_r44",
+  "integration.release4173_7_3_7_r46", "integration.release4173_7_3_7_r48_nondegenerate", "integration.release4173_7_3_7_r50_nondegenerate"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),

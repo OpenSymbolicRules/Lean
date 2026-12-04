@@ -59,6 +59,7 @@ import OSR.Handoff.FinalTrigPoles
 import OSR.Handoff.Next2HyperWitness
 import OSR.Handoff.NextMiscLogCuts
 import OSR.Handoff.Lp39BoundsOwner
+import OSR.Handoff.Lp37bReal
 
 /-! # Integration evidence of lot lp37
 
@@ -462,7 +463,13 @@ def evidence : List Evidence := [
     findings := ["counterexample: f = 0 leaves a source defined throughout ℝ, while the result divides by f(m+1). The source guard m > 0 holds at m = 1."] },
   { id := "integration.source_4_5_2_1_r39",
     proofs := [(.real, ``OSR.Lp39BoundsOwner.rubi_4_5_2_1_r39_real)],
-    findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood; the bounds owner appends m+n ≤ 0 and its first four guards imply the hypotheses of the recovered statement (Lean theorem OSR.Lp39BoundsOwner.rubi_4_5_2_1_r39_real)."] }]
+    findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood; the bounds owner appends m+n ≤ 0 and its first four guards imply the hypotheses of the recovered statement (Lean theorem OSR.Lp39BoundsOwner.rubi_4_5_2_1_r39_real)."] },
+  { id := "integration.source_4_3_10_r9_nondegenerate",
+    proofs := [(.real, ``OSR.Lp37bReal.rubi4310r9Nondeg_real)],
+    findings := ["vacuous: Over the reals a²+b²=0 forces both coefficients to vanish. The integrand denominator vanishes at every point."] },
+  { id := "integration.source_4_3_12_r6_nondegenerate",
+    counterexamples := [(.real, ``OSR.Lp37bReal.rubi4312r6Nondeg_refuted_real)],
+    findings := ["counterexample: With a=−π/2, b=e=0 and c=d=1 at x=0, the sine stays nonzero nearby. The residual may have zero derivative there. The written result requires the real logarithm of −1, even though its coefficient is zero."] }]
 
 /-- Findings that only record that a domain is still open. -/
 def stale : Domain → String → Bool

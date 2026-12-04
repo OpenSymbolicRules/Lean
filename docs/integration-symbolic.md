@@ -123,3 +123,22 @@ cited. It also adds 15 strengthened variants; three of them strengthen a source 
 and are proved over ℂ as well (6.7.7 #30, 6.7.8 #3, #4). A strengthened variant must prove its
 rule in a domain where the source rule is not proved. The proof of 4.5.2.1 #39 over ℝ is stated
 for the bounds definition of the rule, which the catalogue uses.
+
+## Rules of the RUBI 4.17.3.0 release
+
+The v0.1 corpus predates the final RUBI release. `OSR/IntegrationRelease4173.lean` adds source
+rules of the pinned release (revision `f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4`) that neither the
+v0.1 catalogue nor its not-migrated list contains: identifiers `integration.release4173_*`,
+legacy identifiers `rubi@<revision>:<file>:<n>`, ordered by their position in the release loader
+order and appended to the catalogue after the v0.1 rules. Each transcription is checked against
+the converted release cell (`editions/rubi-4.17.3.0` in Integration). This first group has 122
+source rules (94 proved over ℝ, 28 refuted; 25 proved and 13 refuted over ℂ) and 25 strengthened
+variants of refuted ones, proved
+over ℝ (12 of them over ℂ as well); over ℂ, 97 entries stay unsupported by the pinned registry.
+Several proofs cover integer exponents only, which their findings state. Cells whose release
+conversion turns `Pi` or `ImaginaryI` into a free variable are left out until the converter is
+corrected.
+
+The last two entries of the v0.1 corpus unproved over ℝ are settled: the strengthened variant of
+4.3.10 #9 holds vacuously over ℝ (`a² + b² = 0` forces `a = b = 0`) and that of 4.3.12 #6 is
+refuted over ℝ (`OSR/Handoff/Lp37bReal.lean`).

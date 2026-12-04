@@ -2,6 +2,7 @@ import OSR.IntegrationBounds
 import OSR.IntegrationRecovered
 import OSR.IntegrationLp36
 import OSR.IntegrationLp37
+import OSR.IntegrationRelease4173
 import OSR.Calculus
 import OSR.IntegrationCandidate
 import OSR.IntegrationAcosh
@@ -27306,10 +27307,10 @@ strengthened variants. -/
 def catalogVerified : List CEntry :=
   catalogVerifiedBase.map laterEntry ++
     IntegrationLp36.variants.map (IntegrationLp37.apply ∘ inheritFindings catalogBase) ++
-    IntegrationLp37.variants.map (inheritFindings catalogBase)
+    IntegrationLp37.variants.map (IntegrationLp37.apply ∘ inheritFindings catalogBase)
 
-/-- The Integration catalogue with the later evidence applied to every part. -/
-def catalog : List CEntry :=
+/-- The Integration catalogue of the v0.1 corpus with the later evidence applied to every part. -/
+def catalogMain : List CEntry :=
   catalogVerified ++
     (pendingEntries ++
       IntegrationRecovered.entries.filter (fun e => !IntegrationBounds.replaced.contains e.rule.id) ++
@@ -27362,7 +27363,7 @@ theorem catalogBase_wellFormed : ∀ e ∈ catalogBase,
     exact IntegrationBounds.entries_wellFormed e0 h0
 
 /-- Every catalogue rule is well formed (`catalogBase_wellFormed`; the overlay keeps rules). -/
-theorem catalog_wellFormed : ∀ e ∈ catalog,
+theorem catalogMain_wellFormed : ∀ e ∈ catalogMain,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   rcases List.mem_append.mp he with h | h
@@ -27375,7 +27376,7 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
         rw [Function.comp_apply, IntegrationLp37.apply_rule, inheritFindings_rule]
         exact IntegrationLp36.variants_wellFormed e0 h0
     · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
-      rw [inheritFindings_rule]
+      rw [Function.comp_apply, IntegrationLp37.apply_rule, inheritFindings_rule]
       exact IntegrationLp37.variants_wellFormed e0 h0
   · obtain ⟨e0, h0, rfl⟩ := List.mem_map.mp h
     rw [Function.comp_apply, IntegrationLp37.apply_rule, IntegrationLp36.apply_rule]
@@ -27388,5 +27389,16 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
       · exact List.mem_append_left _ (List.mem_append_left _ (List.mem_append_right _ h2))
       · exact List.mem_append_left _ (List.mem_append_right _ h2)
     · exact List.mem_append_right _ h1
+
+/-- The Integration catalogue: the v0.1 corpus, then the rules of the RUBI 4.17.3.0 release
+(`OSR.IntegrationRelease4173`). -/
+def catalog : List CEntry := catalogMain ++ IntegrationRelease4173.entries
+
+theorem catalog_wellFormed : ∀ e ∈ catalog,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
+  intro e he
+  rcases List.mem_append.mp he with h | h
+  · exact catalogMain_wellFormed e h
+  · exact IntegrationRelease4173.entries_wellFormed e h
 
 end OSR.Integration
