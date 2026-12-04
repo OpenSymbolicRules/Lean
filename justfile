@@ -744,6 +744,14 @@ check:
 	lake env leanchecker OSR.Handoff.Lp52LogScale
 	lake env leanchecker OSR.Handoff.Lp52LogKernel
 	lake env leanchecker OSR.Handoff.Lp52LogExp
+	lake env leanchecker OSR.Handoff.Lp53RefR1
+	lake env leanchecker OSR.Handoff.Lp53RefR2
+	lake env leanchecker OSR.Handoff.Lp53RefR3
+	lake env leanchecker OSR.Handoff.Lp53RefR4
+	lake env leanchecker OSR.Handoff.Lp53RefR5
+	lake env leanchecker OSR.Handoff.Lp53RefR6
+	lake env leanchecker OSR.Handoff.Lp53RefR7
+	lake env leanchecker OSR.Handoff.Lp53RefR8
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

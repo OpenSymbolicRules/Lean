@@ -37,7 +37,7 @@ open OSR OSR.Calculus OSR.Integration
 -- The RUBI 4.17.3.0 release rules: identifiers and legacy identifiers are new, and each
 -- strengthened variant appends conditions to a refuted release rule and proves a domain where
 -- that rule is not proved.
-#guard IntegrationRelease4173.entries.length == 500
+#guard IntegrationRelease4173.entries.length == 912
 #guard IntegrationRelease4173.entries.all fun e =>
   e.rule.id.startsWith "integration.release4173_" &&
   (e.rule.legacyId.getD "").startsWith "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:" &&
