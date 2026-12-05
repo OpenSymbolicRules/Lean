@@ -598,8 +598,8 @@ are described in [Integration: strengthened variants and later proof
 batches](integration-proofs.md).
 
 Integration now exports 4049 rules (968 of them from the RUBI 4.17.3.0
-release): 1761 proved and 2288 refuted over ℝ, none unproved; 732 proved
-(416 certified), 642 refuted and 2675 unproved over ℂ; 520 more RUBI
+release): 1761 proved and 2288 refuted over ℝ, none unproved; 742 proved
+(416 certified), 642 refuted and 2665 unproved over ℂ; 520 more RUBI
 rules are reported as not migrated (see
 [Integration: strengthened variants and later proof batches](integration-proofs.md)).
 

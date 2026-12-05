@@ -32,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Prove 10 more Integration rules over ℂ with the principal square root
+  (`OSR/Handoff/Lp58Rx.lean`: 1.2.1.4 #74, #90, #91, 1.2.1.7 #27–#32, 4.1.4.2
+  #31), the square roots being named so that denominators split into factors.
 - Prove 6 more Integration rules over ℂ with the principal square root
   (`OSR/Handoff/Lp57Rx.lean`: 1.1.3.5 #12, #13, 1.3.3 #27, #28, 1.2.1.5 #16,
   #17): a radicand with a simple zero takes negative real values nearby, so

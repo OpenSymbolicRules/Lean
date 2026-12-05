@@ -65,6 +65,7 @@ import OSR.Handoff.Lp54Cx8
 import OSR.Handoff.Lp55Rx6
 import OSR.Handoff.Lp55Rx11
 import OSR.Handoff.Lp57Rx
+import OSR.Handoff.Lp58Rx
 
 /-! # Integration evidence of lot lp37
 
@@ -522,7 +523,37 @@ def evidence : List Evidence := [
     findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi1215r16Nondeg_complex)."] },
   { id := "integration.rubi_1_2_1_5_r17_nondegenerate",
     proofs := [(.complex, ``OSR.Lp57Rx.rubi1215r17Nondeg_complex)],
-    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi1215r17Nondeg_complex)."] }]
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi1215r17Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_7_r29_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1217r29Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1217r29Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_7_r30_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1217r30Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1217r30Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_7_r31_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1217r31Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1217r31Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_7_r32_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1217r32Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1217r32Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_4_r74_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1214r74Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1214r74Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_4_r90_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1214r90Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1214r90Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_4_r91_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1214r91Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1214r91Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_7_r27_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1217r27Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1217r27Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_7_r28_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi1217r28Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1217r28Nondeg_complex)."] },
+  { id := "integration.rubi_4_1_4_2_r31_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp58Rx.rubi4142r31Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi4142r31Nondeg_complex)."] }]
 
 /-- Findings that only record that a domain is still open. -/
 def stale : Domain → String → Bool
