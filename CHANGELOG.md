@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Prove 6 more Integration rules over ℂ with the principal square root
+  (`OSR/Handoff/Lp57Rx.lean`: 1.1.3.5 #12, #13, 1.3.3 #27, #28, 1.2.1.5 #16,
+  #17): a radicand with a simple zero takes negative real values nearby, so
+  it does not vanish where the square root is defined on a neighbourhood.
 - Interpret `arith1#root` (index 2) over ℂ as the principal square root
   `exp(log z / 2)` (`OSR.FnC.sqrt`), defined off its branch cut, the negative
   reals, and at 0 (provisional mapping, obligations `complex_root_cmp` and

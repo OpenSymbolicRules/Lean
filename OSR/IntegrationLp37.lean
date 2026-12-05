@@ -64,6 +64,7 @@ import OSR.Handoff.Lp54Cx7
 import OSR.Handoff.Lp54Cx8
 import OSR.Handoff.Lp55Rx6
 import OSR.Handoff.Lp55Rx11
+import OSR.Handoff.Lp57Rx
 
 /-! # Integration evidence of lot lp37
 
@@ -503,7 +504,25 @@ def evidence : List Evidence := [
     findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx6.rubi416r34Nondeg_complex)."] },
   { id := "integration.rubi_4_5_3_1_r10",
     proofs := [(.complex, ``OSR.Lp55Rx11.rubi4531r10_complex)],
-    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx11.rubi4531r10_complex)."] }]
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx11.rubi4531r10_complex)."] },
+  { id := "integration.rubi_1_1_3_5_r12_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp57Rx.rubi1135r12Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi1135r12Nondeg_complex)."] },
+  { id := "integration.rubi_1_1_3_5_r13_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp57Rx.rubi1135r13Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi1135r13Nondeg_complex)."] },
+  { id := "integration.rubi_1_3_3_r27_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp57Rx.rubi133r27Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi133r27Nondeg_complex)."] },
+  { id := "integration.rubi_1_3_3_r28_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp57Rx.rubi133r28Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi133r28Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_5_r16_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp57Rx.rubi1215r16Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi1215r16Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_5_r17_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp57Rx.rubi1215r17Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp57Rx.rubi1215r17Nondeg_complex)."] }]
 
 /-- Findings that only record that a domain is still open. -/
 def stale : Domain → String → Bool

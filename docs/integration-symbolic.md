@@ -204,6 +204,9 @@ over ℂ (1.1.2.5 #3, 1.1.2.8 #23, 1.1.3.4 #55, 1.2.2.4 #89, #90, #95, #96), and
 symbolic derivative (`OSR/Handoff/Lp55Rx6.lean`, `Lp55Rx11.lean`). Most of the other drafts stop
 where a radicand must not vanish at the point: over ℂ this follows from the definedness of the
 square root on a neighbourhood (a non-constant radicand that vanishes takes negative real values
-nearby), an argument the generated proofs do not make yet. In Algebra,
+nearby). `OSR/Handoff/Lp57Rx.lean` makes this argument (a radicand with a nonzero derivative
+maps a neighbourhood of `t` onto a neighbourhood of `0`) and proves six more rules; the other
+drafts stop at denominators whose factors vanish only together, which the generated proofs do not
+yet split. In Algebra,
 `sqrt(a^2) ⟶ |a|` is false over ℂ (`sqrtSqAbs_not_complex`), so the reference engine is proved
 sound over ℂ with `complexProfileRules`, which leaves it out.
