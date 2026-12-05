@@ -87,6 +87,12 @@ private def t : Expr := .var "t"
 -- 110 rules with residual integrals and seven unmigrated ones.
 #guard Integration.catalogVerified.length + Integration.notMigrated.length == 3380
 #guard Integration.notMigrated.length == 529
+-- A domain with no proof, no counterexample and no `unproved` mark is exported
+-- as unsupported; that status fits only when the registry has no complex (or
+-- real) interpretation for some symbol of the rule.
+#guard Integration.catalog.all fun e => [Domain.real, Domain.complex].all fun d =>
+  (e.proofs.lookup d).isSome || (e.counterexamples.lookup d).isSome || e.unproved.contains d ||
+    OSR.Registry.mappingAssurance e.rule.symbols d == .unsupported
 -- A RUBI rule is catalogued once; independently identified strengthened and
 -- generalized variants may share the source rule's legacy id.
 #guard

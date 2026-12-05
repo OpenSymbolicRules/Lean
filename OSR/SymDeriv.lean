@@ -416,14 +416,57 @@ noncomputable def Calc.complex : Calc Interp.complex where
   asinOpen _ hz := hz.elim
   acos _ hz := hz.elim
   acosOpen _ hz := hz.elim
-  fnOk _ _ := False
-  sec _ hz := hz.elim
-  csc _ hz := hz.elim
-  cot _ hz := hz.elim
-  tanh _ hz := hz.elim
-  sech _ hz := hz.elim
-  csch _ hz := hz.elim
-  fnOpen _ _ hz := hz.elim
+  fnOk o z := match o with
+    | .sec => Complex.cos z ≠ 0
+    | .csc | .cot => Complex.sin z ≠ 0
+    | .tanh | .sech => Complex.cosh z ≠ 0
+    | .csch => Complex.sinh z ≠ 0
+    | _ => False
+  sec z hz := by
+    have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_cos z) hz
+    convert h using 1
+    · funext w; simp [Interp.complex, FnC.sec]
+    · simp [Interp.complex]
+  csc z hz := by
+    have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_sin z) hz
+    convert h using 1
+    · funext w; simp [Interp.complex, FnC.csc]
+    · simp [Interp.complex]; ring
+  cot z hz := by
+    have h := (Complex.hasStrictDerivAt_cos z).div (Complex.hasStrictDerivAt_sin z) hz
+    convert h using 1
+    · funext w; simp [Interp.complex, Complex.cot_eq_cos_div_sin]
+    · have hs := Complex.sin_sq_add_cos_sq z
+      simp [Interp.complex]
+      field_simp
+      linear_combination hs
+  tanh z hz := by
+    have h := (Complex.hasStrictDerivAt_sinh z).div (Complex.hasStrictDerivAt_cosh z) hz
+    convert h using 1
+    · funext w; simp [Interp.complex, Complex.tanh_eq_sinh_div_cosh]
+    · have hs := Complex.cosh_sq_sub_sinh_sq z
+      simp [Interp.complex]
+      field_simp
+      linear_combination -hs
+  sech z hz := by
+    have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_cosh z) hz
+    convert h using 1
+    · funext w; simp [Interp.complex, FnC.sech]
+    · simp [Interp.complex]; ring
+  csch z hz := by
+    have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_sinh z) hz
+    convert h using 1
+    · funext w; simp [Interp.complex, FnC.csch]
+    · simp [Interp.complex]; ring
+  fnOpen o z hz := by
+    cases o
+    case sec => exact Complex.continuous_cos.continuousAt.eventually_ne hz
+    case csc => exact Complex.continuous_sin.continuousAt.eventually_ne hz
+    case cot => exact Complex.continuous_sin.continuousAt.eventually_ne hz
+    case csch => exact Complex.continuous_sinh.continuousAt.eventually_ne hz
+    case tanh => exact Complex.continuous_cosh.continuousAt.eventually_ne hz
+    case sech => exact Complex.continuous_cosh.continuousAt.eventually_ne hz
+    all_goals exact hz.elim
 
 /-- Where `Ok` holds, definedness is an open condition: an expression defined at the point is
 defined near it. -/

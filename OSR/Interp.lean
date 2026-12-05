@@ -52,6 +52,20 @@ noncomputable def csc (x : ℝ) : ℝ := 1 / Real.sin x
 
 end Fn
 
+/-! The complex reciprocal functions, defined as in the CMP. -/
+namespace FnC
+
+/-- `transc1#sec` over ℂ: `sec z = 1/cos z`. -/
+noncomputable def sec (z : ℂ) : ℂ := 1 / Complex.cos z
+/-- `transc1#csc` over ℂ: `csc z = 1/sin z`. -/
+noncomputable def csc (z : ℂ) : ℂ := 1 / Complex.sin z
+/-- `transc1#sech` over ℂ: `sech z = 1/cosh z`. -/
+noncomputable def sech (z : ℂ) : ℂ := 1 / Complex.cosh z
+/-- `transc1#csch` over ℂ: `csch z = 1/sinh z`. -/
+noncomputable def csch (z : ℂ) : ℂ := 1 / Complex.sinh z
+
+end FnC
+
 /-- The domain-specific part of an interpretation.  Arithmetic comes from the
 `Field` structure; transcendental symbols and their definedness conditions are
 given here. -/
@@ -141,12 +155,16 @@ noncomputable def Interp.complex : Interp ℂ where
   fn o := match o with
     | .sinh => Complex.sinh | .cosh => Complex.cosh | .tanh => Complex.tanh
     | .cot => Complex.cot
+    | .sec => FnC.sec | .csc => FnC.csc | .sech => FnC.sech | .csch => FnC.csch
     | _ => fun _ => 0
-  -- Only sinh, cosh, tanh and cot have a complex interpretation here.
+  -- sinh, cosh, tanh, cot and the reciprocals sec, csc, sech, csch have a complex
+  -- interpretation here; the other functions do not.
   fnDefined o := match o with
     | .sinh | .cosh => fun _ => True
-    | .tanh => fun z => Complex.cosh z ≠ 0
-    | .cot => fun z => Complex.sin z ≠ 0
+    | .tanh | .sech => fun z => Complex.cosh z ≠ 0
+    | .cot | .csc => fun z => Complex.sin z ≠ 0
+    | .sec => fun z => Complex.cos z ≠ 0
+    | .csch => fun z => Complex.sinh z ≠ 0
     | _ => fun _ => False
   -- `arith1#root` has no complex interpretation (branch choice).
   root _ _ := 0

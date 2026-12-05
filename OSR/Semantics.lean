@@ -142,6 +142,10 @@ theorem real_cot_cmp (x : ℝ) : Real.cot x = 1 / Real.tan x := by
   rw [Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos, one_div_div]
 theorem complex_cot_cmp (z : ℂ) : Complex.cot z = 1 / Complex.tan z := by
   rw [Complex.cot_eq_cos_div_sin, Complex.tan_eq_sin_div_cos, one_div_div]
+theorem complex_sech_cmp (z : ℂ) : FnC.sech z = 1 / Complex.cosh z := rfl
+theorem complex_csch_cmp (z : ℂ) : FnC.csch z = 1 / Complex.sinh z := rfl
+theorem complex_sec_cmp (z : ℂ) : FnC.sec z = 1 / Complex.cos z := rfl
+theorem complex_csc_cmp (z : ℂ) : FnC.csc z = 1 / Complex.sin z := rfl
 theorem real_arcsinh_cmp (x : ℝ) : Real.arsinh x = Real.log (x + Real.sqrt (1 + x ^ 2)) := rfl
 theorem real_root_cmp (a : ℝ) (h : 0 ≤ a) : Real.sqrt a ^ 2 = a := Real.sq_sqrt h
 theorem real_abs_cmp (a : ℝ) : 0 ≤ |a| := abs_nonneg a
@@ -472,14 +476,24 @@ def entries : List SymbolEntry := [
         definedness := "everywhere",
         justification := "Defined as in the CMP.",
         obligations := [
-          { cmp := "sech A = 1/cosh A", theoremName := ``real_sech_cmp }] }] },
+          { cmp := "sech A = 1/cosh A", theoremName := ``real_sech_cmp }] },
+      { domain := .complex, leanConst := ``OSR.FnC.sech, assurance := .formallyRelated,
+        definedness := "cosh z ≠ 0",
+        justification := "Defined as in the CMP, with Mathlib's complex cosh.",
+        obligations := [
+          { cmp := "sech A = 1/cosh A", theoremName := ``complex_sech_cmp }] }] },
   { symbol := ⟨"transc1", "csch"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``OSR.Fn.csch, assurance := .formallyRelated,
         definedness := "sinh x ≠ 0",
         justification := "Defined as in the CMP.",
         obligations := [
-          { cmp := "csch A = 1/sinh A", theoremName := ``real_csch_cmp }] }] },
+          { cmp := "csch A = 1/sinh A", theoremName := ``real_csch_cmp }] },
+      { domain := .complex, leanConst := ``OSR.FnC.csch, assurance := .formallyRelated,
+        definedness := "sinh z ≠ 0",
+        justification := "Defined as in the CMP, with Mathlib's complex sinh.",
+        obligations := [
+          { cmp := "csch A = 1/sinh A", theoremName := ``complex_csch_cmp }] }] },
   { symbol := ⟨"transc1", "cot"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.cot, assurance := .formallyRelated,
@@ -498,14 +512,24 @@ def entries : List SymbolEntry := [
         definedness := "cos x ≠ 0",
         justification := "Defined as in the CMP.",
         obligations := [
-          { cmp := "sec A = 1/cos A", theoremName := ``real_sec_cmp }] }] },
+          { cmp := "sec A = 1/cos A", theoremName := ``real_sec_cmp }] },
+      { domain := .complex, leanConst := ``OSR.FnC.sec, assurance := .formallyRelated,
+        definedness := "cos z ≠ 0",
+        justification := "Defined as in the CMP, with Mathlib's complex cos.",
+        obligations := [
+          { cmp := "sec A = 1/cos A", theoremName := ``complex_sec_cmp }] }] },
   { symbol := ⟨"transc1", "csc"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``OSR.Fn.csc, assurance := .formallyRelated,
         definedness := "sin x ≠ 0",
         justification := "Defined as in the CMP.",
         obligations := [
-          { cmp := "csc A = 1/sin A", theoremName := ``real_csc_cmp }] }] },
+          { cmp := "csc A = 1/sin A", theoremName := ``real_csc_cmp }] },
+      { domain := .complex, leanConst := ``OSR.FnC.csc, assurance := .formallyRelated,
+        definedness := "sin z ≠ 0",
+        justification := "Defined as in the CMP, with Mathlib's complex sin.",
+        obligations := [
+          { cmp := "csc A = 1/sin A", theoremName := ``complex_csc_cmp }] }] },
   { symbol := ⟨"transc1", "arcsin"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.arcsin, assurance := .formallyRelated,

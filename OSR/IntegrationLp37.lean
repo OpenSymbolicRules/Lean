@@ -60,6 +60,8 @@ import OSR.Handoff.Next2HyperWitness
 import OSR.Handoff.NextMiscLogCuts
 import OSR.Handoff.Lp39BoundsOwner
 import OSR.Handoff.Lp37bReal
+import OSR.Handoff.Lp54Cx7
+import OSR.Handoff.Lp54Cx8
 
 /-! # Integration evidence of lot lp37
 
@@ -469,7 +471,13 @@ def evidence : List Evidence := [
     findings := ["vacuous: Over the reals a²+b²=0 forces both coefficients to vanish. The integrand denominator vanishes at every point."] },
   { id := "integration.source_4_3_12_r6_nondegenerate",
     counterexamples := [(.real, ``OSR.Lp37bReal.rubi4312r6Nondeg_refuted_real)],
-    findings := ["counterexample: With a=−π/2, b=e=0 and c=d=1 at x=0, the sine stays nonzero nearby. The residual may have zero derivative there. The written result requires the real logarithm of −1, even though its coefficient is zero."] }]
+    findings := ["counterexample: With a=−π/2, b=e=0 and c=d=1 at x=0, the sine stays nonzero nearby. The residual may have zero derivative there. The written result requires the real logarithm of −1, even though its coefficient is zero."] },
+  { id := "integration.rubi_4_5_2_1_r12",
+    proofs := [(.complex, ``OSR.Lp54Cx7.rubi4521r12_complex)],
+    findings := ["complex: proved with the complex reciprocal functions of the registry (csc z = 1/sin z) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp54Cx7.rubi4521r12_complex)."] },
+  { id := "integration.rubi_4_5_2_1_r11",
+    proofs := [(.complex, ``OSR.Lp54Cx8.rubi4521r11_complex)],
+    findings := ["complex: proved with the complex reciprocal functions of the registry (csc z = 1/sin z) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp54Cx8.rubi4521r11_complex)."] }]
 
 /-- Findings that only record that a domain is still open. -/
 def stale : Domain → String → Bool
@@ -477,7 +485,8 @@ def stale : Domain → String → Bool
     f == "complex: not proved; the counterexample of the other domain was not established over ℂ." ||
     f == "complex: not proved; the proof uses the real interpretation and was not carried to ℂ." ||
     f == "complex: unproved; no complex verification is claimed." ||
-    f == "domain: proved over ℝ only; the complex domain is unproved."
+    f == "domain: proved over ℝ only; the complex domain is unproved." ||
+    (f.startsWith "complex: not proved; " && (f.splitOn "no complex proof is given yet").length > 1)
   | .real, f => f == "domain: proved over ℂ only; the real domain is unproved."
   | _, _ => false
 

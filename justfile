@@ -772,6 +772,8 @@ check:
 	lake env leanchecker OSR.Handoff.ReauthInv
 	lake env leanchecker OSR.Handoff.ReauthClosedForm
 	lake env leanchecker OSR.IntegrationCorrected
+	lake env leanchecker OSR.Handoff.Lp54Cx7
+	lake env leanchecker OSR.Handoff.Lp54Cx8
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

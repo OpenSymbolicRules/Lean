@@ -174,3 +174,14 @@ by a closed form; and two rules of the RUBI 4.17.3.0 release (7.3.7 #20, #22) wh
 has a sign error. Each keeps the pattern, legacy identifier and conditions of its parent, has its own
 identifier, derived provenance and a `corrected:` finding naming the parent, and is proved over ℝ
 (4.7.9 #79 over ℂ as well). The parents stay with their counterexamples.
+
+## Complex reciprocal functions
+
+The registry interprets `transc1#sec`, `transc1#csc`, `transc1#sech` and `transc1#csch` over ℂ as in
+the CMP (`OSR.FnC`: `sec z = 1/cos z`, `csc z = 1/sin z`, `sech z = 1/cosh z`, `csch z = 1/sinh z`,
+defined where the denominator does not vanish), with formally checked obligations. Before, these
+symbols had no complex interpretation, so an integrand containing one was nowhere defined over ℂ
+and the rule was reported unsupported there. The symbolic derivative (`SymDeriv.Calc.complex`) now
+differentiates them, and also `cot` and `tanh`, over ℂ. 123 Integration rules thereby get a reviewed
+complex mapping; their complex status is now unproved unless a proof or counterexample exists, and
+the complex proofs of 4.5.2.1 #11 and #12 are added (`OSR/Handoff/Lp54Cx7.lean`, `Lp54Cx8.lean`).

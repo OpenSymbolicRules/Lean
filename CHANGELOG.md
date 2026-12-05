@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Findings no longer say that `sec`, `csc`, `sech` and `csch` have no complex
+  interpretation; the 8 rules whose only obstacle was one of these symbols are
+  now exported as unproved over ℂ, not unsupported. A test guards that a
+  domain is exported as unsupported only when the registry cannot interpret
+  the rule there.
 - Strengthened variants of 6.1.12 #35, #36, #43, #44, #67 and #68 now carry
   the descriptive findings of their source rules (independence of `m`, `n`,
   `p`), as v1 faithfulness requires.
@@ -18,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Interpret `transc1#sec`, `transc1#csc`, `transc1#sech` and `transc1#csch` over
+  ℂ as in the CMP (`OSR.FnC`, with obligations), differentiate them and `cot`,
+  `tanh` over ℂ (`SymDeriv.Calc.complex`), and prove 4.5.2.1 #11 and #12 over
+  ℂ; 123 Integration rules get a reviewed complex mapping.
 - Add 14 corrected variants (Specification V1-R-005g,
   OSR/IntegrationCorrected): restated residuals for 7.1.4 #15, 7.2.4 #3, #4,
   #6, #19 and 5.1.4 #3, #4, #7, #8, #29, #30; a closed form for 4.7.9 #79; sign

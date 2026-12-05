@@ -7274,7 +7274,7 @@ def catalogPart7 : List CEntry := [
     counterexamples := [(.real, ``rubi476r6_counterexample_real)],
     findings := [
       "counterexample: at d = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi476r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[p, 1]; GtQ[m, 0]",
@@ -7283,7 +7283,7 @@ def catalogPart7 : List CEntry := [
     counterexamples := [(.real, ``rubi476r8_counterexample_real)],
     findings := [
       "counterexample: at d = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi476r8_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -7308,7 +7308,7 @@ def catalogPart7 : List CEntry := [
     counterexamples := [(.real, ``rubi479r22_counterexample_real)],
     findings := [
       "counterexample: at b = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi479r22_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -7317,7 +7317,7 @@ def catalogPart7 : List CEntry := [
     counterexamples := [(.real, ``rubi479r32_counterexample_real)],
     findings := [
       "counterexample: at b = 1, e = 1, f = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi479r32_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -7326,7 +7326,7 @@ def catalogPart7 : List CEntry := [
     counterexamples := [(.real, ``rubi479r85_counterexample_real)],
     findings := [
       "counterexample: at c = 1, m = 3, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi479r85_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[a, c], Multiply[-1, d]], 0]; EqQ[m, Add[n, 2]]",
       optionalFinding "b., m., a., n., c. and d."] },
@@ -8108,7 +8108,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi676r18_counterexample_real)],
     findings := [
       "counterexample: at d = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi676r18_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -8117,7 +8117,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi676r19_counterexample_real)],
     findings := [
       "counterexample: at c = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi676r19_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -8134,7 +8134,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi676r20_counterexample_real)],
     findings := [
       "counterexample: at d = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi676r20_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -8143,7 +8143,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi676r21_counterexample_real)],
     findings := [
       "counterexample: at c = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi676r21_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -8152,7 +8152,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi676r6_counterexample_real)],
     findings := [
       "counterexample: at d = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi676r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[p, 1]; GtQ[m, 0]",
@@ -8161,7 +8161,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi676r7_counterexample_real)],
     findings := [
       "counterexample: at a = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi676r7_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[p, 1]; GtQ[m, 0]",
@@ -8170,7 +8170,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi676r8_counterexample_real)],
     findings := [
       "counterexample: at d = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi676r8_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -8179,7 +8179,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi676r9_counterexample_real)],
     findings := [
       "counterexample: at a = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi676r9_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -8286,7 +8286,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi679r19_counterexample_real)],
     findings := [
       "counterexample: at b = 1, c = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi679r19_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -8303,7 +8303,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi679r20_counterexample_real)],
     findings := [
       "counterexample: at b = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi679r20_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -8345,7 +8345,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi679r27_counterexample_real)],
     findings := [
       "counterexample: at a = 1, e = 1, f = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi679r27_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -8354,7 +8354,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi679r28_counterexample_real)],
     findings := [
       "counterexample: at a = 1, c = 1, f = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi679r28_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -8380,7 +8380,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi679r31_counterexample_real)],
     findings := [
       "counterexample: at b = 1, c = 1, f = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi679r31_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -8389,7 +8389,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi679r32_counterexample_real)],
     findings := [
       "counterexample: at b = 1, e = 1, f = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi679r32_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -8398,7 +8398,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi679r33_counterexample_real)],
     findings := [
       "counterexample: at b = 1, c = 1, f = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi679r33_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csch and transc1#sech have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) and transc1#sech (sech z = 1/cosh z) are interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -8407,7 +8407,7 @@ def catalogPart8 : List CEntry := [
     counterexamples := [(.real, ``rubi679r34_counterexample_real)],
     findings := [
       "counterexample: at b = 1, c = 1, f = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi679r34_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csch and transc1#sech have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) and transc1#sech (sech z = 1/cosh z) are interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -9321,7 +9321,7 @@ def catalogPart9 : List CEntry := [
     counterexamples := [(.real, ``rubi476r18_counterexample_real)],
     findings := [
       "counterexample: at c = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi476r18_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -9330,7 +9330,7 @@ def catalogPart9 : List CEntry := [
     counterexamples := [(.real, ``rubi476r19_counterexample_real)],
     findings := [
       "counterexample: at c = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi476r19_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -9339,7 +9339,7 @@ def catalogPart9 : List CEntry := [
     counterexamples := [(.real, ``rubi476r20_counterexample_real)],
     findings := [
       "counterexample: at c = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi476r20_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -9348,7 +9348,7 @@ def catalogPart9 : List CEntry := [
     counterexamples := [(.real, ``rubi476r21_counterexample_real)],
     findings := [
       "counterexample: at c = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi476r21_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -9357,7 +9357,7 @@ def catalogPart9 : List CEntry := [
     counterexamples := [(.real, ``rubi476r7_counterexample_real)],
     findings := [
       "counterexample: at a = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi476r7_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[p, 1]; GtQ[m, 0]",
@@ -9366,7 +9366,7 @@ def catalogPart9 : List CEntry := [
     counterexamples := [(.real, ``rubi476r9_counterexample_real)],
     findings := [
       "counterexample: at a = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi476r9_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -9393,7 +9393,7 @@ def catalogPart9 : List CEntry := [
     counterexamples := [(.real, ``rubi479r21_counterexample_real)],
     findings := [
       "counterexample: at b = 1, c = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi479r21_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -9420,7 +9420,7 @@ def catalogPart9 : List CEntry := [
     counterexamples := [(.real, ``rubi479r31_counterexample_real)],
     findings := [
       "counterexample: at b = 1, c = 1, f = 1, m = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi479r31_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -9833,7 +9833,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi479r72_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]",
@@ -9842,7 +9842,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi479r73_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[Add[a, b], 0]; NeQ[Add[a, c], 0]",
@@ -9851,7 +9851,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi479r74_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]",
@@ -9860,7 +9860,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi479r75_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[Add[a, b], 0]; NeQ[Add[a, c], 0]",
@@ -9869,7 +9869,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi479r17_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -9878,7 +9878,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi479r18_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -9887,7 +9887,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi479r19_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IGtQ[n, 0]",
@@ -9896,7 +9896,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi479r20_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IGtQ[n, 0]",
@@ -9912,7 +9912,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi679r16_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -9921,7 +9921,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi679r17_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0]; IGtQ[n, 0]",
@@ -9930,7 +9930,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi679r18_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IGtQ[n, 0]",
@@ -9939,7 +9939,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi476r10_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[Multiply[p, Power[2, -1]], 0]",
@@ -9948,7 +9948,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi476r11_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[Multiply[p, Power[2, -1]], 0]",
@@ -9957,7 +9957,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi476r12_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[Multiply[p, Power[2, -1]], 0]",
@@ -9966,7 +9966,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi476r13_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[Multiply[p, Power[2, -1]], 0]",
@@ -9984,7 +9984,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi676r10_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[Multiply[p, Power[2, -1]], 0]",
@@ -9993,7 +9993,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi676r11_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[Multiply[p, Power[2, -1]], 0]",
@@ -10002,7 +10002,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi676r12_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[Multiply[p, Power[2, -1]], 0]",
@@ -10011,7 +10011,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi676r13_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[Multiply[p, Power[2, -1]], 0]",
@@ -10171,7 +10171,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi679r86_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[b, 2], Multiply[-1, Power[d, 2]]], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
       optionalFinding "a., b. and d."] },
@@ -10179,7 +10179,7 @@ def catalogPart10 : List CEntry := [
     proofs := [(.real, ``rubi679r87_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[b, 2], Multiply[-1, Power[d, 2]]], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
       optionalFinding "a., b. and d."] },
@@ -10219,7 +10219,7 @@ def catalogPart10 : List CEntry := [
     counterexamples := [(.real, ``rubi479r94_counterexample_real)],
     findings := [
       "counterexample: at a = 0, b = d = 1, c = π and the other metavariables 0 the conditions hold and the integrand is defined near x = 0, but the result contains csc((b c - a d)/d) = csc(π), which is not defined (Lean theorem rubi479r94_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[b, 2], Multiply[-1, Power[d, 2]]], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
       optionalFinding "a., b. and d."] },
@@ -10227,7 +10227,7 @@ def catalogPart10 : List CEntry := [
     counterexamples := [(.real, ``rubi479r95_counterexample_real)],
     findings := [
       "counterexample: at a = 0, b = d = 1, c = π and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result contains csc((b c - a d)/b) = csc(π), which is not defined (Lean theorem rubi479r95_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[b, 2], Multiply[-1, Power[d, 2]]], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
       optionalFinding "a., b. and d."] },
@@ -10272,7 +10272,7 @@ def catalogPart10 : List CEntry := [
     unproved := [.complex],
     findings := [
       "domain: the fragment interprets F^(c (a + b x)) for integer exponents only, so an integrand defined on a neighbourhood forces b c = 0 (OSR.IntegrationRec155.int_valued_const); the proof covers the case where this power is constant, the only one the fragment can state.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[Power[e, 2], Power[n, 2]], Multiply[Power[b, 2], Power[c, 2], Power[Log[F], 2]]], 0]; LtQ[n, -1]",
@@ -10282,7 +10282,7 @@ def catalogPart10 : List CEntry := [
     unproved := [.complex],
     findings := [
       "domain: the fragment interprets F^(c (a + b x)) for integer exponents only, so an integrand defined on a neighbourhood forces b c = 0 (OSR.IntegrationRec155.int_valued_const); the proof covers the case where this power is constant, the only one the fragment can state.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[Power[e, 2], Power[n, 2]], Multiply[Power[b, 2], Power[c, 2], Power[Log[F], 2]]], 0]; LtQ[n, -1]",
@@ -10292,7 +10292,7 @@ def catalogPart10 : List CEntry := [
     unproved := [.complex],
     findings := [
       "domain: the fragment interprets F^(c (a + b x)) for integer exponents only, so an integrand defined on a neighbourhood forces b c = 0 (OSR.IntegrationRec155.int_valued_const); the proof covers the case where this power is constant, the only one the fragment can state.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[Power[b, 2], Power[c, 2], Power[Log[F], 2]], Multiply[Power[e, 2], Power[Add[n, Multiply[-1, 2]], 2]]], 0]; GtQ[n, 1]; NeQ[n, 2]",
@@ -10302,7 +10302,7 @@ def catalogPart10 : List CEntry := [
     unproved := [.complex],
     findings := [
       "domain: the fragment interprets F^(c (a + b x)) for integer exponents only, so an integrand defined on a neighbourhood forces b c = 0 (OSR.IntegrationRec155.int_valued_const); the proof covers the case where this power is constant, the only one the fragment can state.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[Power[b, 2], Power[c, 2], Power[Log[F], 2]], Multiply[Power[e, 2], Power[Add[n, Multiply[-1, 2]], 2]]], 0]; GtQ[n, 1]; NeQ[n, 2]",
@@ -10412,7 +10412,7 @@ def catalogPart11 : List CEntry := [
     proofs := [(.real, ``rubi679r75_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[Add[a, b], 0]; NeQ[Add[a, c], 0]",
@@ -10580,7 +10580,7 @@ def catalogPart11 : List CEntry := [
     proofs := [(.real, ``rubi679r76_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#coth and transc1#csch have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#coth has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]",
@@ -12009,7 +12009,7 @@ def catalogPart13 : List CEntry := [
     counterexamples := [(.real, ``rubi459r11_counterexample_real)],
     findings := [
       "counterexample: at n = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi459r11_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[n]",
@@ -12240,7 +12240,7 @@ def catalogPart13 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r23_counterexample_real)],
     findings := [
       "counterexample: at b = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r23_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]; NeQ[m, -1]",
       optionalFinding "d., e., f., m. and b."] },
@@ -12263,7 +12263,7 @@ def catalogPart13 : List CEntry := [
     counterexamples := [(.real, ``rubi459r1_counterexample_real)],
     findings := [
       "counterexample: at p = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi459r1_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n2, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]",
@@ -12281,7 +12281,7 @@ def catalogPart13 : List CEntry := [
     counterexamples := [(.real, ``rubi4101r14_counterexample_real)],
     findings := [
       "counterexample: at n = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4101r14_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       condFinding "EqQ[Add[m, Multiply[-1, n], 2], 0]; NeQ[m, -1]",
       optionalFinding "a., e., f., m., b. and n."] },
   { rule := rubi4112r11, ruleDecl := ``rubi4112r11, proofs := [], unproved := [.complex],
@@ -12549,7 +12549,7 @@ def catalogPart13 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r25_counterexample_real)],
     findings := [
       "counterexample: at a = 1/2, m = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r25_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]; IGtQ[m, 1]",
@@ -13492,7 +13492,7 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r20_counterexample_real)],
     findings := [
       "counterexample: at m = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r20_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Power[b, 2]], 0]",
       optionalFinding "d., e., f., m., b. and n."] },
@@ -13536,7 +13536,7 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4510r8_counterexample_real)],
     findings := [
       "counterexample: at b = -3, e = -1, n = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4510r8_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "LtQ[n, -1]",
@@ -13545,7 +13545,7 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r7_counterexample_real)],
     findings := [
       "counterexample: at A = 1, b = -3, e = -1/2, m = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r7_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]",
@@ -13554,7 +13554,7 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r14_counterexample_real)],
     findings := [
       "counterexample: at B = 1, a = 3, e = 3, m = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r14_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -13563,7 +13563,7 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r33_counterexample_real)],
     findings := [
       "counterexample: at B = 1, a = 3, e = 3, m = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r33_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -13572,14 +13572,14 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r3_counterexample_real)],
     findings := [
       "counterexample: at a = 4, e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r3_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "e., f. and b."] },
   { rule := rubi4512r19, ruleDecl := ``rubi4512r19, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4512r19_counterexample_real)],
     findings := [
       "counterexample: at d = -1, f = -2, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r19_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[n, Multiply[-1, Power[2, -1]]]; IntegerQ[Multiply[2, n]]",
@@ -13588,7 +13588,7 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r49_counterexample_real)],
     findings := [
       "counterexample: at b = 1, e = -1, m = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r49_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]",
@@ -13597,7 +13597,7 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r65_counterexample_real)],
     findings := [
       "counterexample: at b = 1, e = 1, n = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r65_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[n, 3]",
@@ -13606,14 +13606,14 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r7_counterexample_real)],
     findings := [
       "counterexample: at e = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r7_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "b., e., f., m., A., B. and C."] },
   { rule := rubi4521r5, ruleDecl := ``rubi4521r5, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4521r5_counterexample_real)],
     findings := [
       "counterexample: at c = -2, f = -1/2, n = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4521r5_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[n, Multiply[-1, Power[2, -1]]]",
@@ -13622,7 +13622,7 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi457r6_counterexample_real)],
     findings := [
       "counterexample: at b = 1/2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi457r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[a, b], 0]",
       optionalFinding "b., e. and f."] },
@@ -13630,20 +13630,20 @@ def catalogPart14 : List CEntry := [
     counterexamples := [(.real, ``rubi4522r4_counterexample_real)],
     findings := [
       "counterexample: at e = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4522r4_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[m, Multiply[-1, Power[2, -1]]]",
       optionalFinding "e., f., b., m. and d."] },
   { rule := rubi4511r4, ruleDecl := ``rubi4511r4, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4511r4_counterexample_real)],
     findings := [
       "counterexample: at c = -1/2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4511r4_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       optionalFinding "c. and d."] },
   { rule := rubi4542r3, ruleDecl := ``rubi4542r3, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4542r3_counterexample_real)],
     findings := [
       "counterexample: at d = 1/2, e = 1/2, n = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r3_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "LtQ[n, -1]",
@@ -13667,7 +13667,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r10_counterexample_real)],
     findings := [
       "counterexample: at a = -2, f = -1/2, m = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r10_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "LtQ[m, -1]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -13676,7 +13676,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r27_counterexample_real)],
     findings := [
       "counterexample: at a = 1, f = 1/2, m = -3, n = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r27_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]; GtQ[n, 0]",
@@ -13747,7 +13747,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4514r3_counterexample_real)],
     findings := [
       "counterexample: at c = 1, m = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4514r3_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "GtQ[m, 1]",
@@ -13756,7 +13756,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4514r12_counterexample_real)],
     findings := [
       "counterexample: at b = 1/2, c = -1/2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4514r12_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., c., d. and b."] },
@@ -13764,7 +13764,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi459r12_counterexample_real)],
     findings := [
       "counterexample: at d = -1, n = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi459r12_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[n]",
@@ -13773,7 +13773,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4510r9_counterexample_real)],
     findings := [
       "counterexample: at b = 3, e = -2, m = 2, n = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4510r9_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "LtQ[n, -1]; GtQ[m, 1]",
@@ -13782,7 +13782,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r8_counterexample_real)],
     findings := [
       "counterexample: at B = 1, a = 3, e = 3, m = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r8_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -13791,7 +13791,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r26_counterexample_real)],
     findings := [
       "counterexample: at B = 2, a = 1/2, b = 1/2, e = -3, n = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r26_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[n, 1]",
@@ -13800,7 +13800,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r34_counterexample_real)],
     findings := [
       "counterexample: at B = 1, a = -3, e = 1, m = -2, n = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r34_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]; GtQ[n, 1]",
@@ -13809,7 +13809,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r43_counterexample_real)],
     findings := [
       "counterexample: at A = -1, b = 1, e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r43_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "d., e., f., B. and b."] },
@@ -13817,14 +13817,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r4_counterexample_real)],
     findings := [
       "counterexample: at b = -2, e = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r4_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "e., f. and b."] },
   { rule := rubi4512r23, ruleDecl := ``rubi4512r23, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4512r23_counterexample_real)],
     findings := [
       "counterexample: at d = -2, e = -1/2, m = 1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r23_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n], 0]; GtQ[m, Multiply[1, Power[2, -1]]]; IntegerQ[Multiply[2, m]]",
       optionalFinding "b., e., f. and d."] },
@@ -13832,7 +13832,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r50_counterexample_real)],
     findings := [
       "counterexample: at b = -3, e = 4, m = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r50_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -13841,7 +13841,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r1_counterexample_real)],
     findings := [
       "counterexample: at e = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r1_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[A, Power[b, 2]], Multiply[-1, a, b, B], Multiply[Power[a, 2], C]], 0]",
       optionalFinding "b., e., f., m., A., B. and C."] },
@@ -13849,14 +13849,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r8_counterexample_real)],
     findings := [
       "counterexample: at e = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r8_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "b., e., f., A., B. and C."] },
   { rule := rubi4522r39, ruleDecl := ``rubi4522r39, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4522r39_counterexample_real)],
     findings := [
       "counterexample: at a = 1, d = 1/2, f = -1, n = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4522r39_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]; IntegerQ[n]",
@@ -13865,7 +13865,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4511r17_counterexample_real)],
     findings := [
       "counterexample: at b = -2, c = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4511r17_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "b., c. and d."] },
@@ -13873,7 +13873,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r4_counterexample_real)],
     findings := [
       "counterexample: at d = 3, e = 2, n = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r4_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "LtQ[n, -1]",
@@ -13882,7 +13882,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r28_counterexample_real)],
     findings := [
       "counterexample: at a = 3, e = 2, m = -3, n = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r28_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]; GtQ[n, 0]",
@@ -13934,7 +13934,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4102r25_counterexample_real)],
     findings := [
       "counterexample: with every metavariable 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4102r25_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       optionalFinding "b., e. and f."] },
   { rule := rubi439r10, ruleDecl := ``rubi439r10, proofs := [], unproved := [.complex],
@@ -13950,7 +13950,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi459r6_counterexample_real)],
     findings := [
       "counterexample: at e = 1, p = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi459r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n2, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]",
@@ -13959,7 +13959,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4510r7_counterexample_real)],
     findings := [
       "counterexample: at e = 1, m = 3, n = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4510r7_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "GtQ[n, 1]; NeQ[n, 2]; GtQ[m, 1]",
@@ -13968,7 +13968,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r22_counterexample_real)],
     findings := [
       "counterexample: at A = 2, a = 1, b = 1, d = 1/2, e = -1/2, m = 2, n = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r22_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, Multiply[1, Power[2, -1]]]; LtQ[n, -1]",
@@ -13977,7 +13977,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r32_counterexample_real)],
     findings := [
       "counterexample: at B = 1, a = -3, e = 1, m = -2, n = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r32_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]; LtQ[0, n, 1]",
@@ -13986,7 +13986,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r41_counterexample_real)],
     findings := [
       "counterexample: at B = 1, a = 2, e = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r41_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "d., e., f., B. and b."] },
@@ -13994,14 +13994,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r2_counterexample_real)],
     findings := [
       "counterexample: at e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r2_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "b., e., f., d. and n."] },
   { rule := rubi4512r53, ruleDecl := ``rubi4512r53, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4512r53_counterexample_real)],
     findings := [
       "counterexample: at b = -3, e = 4, m = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r53_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -14010,7 +14010,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r62_counterexample_real)],
     findings := [
       "counterexample: at a = -3, f = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r62_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "d., e., f. and b."] },
@@ -14018,7 +14018,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4521r4_counterexample_real)],
     findings := [
       "counterexample: at e = 3, n = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4521r4_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[n, Multiply[1, Power[2, -1]]]",
@@ -14027,7 +14027,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r2_counterexample_real)],
     findings := [
       "counterexample: at a = -1/2, e = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r2_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[A, Power[b, 2]], Multiply[Power[a, 2], C]], 0]",
       optionalFinding "a., b., e., f., m., c., d., n., A. and C."] },
@@ -14035,7 +14035,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r9_counterexample_real)],
     findings := [
       "counterexample: at a = -3, e = 2, m = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r9_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "LtQ[m, -1]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -14044,7 +14044,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r20_counterexample_real)],
     findings := [
       "counterexample: at a = -2, f = -1/2, m = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r20_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -14053,7 +14053,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4103r1_counterexample_real)],
     findings := [
       "counterexample: at f = -1/2, m = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4103r1_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and transc1#sec have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) and transc1#sec (sec z = 1/cos z) are interpreted over ℂ as in the CMP; no complex proof is given yet.",
       condFinding "EqQ[Add[m, n, Multiply[-1, 2]], 0]; NeQ[n, 1]",
       optionalFinding "a., e., f. and b."] },
   { rule := rubi4131r34, ruleDecl := ``rubi4131r34, proofs := [], unproved := [.complex],
@@ -14093,7 +14093,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r5_counterexample_real)],
     findings := [
       "counterexample: at d = 2, m = -2, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r5_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Power[b, 2]], 0]; EqQ[Add[Multiply[m, Power[2, -1]], n], 0]; GtQ[n, 0]",
@@ -14102,7 +14102,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r22_counterexample_real)],
     findings := [
       "counterexample: at a = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r22_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]",
       optionalFinding "b., e. and f."] },
   { rule := rubi439r2, ruleDecl := ``rubi439r2, proofs := [], unproved := [.complex],
@@ -14118,7 +14118,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi459r2_counterexample_real)],
     findings := [
       "counterexample: at d = -3, p = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi459r2_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n2, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]",
@@ -14127,7 +14127,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4510r5_counterexample_real)],
     findings := [
       "counterexample: at e = 4, m = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4510r5_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "GtQ[m, 0]",
@@ -14136,7 +14136,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r3_counterexample_real)],
     findings := [
       "counterexample: at B = -3, a = -1/2, e = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r3_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]",
       optionalFinding "e., f., B. and b."] },
@@ -14144,7 +14144,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r27_counterexample_real)],
     findings := [
       "counterexample: at B = 1/2, a = -3, b = -3, d = -2, e = 1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r27_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[n, 0]",
@@ -14153,7 +14153,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r36_counterexample_real)],
     findings := [
       "counterexample: at A = 1, b = 1, e = 1/2, m = 1, n = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r36_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[0, m, 1]; GtQ[n, 0]",
@@ -14162,7 +14162,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r45_counterexample_real)],
     findings := [
       "counterexample: at A = 2, e = 1, f = 3, m = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined at x = 1 (Lean theorem rubi4531r45_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegersQ[m, n, p]",
@@ -14171,14 +14171,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r6_counterexample_real)],
     findings := [
       "counterexample: at e = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f. and b."] },
   { rule := rubi4512r68, ruleDecl := ``rubi4512r68, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4512r68_counterexample_real)],
     findings := [
       "counterexample: at b = 1, f = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 2, but the result is not defined at x = 2 (Lean theorem rubi4512r68_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "b., e., f. and d."] },
@@ -14186,7 +14186,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r75_counterexample_real)],
     findings := [
       "counterexample: at a = 4, e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r75_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f. and b."] },
@@ -14194,7 +14194,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r2_counterexample_real)],
     findings := [
       "counterexample: at e = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r2_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[A, Power[b, 2]], Multiply[Power[a, 2], C]], 0]",
       optionalFinding "b., e., f., m., A. and C."] },
@@ -14202,14 +14202,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r9_counterexample_real)],
     findings := [
       "counterexample: at e = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r9_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "b., e., f., A. and C."] },
   { rule := rubi4541r16, ruleDecl := ``rubi4541r16, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4541r16_counterexample_real)],
     findings := [
       "counterexample: at a = 3, e = 4, m = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r16_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IGtQ[Multiply[2, m], 0]",
@@ -14218,7 +14218,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4521r17_counterexample_real)],
     findings := [
       "counterexample: at b = -3, c = -1/2, e = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4521r17_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
       optionalFinding "d., e., f. and b."] },
@@ -14226,7 +14226,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4521r24_counterexample_real)],
     findings := [
       "counterexample: at a = 1, d = -3, e = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4521r24_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]",
       optionalFinding "b., e., f. and d."] },
@@ -14234,7 +14234,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4522r20_counterexample_real)],
     findings := [
       "counterexample: at b = 3, c = -1/2, f = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1/2, but the result is not defined at x = 1/2 (Lean theorem rubi4522r20_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]",
       optionalFinding "e., f., b. and d."] },
@@ -14242,7 +14242,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4522r40_counterexample_real)],
     findings := [
       "counterexample: at b = -2, c = -1/2, e = -3, m = 3, n = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4522r40_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[m, n, p], 0]; IntegerQ[m]",
@@ -14251,7 +14251,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r31_counterexample_real)],
     findings := [
       "counterexample: at a = 1, f = -1/2, n = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r31_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[n, 0]",
@@ -14287,14 +14287,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4102r15_counterexample_real)],
     findings := [
       "counterexample: at a = 1/2, m = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4102r15_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       condFinding "EqQ[Add[m, n, 1], 0]",
       optionalFinding "a., e., f., m., b. and n."] },
   { rule := rubi416r50, ruleDecl := ``rubi416r50, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi416r50_counterexample_real)],
     findings := [
       "counterexample: at m = 1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined at x = 1 (Lean theorem rubi416r50_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[Add[m, n], 0]; IntegerQ[n]",
@@ -14321,7 +14321,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi459r5_counterexample_real)],
     findings := [
       "counterexample: at e = 1, p = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi459r5_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n2, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]",
@@ -14330,7 +14330,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4510r6_counterexample_real)],
     findings := [
       "counterexample: at e = 3, n = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4510r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "GtQ[n, 1]; NeQ[n, 2]",
@@ -14339,14 +14339,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r4_counterexample_real)],
     findings := [
       "counterexample: at B = 3, a = -1/2, b = -1/2, e = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r4_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[Multiply[a, B, m], Multiply[A, b, Add[m, 1]]], 0]",
       optionalFinding "e., f., b. and B."] },
   { rule := rubi4531r12, ruleDecl := ``rubi4531r12, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4531r12_counterexample_real)],
     findings := [
       "counterexample: at B = 1, a = 2, f = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r12_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f., b. and B."] },
@@ -14354,14 +14354,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r1_counterexample_real)],
     findings := [
       "counterexample: at e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r1_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "b., e., f., d. and n."] },
   { rule := rubi4512r7, ruleDecl := ``rubi4512r7, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4512r7_counterexample_real)],
     findings := [
       "counterexample: at e = 4, m = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r7_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, Multiply[1, Power[2, -1]]]; IntegerQ[Multiply[2, m]]",
@@ -14370,7 +14370,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r45_counterexample_real)],
     findings := [
       "counterexample: at a = 4, e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined at x = 1 (Lean theorem rubi4512r45_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f. and b."] },
@@ -14378,7 +14378,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r52_counterexample_real)],
     findings := [
       "counterexample: at a = -3, e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r52_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f. and b."] },
@@ -14386,21 +14386,21 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r3_counterexample_real)],
     findings := [
       "counterexample: at e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r3_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       condFinding "EqQ[Add[Multiply[C, m], Multiply[A, Add[m, 1]]], 0]",
       optionalFinding "b., e., f., m. and C."] },
   { rule := rubi4541r10, ruleDecl := ``rubi4541r10, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4541r10_counterexample_real)],
     findings := [
       "counterexample: at a = -2, e = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r10_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "A., B., e., f., C. and b."] },
   { rule := rubi4521r28, ruleDecl := ``rubi4521r28, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4521r28_counterexample_real)],
     findings := [
       "counterexample: at a = 1, d = -3, e = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4521r28_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "b., e., f. and d."] },
@@ -14408,14 +14408,14 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4522r1_counterexample_real)],
     findings := [
       "counterexample: at c = -1/2, f = -1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4522r1_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n, 1], 0]; NeQ[Add[Multiply[2, m], 1], 0]",
       optionalFinding "e., f., b., d. and n."] },
   { rule := rubi4542r1, ruleDecl := ``rubi4542r1, proofs := [], unproved := [.complex],
     counterexamples := [(.real, ``rubi4542r1_counterexample_real)],
     findings := [
       "counterexample: at A = -1, d = 1, f = -1/2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r1_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[A, Power[b, 2]], Multiply[-1, a, b, B], Multiply[Power[a, 2], C]], 0]",
       optionalFinding "a., b., e., f., m., c., d., n., A., B. and C."] },
@@ -14423,7 +14423,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r19_counterexample_real)],
     findings := [
       "counterexample: at a = -3, e = 2, m = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r19_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -14432,7 +14432,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r32_counterexample_real)],
     findings := [
       "counterexample: at a = 1/2, f = 1/2, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r32_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[n, 0]",
@@ -14485,7 +14485,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi4123r35_counterexample_real)],
     findings := [
       "counterexample: at a = 3, f = 1, m = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined at x = 1 (Lean theorem rubi4123r35_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IntegerQ[m]",
@@ -14494,7 +14494,7 @@ def catalogPart15 : List CEntry := [
     counterexamples := [(.real, ``rubi416r51_counterexample_real)],
     findings := [
       "counterexample: at e = 1/2, m = 3, n = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined at x = 1 (Lean theorem rubi416r51_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[Add[m, n], 0]; IntegerQ[n]",
@@ -14649,7 +14649,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4521r13_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "b., e., f. and d."] },
@@ -14657,7 +14657,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4521r19_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "d., e., f. and b."] },
@@ -15282,7 +15282,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4531r10_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[A, 2], Multiply[-1, Power[B, 2]]], 0]",
       optionalFinding "e., f., B. and b."] },
@@ -15290,7 +15290,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4512r51_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f. and b."] },
@@ -15298,7 +15298,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4541r18_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "A., B., e., f., C. and b."] },
@@ -15306,7 +15306,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4541r19_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "A., C., e., f. and b."] },
@@ -15314,7 +15314,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4521r12_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Multiply[b, c], Multiply[a, d]], 0]",
       optionalFinding "b., e., f. and d."] },
@@ -15322,7 +15322,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4511r7_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       optionalFinding "b., c. and d."] },
   { rule := rubi4311r12x, ruleDecl := ``rubi4311r12x,
@@ -15341,7 +15341,7 @@ def catalogPart16 : List CEntry := [
     proofs := [(.real, ``rubi4521r11_real)],
     unproved := [.complex],
     findings := [
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]",
       optionalFinding "b., e., f. and d."] }
@@ -15560,7 +15560,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r15_counterexample_real)],
     findings := [
       "counterexample: at A = -1/2, b = -2, e = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r15_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; Not[LtQ[m, -1]]",
       optionalFinding "e., f., b. and B."] },
@@ -15568,7 +15568,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r29_counterexample_real)],
     findings := [
       "counterexample: at B = -2, a = 1, d = -1/2, e = -1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r29_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LeQ[n, -1]",
@@ -15577,7 +15577,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r5_counterexample_real)],
     findings := [
       "counterexample: at C = 2, b = 1/2, e = 2, m = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r5_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[C, m], Multiply[A, Add[m, 1]]], 0]; LeQ[m, -1]",
@@ -15586,7 +15586,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4511r17x_counterexample_real)],
     findings := [
       "counterexample: with every metavariable 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4511r17x_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IntegerQ[n]; GeQ[Add[m, Multiply[-1, n]], 0]; NeQ[p, 1]",
@@ -15595,7 +15595,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r6_counterexample_real)],
     findings := [
       "counterexample: at e = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Not[LtQ[n, -1]]",
       optionalFinding "d., e., f., n., b., A. and C."] },
@@ -15603,7 +15603,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r21_counterexample_real)],
     findings := [
       "counterexample: at b = 3, e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r21_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, -1]]",
       optionalFinding "e., f., b., A., B. and C."] },
@@ -15611,7 +15611,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r34_counterexample_real)],
     findings := [
       "counterexample: at b = 1, d = 1/2, f = 2, n = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r34_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LeQ[n, -1]",
@@ -15677,7 +15677,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi6511r17_counterexample_real)],
     findings := [
       "counterexample: with every metavariable 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi6511r17_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IntegerQ[n]; GeQ[Add[m, Multiply[-1, n]], 0]; NeQ[p, 1]",
@@ -15727,7 +15727,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r30_counterexample_real)],
     findings := [
       "counterexample: at B = -1, a = 4, d = 4, e = 3, m = 4, n = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r30_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 1]; LeQ[n, -1]",
@@ -15736,7 +15736,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r26_counterexample_real)],
     findings := [
       "counterexample: at d = 1, e = 4, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r26_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n, 1], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]",
       optionalFinding "b., e., f. and d."] },
@@ -15744,7 +15744,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r14_counterexample_real)],
     findings := [
       "counterexample: at e = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r14_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]",
       optionalFinding "b., e., f., m., A., B. and C."] },
@@ -15752,7 +15752,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4511r18_counterexample_real)],
     findings := [
       "counterexample: at b = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4511r18_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IntegerQ[n]; GeQ[Add[m, Multiply[-1, n]], 0]; NeQ[p, 1]",
@@ -15761,7 +15761,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r11_counterexample_real)],
     findings := [
       "counterexample: at e = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r11_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Not[LtQ[m, -1]]",
       optionalFinding "e., f., b., A., B. and C."] },
@@ -15769,7 +15769,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r22_counterexample_real)],
     findings := [
       "counterexample: at b = -2, e = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r22_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, -1]]",
       optionalFinding "e., f., b., A. and C."] },
@@ -15819,7 +15819,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi6511r18_counterexample_real)],
     findings := [
       "counterexample: at b = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi6511r18_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IntegerQ[n]; GeQ[Add[m, Multiply[-1, n]], 0]; NeQ[p, 1]",
@@ -15854,7 +15854,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r6_counterexample_real)],
     findings := [
       "counterexample: at A = -3, a = -1/2, b = 1/2, e = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Multiply[a, B, m], Multiply[A, b, Add[m, 1]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]",
       optionalFinding "e., f., b. and B."] },
@@ -15862,7 +15862,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r5_counterexample_real)],
     findings := [
       "counterexample: at e = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r5_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Not[LtQ[n, -1]]",
       optionalFinding "d., e., f., n., b., A., B. and C."] },
@@ -15870,7 +15870,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r18_counterexample_real)],
     findings := [
       "counterexample: at f = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r18_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]; Not[LtQ[n, Multiply[-1, Power[2, -1]]]]; NeQ[Add[m, n, 1], 0]",
       optionalFinding "b., e., f., d., A. and C."] },
@@ -15878,7 +15878,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r33_counterexample_real)],
     findings := [
       "counterexample: at b = 1/2, d = -2, e = -1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r33_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LeQ[n, -1]",
@@ -15962,7 +15962,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r37_counterexample_real)],
     findings := [
       "counterexample: at A = 3, b = -1, d = 4, e = -3, m = 1, n = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r37_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[0, m, 1]; LeQ[n, -1]",
@@ -15971,7 +15971,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r54_counterexample_real)],
     findings := [
       "counterexample: at a = -3, e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r54_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, -1]]",
       optionalFinding "e., f. and b."] },
@@ -15979,7 +15979,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r15_counterexample_real)],
     findings := [
       "counterexample: at e = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r15_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]",
       optionalFinding "b., e., f., m., A. and C."] },
@@ -15987,7 +15987,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r12_counterexample_real)],
     findings := [
       "counterexample: at e = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r12_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Not[LtQ[m, -1]]",
       optionalFinding "e., f., b., A. and C."] },
@@ -15995,7 +15995,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r23_counterexample_real)],
     findings := [
       "counterexample: at b = -2, d = 1/2, e = -3, m = 1, n = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r23_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]; LeQ[n, -1]",
@@ -16012,7 +16012,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4311r19_counterexample_real)],
     findings := [
       "counterexample: at q = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4311r19_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IntegerQ[n]; GeQ[m, n]; EqQ[q, 1]",
@@ -16065,7 +16065,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r1_counterexample_real)],
     findings := [
       "counterexample: at B = -2, a = 1, d = -1/2, e = -1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r1_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; LeQ[n, -1]",
@@ -16074,7 +16074,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r23_counterexample_real)],
     findings := [
       "counterexample: at B = 1, a = 1, b = -1, e = -1/2, m = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r23_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, Multiply[1, Power[2, -1]]]; Not[LtQ[n, -1]]",
@@ -16083,7 +16083,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r39_counterexample_real)],
     findings := [
       "counterexample: at A = 1, b = 1, d = 3, f = 4, n = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r39_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LeQ[n, -1]",
@@ -16092,7 +16092,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r17_counterexample_real)],
     findings := [
       "counterexample: at C = -1/2, e = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r17_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]; Not[LtQ[n, Multiply[-1, Power[2, -1]]]]; NeQ[Add[m, n, 1], 0]",
       optionalFinding "b., e., f., d., A., B. and C."] },
@@ -16100,7 +16100,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r24_counterexample_real)],
     findings := [
       "counterexample: at b = 1, d = 1, e = 1/2, m = 1, n = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r24_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]; LeQ[n, -1]",
@@ -16149,7 +16149,7 @@ def catalogPart17 : List CEntry := [
     counterexamples := [(.real, ``rubi4311r20_counterexample_real)],
     findings := [
       "counterexample: at b = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4311r20_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n, q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IntegerQ[n]; GeQ[m, n]; EqQ[q, 1]",
@@ -16250,7 +16250,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r1_counterexample_real)],
     findings := [
       "counterexample: with every metavariable 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r1_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Or[IntegerQ[Multiply[2, m]], NeQ[Add[Power[a, 2], Power[b, 2]], 0]]",
       optionalFinding "d., e., f., m. and b."] },
@@ -16294,7 +16294,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r15_counterexample_real)],
     findings := [
       "counterexample: at B = 4, d = -3, e = -1/2, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r15_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]; Or[LtQ[n, Multiply[-1, Power[2, -1]]], EqQ[Add[m, n, 1], 0]]",
@@ -16454,7 +16454,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r16_counterexample_real)],
     findings := [
       "counterexample: at d = 1, f = -1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r16_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]; Or[LtQ[n, Multiply[-1, Power[2, -1]]], EqQ[Add[m, n, 1], 0]]",
@@ -16514,7 +16514,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r80_counterexample_real)],
     findings := [
       "counterexample: at b = 1, e = 1, m = 4, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r80_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[0, m, 2]; LtQ[0, n, 3]; NeQ[Add[m, n, Multiply[-1, 1]], 0]; Or[IntegerQ[m], IntegersQ[Multiply[2, m], Multiply[2, n]]]",
@@ -16609,7 +16609,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r59_counterexample_real)],
     findings := [
       "counterexample: at b = -1/2, e = 1, m = -2, n = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r59_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]; Or[IGtQ[n, 3], And[IntegersQ[Add[n, Multiply[1, Power[2, -1]]], Multiply[2, m]], GtQ[n, 2]]]",
@@ -16618,7 +16618,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r26_counterexample_real)],
     findings := [
       "counterexample: at a = 4, e = 1/2, m = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r26_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]; Not[LeQ[n, -1]]",
@@ -16741,7 +16741,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r81_counterexample_real)],
     findings := [
       "counterexample: at a = 1/2, f = -1, n = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r81_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[-1, m, 2]; LtQ[1, n, 3]; NeQ[Add[m, n, Multiply[-1, 1]], 0]; Or[IntegerQ[n], IntegersQ[Multiply[2, m], Multiply[2, n]]]",
@@ -16801,7 +16801,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r2_counterexample_real)],
     findings := [
       "counterexample: at A = -1, b = 1, e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r2_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; Not[LeQ[n, -1]]",
@@ -16810,7 +16810,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4541r6_counterexample_real)],
     findings := [
       "counterexample: at A = -1/2, e = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4541r6_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[C, m], Multiply[A, Add[m, 1]]], 0]; Not[LeQ[m, -1]]",
       optionalFinding "b., e., f., m. and C."] },
@@ -16887,7 +16887,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4531r18_counterexample_real)],
     findings := [
       "counterexample: at B = 1/2, a = -3, b = -3, d = -2, e = 1, n = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4531r18_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n, 1], 0]; Not[LeQ[m, -1]]",
       optionalFinding "b., e., f., d. and B."] },
@@ -16895,7 +16895,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r55_counterexample_real)],
     findings := [
       "counterexample: at b = -1/2, d = -1, e = -1, m = 4, n = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4512r55_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 2]; Or[And[IntegerQ[m], LtQ[n, -1]], And[IntegersQ[Add[m, Multiply[1, Power[2, -1]]], Multiply[2, n]], LeQ[n, -1]]]",
@@ -16904,7 +16904,7 @@ def catalogPart18 : List CEntry := [
     counterexamples := [(.real, ``rubi4542r25_counterexample_real)],
     findings := [
       "counterexample: at b = 2, e = 1/2, m = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4542r25_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]; Not[LeQ[n, -1]]",
@@ -17179,7 +17179,7 @@ def catalogPart19 : List CEntry := [
     counterexamples := [(.real, ``rubi4521r10_counterexample_real)],
     findings := [
       "counterexample: at f = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4521r10_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "b., e., f., m., d. and n."] },
@@ -17187,7 +17187,7 @@ def catalogPart19 : List CEntry := [
     counterexamples := [(.real, ``rubi4522r12_counterexample_real)],
     findings := [
       "counterexample: at f = -1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4522r12_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f., b., m. and d."] },
@@ -17238,7 +17238,7 @@ def catalogPart19 : List CEntry := [
     counterexamples := [(.real, ``rubi478r37_counterexample_real)],
     findings := [
       "counterexample: at c = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi478r37_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Or[NeQ[c, 1], NeQ[n, 1]]",
       optionalFinding "d., a., b., c., n. and p."] },
@@ -17246,7 +17246,7 @@ def catalogPart19 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r2_counterexample_real)],
     findings := [
       "counterexample: with every metavariable 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi4312r2_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Power[b, 2]], 0]; IntegerQ[Multiply[m, Power[2, -1]]]",
@@ -17609,7 +17609,7 @@ def catalogPart19 : List CEntry := [
     counterexamples := [(.real, ``rubi4513r3_counterexample_real)],
     findings := [
       "counterexample: at a = -2, e = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4513r3_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IntegerQ[Multiply[Add[p, Multiply[-1, 1]], Power[2, -1]]]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -17701,7 +17701,7 @@ def catalogPart19 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r24_counterexample_real)],
     findings := [
       "counterexample: at a = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r24_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]",
       optionalFinding "e., f. and b."] },
@@ -17760,7 +17760,7 @@ def catalogPart19 : List CEntry := [
     counterexamples := [(.real, ``rubi678r46_counterexample_real)],
     findings := [
       "counterexample: at b = -1/2, c = 3, d = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi678r46_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Or[NeQ[c, 1], NeQ[n, 1]]",
       optionalFinding "e., m., d., a., b., c., n. and p."] },
@@ -18153,7 +18153,7 @@ def catalogPart20 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r21_counterexample_real)],
     findings := [
       "counterexample: at b = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r21_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Power[b, 2]], 0]; IntegerQ[Multiply[m, Power[2, -1]]]",
@@ -18538,7 +18538,7 @@ def catalogPart20 : List CEntry := [
     counterexamples := [(.real, ``rubi4511r8_counterexample_real)],
     findings := [
       "counterexample: at c = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4511r8_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "b., c. and d."] },
@@ -18631,7 +18631,7 @@ def catalogPart20 : List CEntry := [
     counterexamples := [(.real, ``rubi478r43_counterexample_real)],
     findings := [
       "counterexample: at c = 1, p = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi478r43_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Or[NeQ[c, 1], NeQ[n, 1]]",
       optionalFinding "e., m., d., a., b., c., n. and p."] },
@@ -18647,7 +18647,7 @@ def catalogPart20 : List CEntry := [
     counterexamples := [(.real, ``rubi4312r10_counterexample_real)],
     findings := [
       "counterexample: with every metavariable 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4312r10_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sec and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Power[b, 2]], 0]",
       optionalFinding "d., e., f. and b."] },
@@ -18689,7 +18689,7 @@ def catalogPart20 : List CEntry := [
     counterexamples := [(.real, ``rubi678r40_counterexample_real)],
     findings := [
       "counterexample: at a = -1, c = 2, d = -1/2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi678r40_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csch (csch z = 1/sinh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Or[NeQ[c, 1], NeQ[n, 1]]",
       optionalFinding "d., a., b., c., n. and p."] },
@@ -19046,7 +19046,7 @@ def catalogPart21 : List CEntry := [
     counterexamples := [(.real, ``rubi4514r7_counterexample_real)],
     findings := [
       "counterexample: at a = -1, c = 1/2, m = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi4514r7_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -19055,7 +19055,7 @@ def catalogPart21 : List CEntry := [
     counterexamples := [(.real, ``rubi4512r20_counterexample_real)],
     findings := [
       "counterexample: at e = -3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi4512r20_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and arith1#root have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; arith1#root has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "b., e., f. and d."] },
@@ -19063,7 +19063,7 @@ def catalogPart21 : List CEntry := [
     counterexamples := [(.real, ``rubi4522r15_counterexample_real)],
     findings := [
       "counterexample: at f = 4, g = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4522r15_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "g., e., f., p., b. and d."] },
@@ -19071,7 +19071,7 @@ def catalogPart21 : List CEntry := [
     counterexamples := [(.real, ``rubi4522r38_counterexample_real)],
     findings := [
       "counterexample: at a = 1, b = 1, c = -1, e = 1, g = 2, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4522r38_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[EqQ[p, 1], IntegerQ[Add[m, Multiply[-1, 1, Power[2, -1]]]]]",
       optionalFinding "g., e., f., p., b. and d."] },
@@ -19079,7 +19079,7 @@ def catalogPart21 : List CEntry := [
     counterexamples := [(.real, ``rubi4103r2_counterexample_real)],
     findings := [
       "counterexample: at e = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorem rubi4103r2_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc and transc1#sec have no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) and transc1#sec (sec z = 1/cos z) are interpreted over ℂ as in the CMP; no complex proof is given yet.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IntegersQ[m, n, Multiply[Add[m, n], Power[2, -1]]]",
@@ -19156,7 +19156,7 @@ def catalogPart21 : List CEntry := [
     counterexamples := [(.real, ``rubi478r38_counterexample_real)],
     findings := [
       "counterexample: at a = -1, c = 2, d = -1/2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi478r38_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#csc (csc z = 1/sin z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Or[NeQ[c, 1], NeQ[n, 1]]",
       optionalFinding "d., a., b., c., n. and p."] },
@@ -19207,7 +19207,7 @@ def catalogPart21 : List CEntry := [
     counterexamples := [(.real, ``rubi678r39_counterexample_real)],
     findings := [
       "counterexample: at c = 1 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi678r39_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.",
-      "complex: not proved; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.",
+      "complex: not proved; transc1#sech (sech z = 1/cosh z) is interpreted over ℂ as in the CMP; no complex proof is given yet.",
       recFinding,
       condFinding "Or[NeQ[c, 1], NeQ[n, 1]]",
       optionalFinding "d., a., b., c., n. and p."] },
@@ -19341,7 +19341,7 @@ def catalogPart21 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_1_r4, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       optionalFinding "c. and d."] },
   { rule := rubi4111r2Nondeg, ruleDecl := ``rubi4111r2Nondeg,
     proofs := [(.real, ``rubi4111r2Nondeg_real), (.complex, ``rubi4111r2Nondeg_complex)],
@@ -20790,7 +20790,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_7_r6, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[a, b], 0]",
       optionalFinding "b., e. and f."] },
@@ -20799,7 +20799,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions a ≠ 0 and b ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_1_r17, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "b., c. and d."] },
@@ -20808,7 +20808,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r45, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f. and b."] },
@@ -20817,7 +20817,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r1, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "b., e., f., d. and n."] },
   { rule := rubi4341r1Nondeg, ruleDecl := ``rubi4341r1Nondeg,
@@ -20877,7 +20877,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r3, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "e., f. and b."] },
   { rule := rubi4512r4Nondeg, ruleDecl := ``rubi4512r4Nondeg,
@@ -20885,7 +20885,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r4, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "e., f. and b."] },
   { rule := rubi4510r5Nondeg, ruleDecl := ``rubi4510r5Nondeg,
@@ -20893,7 +20893,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_10_r5, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "GtQ[m, 0]",
@@ -20939,7 +20939,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r7, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "b., e., f., m., A., B. and C."] },
   { rule := rubi4512r2Nondeg, ruleDecl := ``rubi4512r2Nondeg,
@@ -20947,7 +20947,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r2, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "b., e., f., d. and n."] },
   { rule := rubi419r1Nondeg, ruleDecl := ``rubi419r1Nondeg,
@@ -20987,7 +20987,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition 4^p*c^p ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_9_r1, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n2, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]",
@@ -20997,7 +20997,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition 4^p*c^p ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_9_r2, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n2, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]",
@@ -21013,7 +21013,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r10, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "A., B., e., f., C. and b."] },
   { rule := rubi4531r3Nondeg, ruleDecl := ``rubi4531r3Nondeg,
@@ -21021,7 +21021,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r3, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]",
       optionalFinding "e., f., B. and b."] },
@@ -21030,7 +21030,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r52, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f. and b."] },
@@ -21079,7 +21079,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition 4^n*c^n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_9_r11, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[n]",
@@ -21089,7 +21089,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition 4^n*c^n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_9_r12, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[n]",
@@ -21147,7 +21147,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition 4^p*c^p ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_9_r5, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n2, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]",
@@ -21157,7 +21157,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition 4^p*c^p ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_9_r6, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n2, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]",
@@ -21212,7 +21212,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r1, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Multiply[A, Power[b, 2]], Multiply[-1, a, b, B], Multiply[Power[a, 2], C]], 0]",
       optionalFinding "b., e., f., m., A., B. and C."] },
@@ -21264,7 +21264,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_9_r21, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -21274,7 +21274,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_9_r22, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -21284,7 +21284,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r19, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -21294,7 +21294,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r20, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -21346,7 +21346,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_9_r13, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -21356,7 +21356,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_9_r14, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -21366,7 +21366,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r11, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -21376,7 +21376,7 @@ def catalogPart23 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r12, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]",
@@ -21476,7 +21476,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_9_r31, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -21486,7 +21486,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_9_r32, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sec has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -21530,7 +21530,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r27, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -21540,7 +21540,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r28, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -21568,7 +21568,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r31, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -21578,7 +21578,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r32, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -21588,7 +21588,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r33, which stays refuted.",
-      "domain: proved over ℝ only; transc1#sech has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -21598,7 +21598,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_6_7_9_r34, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csch has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; IGtQ[n, 0]; IGtQ[p, 0]",
@@ -21681,7 +21681,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_2_1_r17, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]",
       optionalFinding "d., e., f. and b."] },
@@ -21718,7 +21718,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition 2*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r8, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "b., e., f., A., B. and C."] },
   { rule := rubi4541r9Nondeg, ruleDecl := ``rubi4541r9Nondeg,
@@ -21726,7 +21726,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition 2*f ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r9, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "b., e., f., A. and C."] },
   { rule := rubi678r47Nondeg, ruleDecl := ``rubi678r47Nondeg,
@@ -21800,7 +21800,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r2, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Multiply[A, Power[b, 2]], Multiply[Power[a, 2], C]], 0]",
       optionalFinding "b., e., f., m., A. and C."] },
@@ -21809,7 +21809,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r2, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Multiply[A, Power[b, 2]], Multiply[Power[a, 2], C]], 0]",
       optionalFinding "a., b., e., f., m., c., d., n., A. and C."] },
@@ -21818,7 +21818,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b^2 ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r1, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Multiply[A, Power[b, 2]], Multiply[-1, a, b, B], Multiply[Power[a, 2], C]], 0]",
       optionalFinding "a., b., e., f., m., c., d., n., A., B. and C."] },
@@ -21863,7 +21863,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r12, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "e., f., b. and B."] },
@@ -21872,7 +21872,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions a ≠ 0 and a*d ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r43, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
       optionalFinding "d., e., f., B. and b."] },
@@ -22211,7 +22211,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions f*(m + 1) ≠ 0 and b*(m + 1) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r14, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]",
       optionalFinding "b., e., f., m., A., B. and C."] },
@@ -22220,7 +22220,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions f*(m + 1) ≠ 0 and b*(m + 1) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r15, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]",
       optionalFinding "b., e., f., m., A. and C."] },
@@ -22229,7 +22229,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r50, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -22239,7 +22239,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r14, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -22249,7 +22249,7 @@ def catalogPart24 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r15, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; Not[LtQ[m, -1]]",
       optionalFinding "e., f., b. and B."] }
@@ -22273,7 +22273,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r8, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -22283,7 +22283,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r6, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Multiply[C, m], Multiply[A, Add[m, 1]]], 0]; Not[LeQ[m, -1]]",
       optionalFinding "b., e., f., m. and C."] },
@@ -22292,7 +22292,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r10, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "LtQ[m, -1]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -22302,7 +22302,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r11, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "Not[LtQ[m, -1]]",
       optionalFinding "e., f., b., A., B. and C."] },
@@ -22311,7 +22311,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r12, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "Not[LtQ[m, -1]]",
       optionalFinding "e., f., b., A. and C."] },
@@ -22320,7 +22320,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b^2*f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r19, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -22330,7 +22330,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b^2*f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r20, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -22340,7 +22340,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 3) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r21, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, -1]]",
       optionalFinding "e., f., b., A., B. and C."] },
@@ -22349,7 +22349,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 3) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r22, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, -1]]",
       optionalFinding "e., f., b., A. and C."] },
@@ -22358,7 +22358,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r9, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "LtQ[m, -1]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]",
@@ -22368,7 +22368,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r2, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; Not[LeQ[n, -1]]",
@@ -22378,7 +22378,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(n + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r5, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "Not[LtQ[n, -1]]",
       optionalFinding "d., e., f., n., b., A., B. and C."] },
@@ -22387,7 +22387,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(n + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r6, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "Not[LtQ[n, -1]]",
       optionalFinding "d., e., f., n., b., A. and C."] },
@@ -22614,7 +22614,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions f*n ≠ 0 and b*d*n ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r15, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]; Or[LtQ[n, Multiply[-1, Power[2, -1]]], EqQ[Add[m, n, 1], 0]]",
@@ -22624,7 +22624,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions b*d*n ≠ 0 and f*n ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r16, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]; Or[LtQ[n, Multiply[-1, Power[2, -1]]], EqQ[Add[m, n, 1], 0]]",
@@ -22634,7 +22634,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions f*(m + 1) ≠ 0 and b*d*(m + 1) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r26, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n, 1], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]",
       optionalFinding "b., e., f. and d."] },
@@ -22643,7 +22643,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*d*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_6_r19, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -22653,7 +22653,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*d*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_6_r21, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -22663,7 +22663,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_7_6_r9, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[m, 0]; NeQ[n, -1]",
@@ -22710,7 +22710,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r27, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[n, 0]",
@@ -22720,7 +22720,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r4, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[Multiply[a, B, m], Multiply[A, b, Add[m, 1]]], 0]",
       optionalFinding "e., f., b. and B."] },
   { rule := rubi4531r6Nondeg, ruleDecl := ``rubi4531r6Nondeg,
@@ -22728,7 +22728,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r6, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Multiply[a, B, m], Multiply[A, b, Add[m, 1]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]",
       optionalFinding "e., f., b. and B."] },
@@ -22785,7 +22785,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r49, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]",
@@ -22795,7 +22795,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition d*f*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r29, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LeQ[n, -1]",
@@ -22805,7 +22805,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r7, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]",
@@ -22815,7 +22815,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*m ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_1_r3, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       condFinding "EqQ[Add[Multiply[C, m], Multiply[A, Add[m, 1]]], 0]",
       optionalFinding "b., e., f., m. and C."] },
   { rule := rubi4542r25Nondeg, ruleDecl := ``rubi4542r25Nondeg,
@@ -22823,7 +22823,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r25, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]; Not[LeQ[n, -1]]",
@@ -22833,7 +22833,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition f*(m + n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r26, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[m, 0]; Not[LeQ[n, -1]]",
@@ -22908,7 +22908,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition a*f*(2*m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_2_2_r1, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       condFinding "EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n, 1], 0]; NeQ[Add[Multiply[2, m], 1], 0]",
       optionalFinding "e., f., b., d. and n."] },
   { rule := rubi4542r17Nondeg, ruleDecl := ``rubi4542r17Nondeg,
@@ -22916,7 +22916,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions f*(m + n + 1) ≠ 0 and b*(m + n + 1) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r17, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]; Not[LtQ[n, Multiply[-1, Power[2, -1]]]]; NeQ[Add[m, n, 1], 0]",
       optionalFinding "b., e., f., d., A., B. and C."] },
@@ -22925,7 +22925,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the conditions b*(m + n + 1) ≠ 0 and f*(m + n + 1) ≠ 0 (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_4_2_r18, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, Multiply[-1, Power[2, -1]]]]; Not[LtQ[n, Multiply[-1, Power[2, -1]]]]; NeQ[Add[m, n, 1], 0]",
       optionalFinding "b., e., f., d., A. and C."] },
@@ -22990,7 +22990,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition d*m*(m + -1*1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_4_r3, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "GtQ[m, 1]",
@@ -23080,7 +23080,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r53, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
@@ -23090,7 +23090,7 @@ def catalogPart25 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b*f*(m + 2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_1_2_r54, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       condFinding "NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[LtQ[m, -1]]",
       optionalFinding "e., f. and b."] }
@@ -23114,7 +23114,7 @@ def catalogPart26 : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: the condition b^2*f*(m + 1)*(a^2 + -1*b^2) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_5_3_1_r33, which stays refuted.",
-      "domain: proved over ℝ only; transc1#csc has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.",
+      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "NeQ[Add[Multiply[A, b], Multiply[-1, a, B]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; LtQ[m, -1]",
