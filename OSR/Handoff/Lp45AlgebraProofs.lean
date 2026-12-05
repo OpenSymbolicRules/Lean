@@ -325,6 +325,8 @@ private theorem r1224c95Nondeg_proof (I : Interp K) : AntiderivRecHolds I "x" r1
         ring
 theorem r1224c95Nondeg_real : r1224c95Nondeg.Holds .real := r1224c95Nondeg_proof _
 #print axioms r1224c95Nondeg_real
+theorem r1224c95Nondeg_complex : r1224c95Nondeg.Holds .complex := r1224c95Nondeg_proof _
+#print axioms r1224c95Nondeg_complex
 
 private theorem r1128c112Nondeg_proof   : AntiderivRecHolds Interp.real "x" r1128c112Nondeg.conditions r1128c112Nondeg.body r1128c112Nondeg.result r1128c112Nondeg.integrals := by
   intro env guards t source

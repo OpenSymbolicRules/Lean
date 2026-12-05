@@ -185,3 +185,25 @@ and the rule was reported unsupported there. The symbolic derivative (`SymDeriv.
 differentiates them, and also `cot` and `tanh`, over ℂ. 123 Integration rules thereby get a reviewed
 complex mapping; their complex status is now unproved unless a proof or counterexample exists, and
 the complex proofs of 4.5.2.1 #11 and #12 are added (`OSR/Handoff/Lp54Cx7.lean`, `Lp54Cx8.lean`).
+
+## Complex square root
+
+The registry interprets `arith1#root` with index 2 over ℂ as the principal square root
+(`OSR.FnC.sqrt z = z ^ (1/2) = exp (log z / 2)`, `0 ^ (1/2) = 0`), with obligations
+`power(root(a, 2), 2) = a` (`complex_root_cmp`) and the principal branch (`complex_root_arg`).
+The fragment defines it only off its branch cut, the negative reals (and at 0), where it is
+analytic: a statement says nothing at a point where a radicand is a negative real. The CD gives
+`root(-1, 2) = i`, and `transc1#ln` is defined on its cut, so the mapping is *provisional*.
+With a square root defined on the cut, a rule whose result contains `sqrt(u(x))` would be false
+over ℂ wherever `u(x)` crosses the negative reals; off the cut such rules can be proved.
+`SymDeriv.Calc.complex` differentiates the square root off the cut. 709 Integration rules contain
+`arith1#root`; for 380 of them it was the only symbol without a complex interpretation, and they
+now have a complex mapping (unproved until a proof or counterexample exists). Fifteen of them
+are proved over ℂ: seven generic release proofs (stated for any interpretation) are instantiated
+over ℂ (1.1.2.5 #3, 1.1.2.8 #23, 1.1.3.4 #55, 1.2.2.4 #89, #90, #95, #96), and eight by the
+symbolic derivative (`OSR/Handoff/Lp55Rx6.lean`, `Lp55Rx11.lean`). Most of the other drafts stop
+where a radicand must not vanish at the point: over ℂ this follows from the definedness of the
+square root on a neighbourhood (a non-constant radicand that vanishes takes negative real values
+nearby), an argument the generated proofs do not make yet. In Algebra,
+`sqrt(a^2) ⟶ |a|` is false over ℂ (`sqrtSqAbs_not_complex`), so the reference engine is proved
+sound over ℂ with `complexProfileRules`, which leaves it out.

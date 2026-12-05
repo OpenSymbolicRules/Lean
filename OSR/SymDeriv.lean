@@ -371,20 +371,35 @@ noncomputable def Calc.real : Calc Interp.real where
     case sech => exact Filter.Eventually.of_forall fun _ => trivial
     all_goals exact hz.elim
 
-/-- The derivative facts of the complex interpretation (principal logarithm off the cut; the
-square root has no complex interpretation in the fragment). -/
+/-- The derivative facts of the complex interpretation (principal logarithm and principal
+square root off the cut along the negative reals). -/
 noncomputable def Calc.complex : Calc Interp.complex where
   lnOk z := z ∈ Complex.slitPlane
-  rootOk _ := False
+  rootOk z := z ∈ Complex.slitPlane
   sin z := Complex.hasStrictDerivAt_sin z
   cos z := Complex.hasStrictDerivAt_cos z
   exp z := Complex.hasStrictDerivAt_exp z
   ln _ hz := Complex.hasStrictDerivAt_log hz
-  root _ _ hz _ := hz.elim
+  root z _ hz _ := by
+    have hz0 : z ≠ 0 := Complex.slitPlane_ne_zero hz
+    have hs : FnC.sqrt z ^ 2 = z := Complex.cpow_ofNat_inv_pow z 2
+    have hs0 : FnC.sqrt z ≠ 0 := by
+      intro h0
+      rw [h0] at hs
+      exact hz0 (by simpa using hs.symm)
+    have h := Complex.hasStrictDerivAt_cpow_const (c := (2⁻¹ : ℂ)) hz
+    refine h.congr_deriv ?_
+    rw [Complex.cpow_sub _ _ hz0, Complex.cpow_one]
+    show 2⁻¹ * (FnC.sqrt z / z) = 1 / (2 * FnC.sqrt z)
+    generalize FnC.sqrt z = s at hs hs0 ⊢
+    subst hs
+    first | (field_simp; done) | (field_simp; ring)
   lnOpen z hz := by
     filter_upwards [Complex.isOpen_slitPlane.mem_nhds hz] with w hw
     exact Complex.slitPlane_ne_zero hw
-  rootOpen _ _ hz _ := hz.elim
+  rootOpen z _ hz hn := by
+    filter_upwards [Complex.isOpen_slitPlane.mem_nhds hz] with w hw
+    exact ⟨hn, Or.inl hw⟩
   tanOk z := Complex.cos z ≠ 0
   arctanOk z := z.re ≠ 0 ∨ (-1 < z.im ∧ z.im < 1)
   asinOk _ := False

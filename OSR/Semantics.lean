@@ -148,6 +148,14 @@ theorem complex_sec_cmp (z : ℂ) : FnC.sec z = 1 / Complex.cos z := rfl
 theorem complex_csc_cmp (z : ℂ) : FnC.csc z = 1 / Complex.sin z := rfl
 theorem real_arcsinh_cmp (x : ℝ) : Real.arsinh x = Real.log (x + Real.sqrt (1 + x ^ 2)) := rfl
 theorem real_root_cmp (a : ℝ) (h : 0 ≤ a) : Real.sqrt a ^ 2 = a := Real.sq_sqrt h
+theorem complex_root_cmp (a : ℂ) : FnC.sqrt a ^ 2 = a := Complex.cpow_ofNat_inv_pow a 2
+/-- The complex square root is the principal one, `exp (log z / 2)`, off `z = 0`. -/
+theorem complex_root_arg (a : ℂ) : FnC.sqrt a = Complex.exp (Complex.log a / 2) ∨ a = 0 := by
+  by_cases h : a = 0
+  · exact Or.inr h
+  · left
+    rw [FnC.sqrt, Complex.cpow_def_of_ne_zero h]
+    congr 1
 theorem real_abs_cmp (a : ℝ) : 0 ≤ |a| := abs_nonneg a
 
 /-! ## Entries -/
@@ -562,13 +570,20 @@ def entries : List SymbolEntry := [
         definedness := "-1 < x < 1",
         justification := "Mathlib's real inverse hyperbolic tangent on (-1, 1)." }] },
   { symbol := ⟨"arith1", "root"⟩, arity := 2,
-    fragment := "square root only (second argument 2); no complex interpretation",
+    fragment := "square root only (second argument 2); over ℂ the principal square root off its branch cut",
     interpretations := [
       { domain := .real, leanConst := ``Real.sqrt, assurance := .formallyRelated,
         definedness := "second argument 2 and first argument ≥ 0",
         justification := "root(x, 2) is the nonnegative square root.",
         obligations := [
-          { cmp := "for all a,n | power(root(a,n),n) = a (if the root exists!)", theoremName := ``real_root_cmp, note := "for n = 2 and a ≥ 0" }] }] },
+          { cmp := "for all a,n | power(root(a,n),n) = a (if the root exists!)", theoremName := ``real_root_cmp, note := "for n = 2 and a ≥ 0" }] },
+      { domain := .complex, leanConst := ``OSR.FnC.sqrt, assurance := .provisional,
+        definedness := "second argument 2 and first argument off the negative reals (z ∉ (-∞, 0))",
+        justification := "root(z, 2) is the principal square root exp(log z / 2), which agrees with the real square root for z ≥ 0. The fragment leaves it undefined on its branch cut, the negative reals (the CD defines root(-1, 2) = i there), so statements say nothing at points where a radicand is a negative real; transc1#ln, by contrast, is defined on its cut.",
+        obligations := [
+          { cmp := "for all a,n | power(root(a,n),n) = a (if the root exists!)", theoremName := ``complex_root_cmp, note := "for n = 2" },
+          { cmp := "(principal branch)", theoremName := ``complex_root_arg,
+            note := "not a CMP; root(z, 2) = exp(log z / 2) for z ≠ 0" }] }] },
   { symbol := ⟨"arith1", "abs"⟩, arity := 1,
     fragment := "real absolute value only; no complex interpretation",
     interpretations := [

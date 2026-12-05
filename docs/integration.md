@@ -598,8 +598,8 @@ are described in [Integration: strengthened variants and later proof
 batches](integration-proofs.md).
 
 Integration now exports 4049 rules (968 of them from the RUBI 4.17.3.0
-release): 1761 proved and 2288 refuted over ℝ, none unproved; 711 proved
-(416 certified), 642 refuted and 2696 unproved over ℂ; 520 more RUBI
+release): 1761 proved and 2288 refuted over ℝ, none unproved; 726 proved
+(416 certified), 642 refuted and 2681 unproved over ℂ; 520 more RUBI
 rules are reported as not migrated (see
 [Integration: strengthened variants and later proof batches](integration-proofs.md)).
 
@@ -664,7 +664,8 @@ separate from the exported integer-power catalogue.
   conditions, but almost all of them have another `Int` in their result or
   unregistered heads (`Subst`, `Simp`, `Rt`, …).
 - Further recursive rules are linear in their residual integrals, many
-  with square roots (outside the complex fragment) or
+  with square roots (over ℂ the principal square root, cut along the
+  negative reals) or
   rational exponents (outside the fragment).
 - A rewriter that continues inside residual integrals would let engines apply
   recursive rules: `AntiderivRecHolds` composes, since any antiderivative

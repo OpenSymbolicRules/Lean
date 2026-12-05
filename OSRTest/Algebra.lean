@@ -44,12 +44,13 @@ private def u : Expr := .var "u"
 #guard (Algebra.catalog.filter (·.rule.provenance.method == .authored)).map (·.rule.id) ==
   ["algebra.root.sqrt_sq_nonneg", "algebra.root.sqrt_sq_abs", "algebra.root.sq_sqrt",
     "algebra.root.sqrt_mul"]
--- The square-root rules are proved over ℝ only (arith1#root has no complex interpretation).
+-- The square-root rules are proved over ℝ only: their conditions (relation1#geq) or
+-- arith1#abs have no complex interpretation.
 #guard (Algebra.catalog.filter (·.rule.provenance.method == .authored)).all fun e =>
   e.proofs.map (·.1) == [.real] && e.findings.any (·.startsWith "complex:")
 
 -- `sqrt(a^2) ⟶ a` for `a ≥ 0`: proved over ℝ, not stated over ℂ (no complex
--- interpretation of arith1#root), and conditional, so the engine leaves it alone.
+-- interpretation of relation1#geq), and conditional, so the engine leaves it alone.
 #guard
   match Algebra.catalog.find? (·.rule.id == "algebra.root.sqrt_sq_nonneg") with
   | none => false
@@ -65,6 +66,14 @@ private def u : Expr := .var "u"
   (.pow (.app2 .root t (.int 2)) (.int 2))).trace == []
 #guard (normalize (Algebra.profileRules "default") 8
   (.app2 .root (.app2 .mul t u) (.int 2))).trace == []
+-- `sqrt(t^2) ⟶ |t|` holds over ℝ only (over ℂ sqrt((1+i)^2) = sqrt(2i) is
+-- defined, and arith1#abs has no complex interpretation): the rules
+-- the engine is proved sound with over ℂ leave it out, and nothing else.
+#guard Algebra.profiles.all fun p =>
+  Algebra.complexProfileRules p == (Algebra.profileRules p).filter (·.id != "algebra.root.sqrt_sq_abs")
+#guard (Algebra.complexProfileRules "default").length + 1 == (Algebra.profileRules "default").length
+#guard (normalize (Algebra.complexProfileRules "default") 8
+  (.app2 .root (.pow t (.int 2)) (.int 2))).trace == []
 -- `arith1#abs` is a fragment symbol with a real interpretation.
 #guard Expr.allSymbols.contains ⟨"arith1", "abs"⟩
 

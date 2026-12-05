@@ -319,7 +319,11 @@ not a proof that the Lean function *is* the OpenMath function.
 
 `Trigonometry.normalize_sound_real` and `normalize_sound_complex` instantiate
 the result for every profile: running the engine with Trigonometry rules on a
-defined expression yields a defined expression with the same value.  The
+defined expression yields a defined expression with the same value.
+`Algebra.normalize_sound_real` does the same for every Algebra profile;
+`Algebra.normalize_sound_complex` runs the engine with
+`Algebra.complexProfileRules`, which leaves out `sqrt(a^2) ⟶ |a|`: that rule
+is false over ℂ (`Algebra.sqrtSqAbs_not_complex`).  The
 engine only applies unconditional rules, and it requires each rule to be
 *closed* (`Rule.rhsClosed`: the replacement only uses pattern variables),
 which `#guard` tests check for the catalogue.

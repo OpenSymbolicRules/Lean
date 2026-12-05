@@ -62,6 +62,8 @@ import OSR.Handoff.Lp39BoundsOwner
 import OSR.Handoff.Lp37bReal
 import OSR.Handoff.Lp54Cx7
 import OSR.Handoff.Lp54Cx8
+import OSR.Handoff.Lp55Rx6
+import OSR.Handoff.Lp55Rx11
 
 /-! # Integration evidence of lot lp37
 
@@ -477,7 +479,31 @@ def evidence : List Evidence := [
     findings := ["complex: proved with the complex reciprocal functions of the registry (csc z = 1/sin z) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp54Cx7.rubi4521r12_complex)."] },
   { id := "integration.rubi_4_5_2_1_r11",
     proofs := [(.complex, ``OSR.Lp54Cx8.rubi4521r11_complex)],
-    findings := ["complex: proved with the complex reciprocal functions of the registry (csc z = 1/sin z) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp54Cx8.rubi4521r11_complex)."] }]
+    findings := ["complex: proved with the complex reciprocal functions of the registry (csc z = 1/sin z) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp54Cx8.rubi4521r11_complex)."] },
+  { id := "integration.rubi_4_1_7_r4_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp55Rx6.rubi417r4Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx6.rubi417r4Nondeg_complex)."] },
+  { id := "integration.rubi_1_1_1_7_r12_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp55Rx6.rubi1117r12Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx6.rubi1117r12Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_6_r26_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp55Rx6.rubi1216r26Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx6.rubi1216r26Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_6_r29_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp55Rx6.rubi1216r29Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx6.rubi1216r29Nondeg_complex)."] },
+  { id := "integration.rubi_4_1_2_1_r19_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp55Rx6.rubi4121r19Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx6.rubi4121r19Nondeg_complex)."] },
+  { id := "integration.rubi_4_1_2_3_r14_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp55Rx6.rubi4123r14Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx6.rubi4123r14Nondeg_complex)."] },
+  { id := "integration.rubi_4_1_6_r34_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp55Rx6.rubi416r34Nondeg_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx6.rubi416r34Nondeg_complex)."] },
+  { id := "integration.rubi_4_5_3_1_r10",
+    proofs := [(.complex, ``OSR.Lp55Rx11.rubi4531r10_complex)],
+    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp55Rx11.rubi4531r10_complex)."] }]
 
 /-- Findings that only record that a domain is still open. -/
 def stale : Domain → String → Bool

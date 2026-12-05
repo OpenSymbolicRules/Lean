@@ -173,6 +173,8 @@ private theorem r1125c3Nondeg_proof  (I : Interp K) : AntiderivRecHolds I "x" r1
         ring
 theorem r1125c3Nondeg_real : r1125c3Nondeg.Holds .real := r1125c3Nondeg_proof _
 #print axioms r1125c3Nondeg_real
+theorem r1125c3Nondeg_complex : r1125c3Nondeg.Holds .complex := r1125c3Nondeg_proof _
+#print axioms r1125c3Nondeg_complex
 
 private theorem r1224c90Nondeg_proof  (I : Interp K) : AntiderivRecHolds I "x" r1224c90Nondeg.conditions r1224c90Nondeg.body r1224c90Nondeg.result r1224c90Nondeg.integrals := by
   intro env guards t source
@@ -208,6 +210,8 @@ private theorem r1224c90Nondeg_proof  (I : Interp K) : AntiderivRecHolds I "x" r
         ring
 theorem r1224c90Nondeg_real : r1224c90Nondeg.Holds .real := r1224c90Nondeg_proof _
 #print axioms r1224c90Nondeg_real
+theorem r1224c90Nondeg_complex : r1224c90Nondeg.Holds .complex := r1224c90Nondeg_proof _
+#print axioms r1224c90Nondeg_complex
 
 private theorem r1224c89Nondeg_proof  (I : Interp K) : AntiderivRecHolds I "x" r1224c89Nondeg.conditions r1224c89Nondeg.body r1224c89Nondeg.result r1224c89Nondeg.integrals := by
   intro env guards t source
@@ -243,6 +247,8 @@ private theorem r1224c89Nondeg_proof  (I : Interp K) : AntiderivRecHolds I "x" r
         ring
 theorem r1224c89Nondeg_real : r1224c89Nondeg.Holds .real := r1224c89Nondeg_proof _
 #print axioms r1224c89Nondeg_real
+theorem r1224c89Nondeg_complex : r1224c89Nondeg.Holds .complex := r1224c89Nondeg_proof _
+#print axioms r1224c89Nondeg_complex
 
 private theorem r1224c96Nondeg_proof  (I : Interp K) : AntiderivRecHolds I "x" r1224c96Nondeg.conditions r1224c96Nondeg.body r1224c96Nondeg.result r1224c96Nondeg.integrals := by
   intro env guards t source
@@ -278,6 +284,8 @@ private theorem r1224c96Nondeg_proof  (I : Interp K) : AntiderivRecHolds I "x" r
         ring
 theorem r1224c96Nondeg_real : r1224c96Nondeg.Holds .real := r1224c96Nondeg_proof _
 #print axioms r1224c96Nondeg_real
+theorem r1224c96Nondeg_complex : r1224c96Nondeg.Holds .complex := r1224c96Nondeg_proof _
+#print axioms r1224c96Nondeg_complex
 
 private theorem r1212c46Nondeg_proof [CharZero K] (I : Interp K) : AntiderivRecHolds I "x" r1212c46Nondeg.conditions r1212c46Nondeg.body r1212c46Nondeg.result r1212c46Nondeg.integrals := by
   intro env guards t source
@@ -346,4 +354,6 @@ private theorem r1134c55Nondeg_proof  (I : Interp K) (root_sq : ∀u, I.rootDefi
         linear_combination -sq
 theorem r1134c55Nondeg_real : r1134c55Nondeg.Holds .real := r1134c55Nondeg_proof _ (fun _ hu => Real.sq_sqrt hu.2)
 #print axioms r1134c55Nondeg_real
+theorem r1134c55Nondeg_complex : r1134c55Nondeg.Holds .complex := r1134c55Nondeg_proof _ (fun u _ => by show OSR.FnC.sqrt u ^ 2 = u; exact Complex.cpow_ofNat_inv_pow u 2)
+#print axioms r1134c55Nondeg_complex
 end OSR.Lp44AlgebraProofs

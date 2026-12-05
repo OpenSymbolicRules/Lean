@@ -5,7 +5,7 @@ RUBI 7.3.7 #19 has a real counterexample: with `a = 3`, `b = c = 1` and
 but the result asks for the real logarithm of the negative value `artanh(-1/2)`.
 The Lean theorem checks local definedness and the failure of the result's
 domain condition. The complex case is unproved because the fragment does not
-interpret complex square roots or `arctanh`.
+interpret `arctanh` over ℂ.
 
 RUBI 1.1.1.2 #21, the inverse square-root product integrated to an `arcosh`,
 is proved over ℝ under its original conditions `a+c=0`, `b-d=0` and `a>0`.
@@ -19,9 +19,8 @@ RUBI 5.3.7 #19 has a real counterexample in the current interpretation: for
 integrand is defined near `x = -1`, but the result asks for the real
 logarithm of `arctan(-1)`, which is negative. The compiled theorem
 `OSR.IntegrationCandidate.rubi537r19_counterexample_real` formalizes the
-complete local-definedness statement. Its complex case is unproved: the
-current fragment does not interpret complex square roots, so a proof there
-would not establish the intended identity. The source rule remains unchanged.
+complete local-definedness statement. Its complex case is unproved. The
+source rule remains unchanged.
 
 This page continues [Integration](integration.md): the strengthened variants
 of refuted rules, and the proofs and refutations added batch by batch after

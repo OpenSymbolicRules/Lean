@@ -24,8 +24,10 @@ rule is stated and certified over ℝ only.
 Four square-root rules are authored in OSR rather than migrated, with the real
 principal square root (`arith1#root` with index 2): `sqrt(a^2) ⟶ a` for `a ≥ 0`,
 `sqrt(a^2) ⟶ |a|` (`arith1#abs`), `(sqrt a)^2 ⟶ a` for `a ≥ 0` and
-`sqrt(a b) ⟶ sqrt a sqrt b` for `a, b ≥ 0`. They are stated over ℝ only:
-`arith1#root` and `arith1#abs` have no complex interpretation in the fragment.
+`sqrt(a b) ⟶ sqrt a sqrt b` for `a, b ≥ 0`. They are stated over ℝ only: over ℂ
+their conditions (`relation1#geq`) or `arith1#abs` have no interpretation.
+`arith1#root` is the principal square root over ℂ (off its cut), where `sqrt(a^2) ⟶ |a|` fails;
+the engine is proved sound over ℂ without that rule.
 -/
 
 namespace OSR.Algebra
@@ -529,12 +531,23 @@ theorem sqrtSqAbs_real : sqrtSqAbs.Holds .real := by
   simp only [sqrtSqAbs, Interp.real, Defined, eval, true_and, Int.cast_ofNat, iv2] at hd ⊢
   exact Real.sqrt_sq_eq_abs _
 
-/-- Over ℂ the pattern is never defined (`arith1#root` has no complex interpretation); the
-engine soundness proof needs this vacuous statement, which the catalogue does not record. -/
-theorem sqrtSqAbs_complex : sqrtSqAbs.Holds .complex := by
-  simp only [Rule.Holds, Rule.Sound]
-  intro env _ hd
-  simp [sqrtSqAbs, Interp.complex, Defined] at hd
+/-- `sqrt(a^2) ⟶ |a|` fails over ℂ: at `a = 1 + i`, `sqrt((1+i)^2) = sqrt(2i)` is defined (the
+principal square root, off its cut) while `|1+i|` is not (`arith1#abs` has no complex
+interpretation). -/
+theorem sqrtSqAbs_not_complex : ¬ sqrtSqAbs.Holds .complex := by
+  intro h
+  simp only [Rule.Holds, Rule.Sound] at h
+  have iv2C : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+  have hm : (1 + Complex.I) ^ (2 : ℤ) ∈ Complex.slitPlane := by
+    rw [Complex.mem_slitPlane_iff]
+    right
+    norm_num [zpow_ofNat, sq, Complex.mul_im]
+  have h1 := (h (fun _ => 1 + Complex.I) (by simp [sqrtSqAbs])
+    (by
+      simp [sqrtSqAbs, Interp.complex, Defined, eval, iv2C]
+      left
+      simpa using hm)).1
+  simp [sqrtSqAbs, Interp.complex, Defined] at h1
 
 /-- `Real.sqrt a ^ 2 = a` for `0 ≤ a` (`Real.sq_sqrt`). -/
 theorem sqSqrt_real : sqSqrt.Holds .real := by
@@ -656,19 +669,19 @@ def catalog : List CatalogEntry := [
   { rule := sqrtSq, ruleDecl := ``sqrtSq,
     proofs := [(.real, ``sqrtSq_real)],
     findings := ["authored: not in OSR v0.1 Algebra; added for the real principal square root (Mathlib Real.sqrt_sq). Without the condition the rule is false: sqrt((-1)^2) = 1.",
-      "complex: not stated; arith1#root has no complex interpretation in the fragment."] },
+      "complex: not stated; the condition a ≥ 0 (relation1#geq) has no complex interpretation."] },
   { rule := sqrtSqAbs, ruleDecl := ``sqrtSqAbs,
     proofs := [(.real, ``sqrtSqAbs_real)],
     findings := ["authored: not in OSR v0.1 Algebra; the real principal square root of a square is the absolute value (Mathlib Real.sqrt_sq_eq_abs). The rule is unconditional, so the reference engine applies it.",
-      "complex: not stated; arith1#root and arith1#abs have no complex interpretation in the fragment (the pattern is never defined over ℂ)."] },
+      "complex: not stated; arith1#abs has no complex interpretation. With the principal complex square root the rule fails over ℂ (Lean theorem OSR.Algebra.sqrtSqAbs_not_complex: sqrt((1+i)^2) is defined, |1+i| is not), so the reference engine is proved sound over ℂ without it (OSR.Algebra.complexProfileRules)."] },
   { rule := sqSqrt, ruleDecl := ``sqSqrt,
     proofs := [(.real, ``sqSqrt_real)],
     findings := ["authored: not in OSR v0.1 Algebra (Mathlib Real.sq_sqrt). The condition repeats the definedness of sqrt a over ℝ; it is kept so that engines see the guard.",
-      "complex: not stated; arith1#root has no complex interpretation in the fragment."] },
+      "complex: not stated; the conditions (relation1#geq) have no complex interpretation."] },
   { rule := sqrtMul, ruleDecl := ``sqrtMul,
     proofs := [(.real, ``sqrtMul_real)],
     findings := ["authored: not in OSR v0.1 Algebra (Mathlib Real.sqrt_mul). Without the conditions the rule is false over ℝ: sqrt((-1)(-1)) = 1 while sqrt(-1) is undefined.",
-      "complex: not stated; arith1#root has no complex interpretation in the fragment."] },
+      "complex: not stated; the conditions (relation1#geq) have no complex interpretation."] },
   { rule := distribute, ruleDecl := ``distribute,
     proofs := [(.real, ``distribute_real), (.complex, ``distribute_complex)] },
   { rule := factorLeftAdd, ruleDecl := ``factorLeftAdd,
@@ -700,6 +713,11 @@ def catalog : List CatalogEntry := [
 /-- The rules of a profile, in priority order. -/
 def profileRules (p : String) : List Rule :=
   (catalog.map (·.rule)).filter (p ∈ ·.profiles)
+
+/-- The rules of a profile the engine is proved sound with over ℂ: all but
+`sqrt(a^2) ⟶ |a|`, which holds over ℝ only (`sqrtSqAbs_not_complex`). -/
+def complexProfileRules (p : String) : List Rule :=
+  (profileRules p).filter (·.id != sqrtSqAbs.id)
 
 theorem profileRules_default :
     profileRules "default" = [powPow, powMulPow, powOne, powZero, powNegOne, onePow, lnMul,
@@ -782,8 +800,9 @@ private theorem catalog_closed : ∀ e ∈ catalog, e.rule.rhsClosed = true := b
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 private theorem unconditional_holds (d : Domain) (hd : d ≠ .boolean) :
-    ∀ e ∈ catalog, e.rule.conditions.isEmpty → e.rule.Holds d := by
-  intro e he hc
+    ∀ e ∈ catalog, e.rule.conditions.isEmpty → (d = .real ∨ e.rule.id ≠ sqrtSqAbs.id) →
+      e.rule.Holds d := by
+  intro e he hc hr
   simp only [catalog, List.mem_cons, List.mem_nil_iff, or_false] at he
   rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
@@ -792,7 +811,7 @@ private theorem unconditional_holds (d : Domain) (hd : d ≠ .boolean) :
   all_goals first
     | exact absurd rfl hd
     | exact powOne_real | exact powOne_complex | exact onePow_real | exact onePow_complex
-    | exact sqrtSqAbs_real | exact sqrtSqAbs_complex
+    | exact sqrtSqAbs_real
     | exact distribute_real
     | exact distribute_complex | exact factorLeftAdd_real | exact factorLeftAdd_complex
     | exact factorRightAdd_real | exact factorRightAdd_complex | exact factorLeftSub_real
@@ -800,19 +819,21 @@ private theorem unconditional_holds (d : Domain) (hd : d ≠ .boolean) :
     | exact addZero_real | exact addZero_complex | exact zeroAdd_real | exact zeroAdd_complex
     | exact mulOne_real | exact mulOne_complex | exact oneMul_real | exact oneMul_complex
     | exact mulZero_real | exact mulZero_complex | exact zeroMul_real | exact zeroMul_complex
+    | (exfalso; simp [sqrtSqAbs] at hr; done)
 
 theorem profileRules_sound_real (p : String) : RulesSound Interp.real (profileRules p) := by
   intro r hr hc
   simp only [profileRules, List.mem_filter, List.mem_map] at hr
   obtain ⟨⟨e, he, rfl⟩, _⟩ := hr
-  exact ⟨unconditional_holds .real (by decide) e he hc, catalog_closed e he⟩
+  exact ⟨unconditional_holds .real (by decide) e he hc (Or.inl rfl), catalog_closed e he⟩
 
 theorem profileRules_sound_complex (p : String) :
-    RulesSound Interp.complex (profileRules p) := by
+    RulesSound Interp.complex (complexProfileRules p) := by
   intro r hr hc
-  simp only [profileRules, List.mem_filter, List.mem_map] at hr
-  obtain ⟨⟨e, he, rfl⟩, _⟩ := hr
-  exact ⟨unconditional_holds .complex (by decide) e he hc, catalog_closed e he⟩
+  simp only [complexProfileRules, profileRules, List.mem_filter, List.mem_map] at hr
+  obtain ⟨⟨⟨e, he, rfl⟩, _⟩, hid⟩ := hr
+  exact ⟨unconditional_holds .complex (by decide) e he hc (Or.inr (by simpa using hid)),
+    catalog_closed e he⟩
 
 /-- Running the reference engine with any Algebra profile over ℝ preserves
 definedness and value. -/
@@ -820,10 +841,10 @@ theorem normalize_sound_real (p : String) (fuel : Nat) (env : String → ℝ) (e
     Preserves Interp.real env e (normalize (profileRules p) fuel e).result :=
   normalize_sound _ (profileRules_sound_real p) fuel e
 
-/-- Running the reference engine with any Algebra profile over ℂ preserves
-definedness and value. -/
+/-- Running the reference engine with any Algebra profile over ℂ, without the real-only
+`sqrt(a^2) ⟶ |a|`, preserves definedness and value. -/
 theorem normalize_sound_complex (p : String) (fuel : Nat) (env : String → ℂ) (e : Expr) :
-    Preserves Interp.complex env e (normalize (profileRules p) fuel e).result :=
+    Preserves Interp.complex env e (normalize (complexProfileRules p) fuel e).result :=
   normalize_sound _ (profileRules_sound_complex p) fuel e
 
 end OSR.Algebra

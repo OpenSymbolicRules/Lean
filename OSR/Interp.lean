@@ -63,6 +63,10 @@ noncomputable def csc (z : ℂ) : ℂ := 1 / Complex.sin z
 noncomputable def sech (z : ℂ) : ℂ := 1 / Complex.cosh z
 /-- `transc1#csch` over ℂ: `csch z = 1/sinh z`. -/
 noncomputable def csch (z : ℂ) : ℂ := 1 / Complex.sinh z
+/-- `arith1#root` with index 2 over ℂ: the principal square root
+`z ^ (1/2) = exp (log z / 2)` (`0 ^ (1/2) = 0`); the fragment uses it off its
+branch cut, the negative reals. -/
+noncomputable def sqrt (z : ℂ) : ℂ := z ^ (2⁻¹ : ℂ)
 
 end FnC
 
@@ -98,7 +102,8 @@ structure Interp (α : Type) [Field α] where
   fnDefined : Op1 → α → Prop
   /-- `arith1#root`. -/
   root : α → α → α
-  /-- Where `arith1#root` is defined (the square root of a nonnegative real). -/
+  /-- Where `arith1#root` is defined (index 2: the square root of a nonnegative
+  real, or of a complex number off the negative reals). -/
   rootDefined : α → α → Prop
 
 /-- Real interpretation, using Mathlib's `Real` functions. -/
@@ -166,9 +171,11 @@ noncomputable def Interp.complex : Interp ℂ where
     | .sec => fun z => Complex.cos z ≠ 0
     | .csch => fun z => Complex.sinh z ≠ 0
     | _ => fun _ => False
-  -- `arith1#root` has no complex interpretation (branch choice).
-  root _ _ := 0
-  rootDefined _ _ := False
+  -- `arith1#root` with index 2: the principal square root, defined off its branch
+  -- cut (the negative reals), where it is analytic, and at 0. Unlike `ln`, which is
+  -- defined on its cut, a square root is not defined at a negative real.
+  root z _ := FnC.sqrt z
+  rootDefined z n := intValue? n = some 2 ∧ (z ∈ Complex.slitPlane ∨ z = 0)
 
 variable {α : Type} [Field α]
 

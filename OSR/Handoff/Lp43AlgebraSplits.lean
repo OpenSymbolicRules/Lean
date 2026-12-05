@@ -180,4 +180,6 @@ private theorem r1128c23_proof (I : Interp K) : AntiderivRecHolds I "x" r1128c23
         field_simp [*]
 theorem r1128c23_real : r1128c23.Holds .real := r1128c23_proof _
 #print axioms r1128c23_real
+theorem r1128c23_complex : r1128c23.Holds .complex := r1128c23_proof _
+#print axioms r1128c23_complex
 end OSR.Lp43AlgebraSplits

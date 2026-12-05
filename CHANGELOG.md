@@ -17,12 +17,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the descriptive findings of their source rules (independence of `m`, `n`,
   `p`), as v1 faithfulness requires.
 
+### Changed
+- `Algebra.normalize_sound_complex` and `Algebra.profileRules_sound_complex`
+  now cover `Algebra.complexProfileRules`, the profile rules without
+  `sqrt(a^2) ⟶ |a|`, which is false over ℂ once `arith1#root` has a complex
+  interpretation (`Algebra.sqrtSqAbs_not_complex`).
+- Findings that said `arith1#root` has no complex interpretation, or that the
+  complex square-root mapping is unavailable, now describe the principal
+  square root off its branch cut.
+
 ### Removed
 - Drop the audit-only modules of `OSR/Handoff/` (they restate checked theorems
   and no catalogue entry cites them) and the refutations of the three
   strengthened variants corrected in this release.
 
 ### Added
+- Interpret `arith1#root` (index 2) over ℂ as the principal square root
+  `exp(log z / 2)` (`OSR.FnC.sqrt`), defined off its branch cut, the negative
+  reals, and at 0 (provisional mapping, obligations `complex_root_cmp` and
+  `complex_root_arg`), and differentiate it there (`SymDeriv.Calc.complex`).
+  380 Integration rules whose only symbol without a complex interpretation
+  was `arith1#root` get a complex mapping. 15 of them are proved over ℂ: 7
+  generic release proofs are instantiated over ℂ (1.1.2.5 #3, 1.1.2.8 #23,
+  1.1.3.4 #55, 1.2.2.4 #89, #90, #95, #96) and 8 rules are proved by the
+  symbolic derivative (`OSR/Handoff/Lp55Rx6.lean`, `Lp55Rx11.lean`).
 - Interpret `transc1#sec`, `transc1#csc`, `transc1#sech` and `transc1#csch` over
   ℂ as in the CMP (`OSR.FnC`, with obligations), differentiate them and `cot`,
   `tanh` over ℂ (`SymDeriv.Calc.complex`), and prove 4.5.2.1 #11 and #12 over
