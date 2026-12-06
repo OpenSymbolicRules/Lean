@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+
+- Report three RUBI cells using the unmapped imaginary unit as not migrated. Check bindings in residual integrands and substitution arguments across the Integration catalogue.
 - Findings no longer say that `sec`, `csc`, `sech` and `csch` have no complex
   interpretation; the 8 rules whose only obstacle was one of these symbols are
   now exported as unproved over ℂ, not unsupported. A test guards that a

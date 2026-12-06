@@ -5406,20 +5406,6 @@ def entries7 : List CEntry := [
     findings := [
       "counterexample: with b = 1, c = -1, m = 3, n = 1, p = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r32_counterexample_real).",
       "independence: m, p, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
-  { rule := OSR.Lp53RefR7.r35, ruleDecl := ``OSR.Lp53RefR7.r35,
-    proofs := [],
-    unproved := [.complex],
-    counterexamples := [(.real, ``OSR.Lp53RefR7.r35_counterexample_real)],
-    findings := [
-      "counterexample: with b = -2, c = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r35_counterexample_real).",
-      "independence: ImaginaryI is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
-  { rule := OSR.Lp53RefR7.r36, ruleDecl := ``OSR.Lp53RefR7.r36,
-    proofs := [],
-    unproved := [.complex],
-    counterexamples := [(.real, ``OSR.Lp53RefR7.r36_counterexample_real)],
-    findings := [
-      "counterexample: with b = -1, c = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR7.r36_counterexample_real).",
-      "independence: ImaginaryI is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
   { rule := OSR.Lp49Elementary.r479c53, ruleDecl := ``OSR.Lp49Elementary.r479c53,
     proofs := [(.real, ``OSR.Lp49Elementary.r479c53_real), (.complex, ``OSR.Lp49Elementary.r479c53_complex)],
     findings := [
@@ -5524,7 +5510,7 @@ theorem entries7_wellFormed : ∀ e ∈ entries7,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries7, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries8 : List CEntry := [
   { rule := OSR.Lp51HyperRules.acosLowerPower, ruleDecl := ``OSR.Lp51HyperRules.acosLowerPower,
@@ -6136,13 +6122,6 @@ def entries8 : List CEntry := [
     findings := [
       "counterexample: with c = 1, e = -2, m = -2, p = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR4.r25_counterexample_real).",
       "independence: m, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
-  { rule := OSR.Lp53RefR4.r26, ruleDecl := ``OSR.Lp53RefR4.r26,
-    proofs := [],
-    unproved := [.complex],
-    counterexamples := [(.real, ``OSR.Lp53RefR4.r26_counterexample_real)],
-    findings := [
-      "counterexample: with every metavariable 0 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR4.r26_counterexample_real).",
-      "independence: u, ImaginaryI are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
   { rule := OSR.Lp55Angle.atanLin, ruleDecl := ``OSR.Lp55Angle.atanLin,
     proofs := [],
     unproved := [.complex],
@@ -6294,7 +6273,7 @@ theorem entries8_wellFormed : ∀ e ∈ entries8,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries8, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries9 : List CEntry := [
   { rule := OSR.Lp53RefR7.r123, ruleDecl := ``OSR.Lp53RefR7.r123,
@@ -7534,5 +7513,12 @@ theorem entries_wellFormed : ∀ e ∈ entries,
   · exact entries8_wellFormed e h8
   · exact entries9_wellFormed e h9
   · exact entries10_wellFormed e h10
+
+/-- Pinned release cells held until the calculus fragment can interpret the
+imaginary unit. The historical CRules treated it as a free parameter. -/
+def notMigrated : List (String × String) :=
+  [OSR.Lp53RefR7.r35, OSR.Lp53RefR7.r36, OSR.Lp53RefR4.r26].filterMap fun r =>
+    r.legacyId.map fun id =>
+      (id, "RUBI ImaginaryI denotes the imaginary unit; the calculus fragment has no carrier-specific interpretation for it")
 
 end OSR.IntegrationRelease4173

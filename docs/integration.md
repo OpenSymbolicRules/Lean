@@ -597,11 +597,16 @@ The strengthened variants of refuted rules and the proof batches that follow
 are described in [Integration: strengthened variants and later proof
 batches](integration-proofs.md).
 
-Integration now exports 4088 rules (1007 of them from the RUBI 4.17.3.0
-release): 1795 proved and 2293 refuted over ℝ, none unproved; 744 proved
-(418 certified), 644 refuted and 2700 unproved over ℂ; 520 more RUBI
-rules are reported as not migrated (see
-[Integration: strengthened variants and later proof batches](integration-proofs.md)).
+Integration exports 4,085 entries. Over ℝ, 1,795 have proofs and 2,290 have
+counterexamples. Over ℂ, 744 have proofs (418 certified), 644 have
+counterexamples, 2,583 are unproved and 114 are unsupported.
+
+The report lists 529 v0.1 source identities and three pinned RUBI 4.17.3.0
+cells outside the fragment. Cells 4.7.9 #44–45 and 5.3.6 #5 use the
+imaginary unit in residual integrals. The LP55 transcriptions treated it as a
+free metavariable absent from the input pattern. Their historical witnesses
+refer to those transcriptions. Reinstatement requires a carrier-specific
+interpretation and a new audit of the corrected statements.
 
 A numerical truth check of the remaining candidates (development tool,
 finite differences with linear residual antiderivatives) finds 69 that

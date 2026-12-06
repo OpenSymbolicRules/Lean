@@ -806,7 +806,7 @@ def integrationSet : CalcSet where
   name := "integration"
   title := "Integration"
   catalog := Integration.catalog
-  notMigrated := Integration.notMigrated
+  notMigrated := Integration.notMigrated ++ IntegrationRelease4173.notMigrated
   seeds := intSeeds
   statement := "An antiderivative rule `int(λx. F) ⟶ λx. G` (`calculus1#int`) states that
 wherever `F` is defined near `t`, `G` is defined near `t` and `v ↦ G[x := v]`

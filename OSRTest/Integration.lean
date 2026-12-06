@@ -8,6 +8,13 @@ namespace OSRTest.Integration
 
 open OSR OSR.Calculus OSR.Integration
 
+-- Every variable in a residual integrand or substitution argument must be
+-- supplied by the input pattern. An independence declaration supplies no value.
+#guard Integration.catalog.all fun e =>
+  let bound := e.rule.x :: e.rule.body.varList
+  (e.rule.integrals ++ e.rule.substs).all fun (_, term) =>
+    term.varList.all (bound.contains ·)
+
 -- The arctangent candidate is published as a real counterexample, with no
 -- unsupported claim about the complex domain.
 #guard match Integration.catalog.find? (·.rule.id == "integration.rubi_5_3_7_r19") with
@@ -37,7 +44,10 @@ open OSR OSR.Calculus OSR.Integration
 -- The RUBI 4.17.3.0 release rules: identifiers and legacy identifiers are new, and each
 -- strengthened variant appends conditions to a refuted release rule and proves a domain where
 -- that rule is not proved.
-#guard IntegrationRelease4173.entries.length == 1007
+#guard IntegrationRelease4173.entries.length == 1004
+#guard IntegrationRelease4173.notMigrated.length == 3
+#guard IntegrationRelease4173.notMigrated.all fun (legacy, reason) =>
+  reason.contains "ImaginaryI" && !(Integration.catalog.any (·.rule.legacyId == some legacy))
 #guard IntegrationRelease4173.entries.all fun e =>
   e.rule.id.startsWith "integration.release4173_" &&
   (e.rule.legacyId.getD "").startsWith "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:" &&
