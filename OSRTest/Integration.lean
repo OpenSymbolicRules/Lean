@@ -37,7 +37,7 @@ open OSR OSR.Calculus OSR.Integration
 -- The RUBI 4.17.3.0 release rules: identifiers and legacy identifiers are new, and each
 -- strengthened variant appends conditions to a refuted release rule and proves a domain where
 -- that rule is not proved.
-#guard IntegrationRelease4173.entries.length == 996
+#guard IntegrationRelease4173.entries.length == 1007
 #guard IntegrationRelease4173.entries.all fun e =>
   e.rule.id.startsWith "integration.release4173_" &&
   (e.rule.legacyId.getD "").startsWith "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:" &&
@@ -50,7 +50,7 @@ open OSR OSR.Calculus OSR.Integration
     o.rule.body == v.rule.body && o.rule.result == v.rule.result &&
     o.rule.conditions.length < v.rule.conditions.length &&
     v.rule.conditions.take o.rule.conditions.length == o.rule.conditions
-#guard (IntegrationRelease4173.entries.filter (·.findings.any (·.startsWith "strengthened:"))).length == 139
+#guard (IntegrationRelease4173.entries.filter (·.findings.any (·.startsWith "strengthened:"))).length == 142
 
 -- Descendants: each strengthens a strengthened variant that is refuted over ℂ, with the
 -- parent's conditions first, the same pattern, replacement and legacy identifier, and is proved
@@ -1043,8 +1043,8 @@ private def rules : List CRule :=
   "integration.release4173_1_1_1_1_r14_nondegenerate", "integration.release4173_1_1_1_1_r16", "integration.release4173_1_1_1_1_r23_nondegenerate",
   "integration.release4173_1_1_1_2_r5", "integration.release4173_1_1_1_2_r31", "integration.release4173_1_1_1_3_r1",
   "integration.release4173_1_1_2_1_r2", "integration.release4173_1_1_2_1_r3", "integration.release4173_1_1_2_1_r5", "integration.release4173_1_1_2_1_r9_nondegenerate", "integration.release4173_1_1_2_2_r2_nondegenerate", "integration.release4173_1_1_2_2_r3_nondegenerate",
-  "integration.release4173_1_1_2_2_r4", "integration.release4173_1_1_2_3_r5", "integration.release4173_1_1_2_3_r16",
-  "integration.release4173_1_1_2_3_r18", "integration.release4173_1_1_2_3_r24", "integration.release4173_1_1_2_4_r1",
+  "integration.release4173_1_1_2_2_r4", "integration.release4173_1_1_2_2_r30", "integration.release4173_1_1_2_3_r5", "integration.release4173_1_1_2_3_r6", "integration.release4173_1_1_2_3_r16",
+  "integration.release4173_1_1_2_3_r18", "integration.release4173_1_1_2_3_r20_nondegenerate", "integration.release4173_1_1_2_3_r24", "integration.release4173_1_1_2_4_r1",
   "integration.release4173_1_1_2_4_r2_nondegenerate", "integration.release4173_1_1_2_4_r3_nondegenerate", "integration.release4173_1_1_2_4_r11_nondegenerate",
   "integration.release4173_1_1_2_4_r19", "integration.release4173_1_1_2_4_r20", "integration.release4173_1_1_2_4_r22_nondegenerate",
   "integration.release4173_1_1_2_4_r49", "integration.release4173_1_1_2_4_r50", "integration.release4173_1_1_2_4_r62",
@@ -1052,7 +1052,7 @@ private def rules : List CRule :=
   "integration.release4173_1_1_2_5_r11", "integration.release4173_1_1_2_5_r31_nondegenerate", "integration.release4173_1_1_2_5_r32_nondegenerate",
   "integration.release4173_1_1_2_6_r1", "integration.release4173_1_1_2_6_r7_nondegenerate", "integration.release4173_1_1_2_6_r13_nondegenerate",
   "integration.release4173_1_1_2_6_r14_nondegenerate", "integration.release4173_1_1_2_6_r19_nondegenerate", "integration.release4173_1_1_2_7_r1_nondegenerate",
-  "integration.release4173_1_1_2_7_r2", "integration.release4173_1_1_2_7_r3", "integration.release4173_1_1_2_7_r10_nondegenerate",
+  "integration.release4173_1_1_2_7_r2", "integration.release4173_1_1_2_7_r3", "integration.release4173_1_1_2_7_r10_nondegenerate", "integration.release4173_1_1_2_8_r21",
   "integration.release4173_1_1_2_8_r23", "integration.release4173_1_1_2_8_r39", "integration.release4173_1_1_2_8_r41",
   "integration.release4173_1_1_2_8_r43_nondegenerate", "integration.release4173_1_1_2_8_r48", "integration.release4173_1_1_2_8_r52_nondegenerate",
   "integration.release4173_1_1_2_8_r72_nondegenerate", "integration.release4173_1_1_2_8_r75", "integration.release4173_1_1_2_8_r94_nondegenerate",
@@ -1128,7 +1128,7 @@ private def rules : List CRule :=
   "integration.release4173_5_3_4_r90", "integration.release4173_5_3_4_r98", "integration.release4173_5_3_4_r100",
   "integration.release4173_5_3_4_r102", "integration.release4173_5_3_4_r104", "integration.release4173_5_3_4_r120",
   "integration.release4173_5_3_4_r145", "integration.release4173_5_3_4_r147", "integration.release4173_5_3_4_r155",
-  "integration.release4173_5_3_4_r161", "integration.release4173_5_3_6_r78", "integration.release4173_5_3_7_r2", "integration.release4173_5_3_7_r12", "integration.release4173_5_3_7_r14",
+  "integration.release4173_5_3_4_r161", "integration.release4173_5_3_6_r7_nondegenerate", "integration.release4173_5_3_6_r32", "integration.release4173_5_3_6_r78", "integration.release4173_5_3_7_r2", "integration.release4173_5_3_7_r12", "integration.release4173_5_3_7_r14",
   "integration.release4173_5_3_7_r22", "integration.release4173_5_3_7_r24", "integration.release4173_5_3_7_r46",
   "integration.release4173_5_3_7_r48", "integration.release4173_5_3_7_r50_nondegenerate", "integration.release4173_5_3_7_r52_nondegenerate",
   "integration.release4173_6_3_11_r1", "integration.release4173_6_3_11_r2", "integration.release4173_6_5_11_r1",
@@ -1147,7 +1147,7 @@ private def rules : List CRule :=
   "integration.release4173_7_3_4_r120", "integration.release4173_7_3_4_r137", "integration.release4173_7_3_4_r141",
   "integration.release4173_7_3_4_r143", "integration.release4173_7_3_4_r145", "integration.release4173_7_3_4_r147",
   "integration.release4173_7_3_4_r155", "integration.release4173_7_3_4_r161", "integration.release4173_7_3_6_r1",
-  "integration.release4173_7_3_6_r2", "integration.release4173_7_3_6_r18_nondegenerate", "integration.release4173_7_3_6_r29_nondegenerate",
+  "integration.release4173_7_3_6_r2", "integration.release4173_7_3_6_r9_nondegenerate", "integration.release4173_7_3_6_r18_nondegenerate", "integration.release4173_7_3_6_r29_nondegenerate", "integration.release4173_7_3_6_r36",
   "integration.release4173_7_3_6_r48", "integration.release4173_7_3_6_r49", "integration.release4173_7_3_6_r88", "integration.release4173_7_3_7_r2",
   "integration.release4173_7_3_7_r4", "integration.release4173_7_3_7_r12", "integration.release4173_7_3_7_r14", "integration.release4173_7_3_7_r24",
   "integration.release4173_7_3_7_r28", "integration.release4173_7_3_7_r30", "integration.release4173_7_3_7_r44",

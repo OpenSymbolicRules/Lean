@@ -597,9 +597,9 @@ The strengthened variants of refuted rules and the proof batches that follow
 are described in [Integration: strengthened variants and later proof
 batches](integration-proofs.md).
 
-Integration now exports 4077 rules (996 of them from the RUBI 4.17.3.0
-release): 1787 proved and 2290 refuted over ℝ, none unproved; 743 proved
-(417 certified), 643 refuted and 2691 unproved over ℂ; 520 more RUBI
+Integration now exports 4088 rules (1007 of them from the RUBI 4.17.3.0
+release): 1795 proved and 2293 refuted over ℝ, none unproved; 744 proved
+(418 certified), 644 refuted and 2700 unproved over ℂ; 520 more RUBI
 rules are reported as not migrated (see
 [Integration: strengthened variants and later proof batches](integration-proofs.md)).
 

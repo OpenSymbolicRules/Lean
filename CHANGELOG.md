@@ -32,6 +32,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Add 8 more RUBI 4.17.3.0 rules and 3 strengthened variants (lp55
+  supplement): 1.1.2.3 #6, 1.1.2.2 #30, 1.1.2.8 #21, 5.3.6 #32 and 7.3.6 #36
+  proved over ℝ; 1.1.2.3 #20 refuted over ℝ and ℂ and its variant with b ≠ 0
+  proved over both; 5.3.6 #7 and 7.3.6 #9 refuted over ℝ and their variants
+  with d ≠ 0 proved (`OSR/Handoff/Lp55*.lean`).
 - Add 25 more RUBI 4.17.3.0 rules and one strengthened variant (lp54
   supplement): 6 rules proved over ℝ with applicability witnesses (5.3.6 #78,
   5.3.7 #12, 7.3.6 #88, 7.3.7 #12, 5.3.2 #16, 1.1.2.1 #5), 18 proved on empty

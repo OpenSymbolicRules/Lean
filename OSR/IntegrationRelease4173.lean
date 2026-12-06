@@ -258,6 +258,13 @@ import OSR.Handoff.Lp54QuadraticRules
 import OSR.Handoff.Lp54QuadraticDerivatives
 import OSR.Handoff.Lp54QuadraticProofs
 import OSR.Handoff.Lp54QuadraticBounds
+import OSR.Handoff.Lp55QuadraticRules
+import OSR.Handoff.Lp55QuadraticKernels
+import OSR.Handoff.Lp55QuadraticProofs
+import OSR.Handoff.Lp55QuadraticWitnesses
+import OSR.Handoff.Lp55AngleRules
+import OSR.Handoff.Lp55AngleProofs
+import OSR.Handoff.Lp55AngleWitnesses
 
 /-! # Integration rules of the RUBI 4.17.3.0 release
 
@@ -514,6 +521,11 @@ def entries1 : List CEntry := [
       "coverage: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point.",
       "independence: The source explicitly requires a, b, m, p free of x.",
       "scope: The canonical power interpreter requires integer evaluations for unguarded outer exponents. The source also accepts other powers. At x=0 a real source neighbourhood can map only to one side of the residual point."] },
+  { rule := OSR.Lp55Quadratic.resonant, ruleDecl := ``OSR.Lp55Quadratic.resonant,
+    proofs := [(.real, ``OSR.Lp55Quadratic.resonant_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain."] },
   { rule := OSR.Lp40Algebra.r1123c5, ruleDecl := ``OSR.Lp40Algebra.r1123c5,
     proofs := [(.real, ``OSR.Lp40AlgebraFolds.r1123c5_real)],
     unproved := [.complex],
@@ -521,6 +533,11 @@ def entries1 : List CEntry := [
       "coverage: The canonical OSR power interpreter checks integer exponents. The source also admits parameters outside that fragment.",
       "scope: The positive-coefficient alternatives admit noninteger powers in RUBI. The formal source interpretation only covers integer evaluations of all powers in the expression.",
       "independence: The source explicitly requires a, b, c, d, p free of x."] },
+  { rule := OSR.Lp55Quadratic.pair, ruleDecl := ``OSR.Lp55Quadratic.pair,
+    proofs := [(.real, ``OSR.Lp55Quadratic.pair_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain."] },
   { rule := OSR.Lp51Algebra.r1123c16, ruleDecl := ``OSR.Lp51Algebra.r1123c16,
     proofs := [(.real, ``OSR.Lp51AlgebraEmpty.r1123c16_real), (.complex, ``OSR.Lp51AlgebraEmpty.r1123c16_complex)],
     findings := [
@@ -539,6 +556,19 @@ def entries1 : List CEntry := [
     counterexamples := [(.real, ``OSR.Lp53RefR2.r30_counterexample_real)],
     findings := [
       "counterexample: with a = 1, d = 1, p = -2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r30_counterexample_real)."] },
+  { rule := OSR.Lp55Quadratic.affine, ruleDecl := ``OSR.Lp55Quadratic.affine,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp55Quadratic.affine_real), (.complex, ``OSR.Lp55Quadratic.affine_complex)],
+    findings := [
+      "independence: the v1 scalar environment keeps p independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "counterexample: a=c=d=p=x=1 and b=0 give source 2 and an explicit zero denominator in the result."] },
+  { rule := OSR.Lp55Quadratic.affineFixed, ruleDecl := ``OSR.Lp55Quadratic.affineFixed,
+    proofs := [(.real, ``OSR.Lp55Quadratic.affineFixed_real), (.complex, ``OSR.Lp55Quadratic.affineFixed_complex)],
+    findings := [
+      "independence: the v1 scalar environment keeps p independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "strengthened: append b≠0. The reciprocal in the printed result requires this guard at every admissible application."] },
   { rule := OSR.Lp44Algebra.r1123c24, ruleDecl := ``OSR.Lp44Algebra.r1123c24,
     proofs := [(.real, ``OSR.Lp44AlgebraProofs.r1123c24_real), (.complex, ``OSR.Lp44AlgebraProofs.r1123c24_complex)],
     findings := [
@@ -986,7 +1016,7 @@ theorem entries1_wellFormed : ∀ e ∈ entries1,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries1, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries2 : List CEntry := [
   { rule := OSR.Lp53RefR2.r55, ruleDecl := ``OSR.Lp53RefR2.r55,
@@ -1036,6 +1066,11 @@ def entries2 : List CEntry := [
     findings := [
       "counterexample: with a = -2, m = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but the result is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR2.r61_counterexample_real).",
       "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp55Quadratic.pole, ruleDecl := ``OSR.Lp55Quadratic.pole,
+    proofs := [(.real, ``OSR.Lp55Quadratic.pole_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain."] },
   { rule := OSR.Lp43Algebra.r1128c23, ruleDecl := ``OSR.Lp43Algebra.r1128c23,
     proofs := [(.real, ``OSR.Lp43AlgebraSplits.r1128c23_real), (.complex, ``OSR.Lp43AlgebraSplits.r1128c23_complex)],
     findings := [
@@ -1704,7 +1739,7 @@ theorem entries2_wellFormed : ∀ e ∈ entries2,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries2, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries3 : List CEntry := [
   { rule := OSR.Lp53RefR3.r6, ruleDecl := ``OSR.Lp53RefR3.r6,
@@ -6108,6 +6143,33 @@ def entries8 : List CEntry := [
     findings := [
       "counterexample: with every metavariable 0 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR4.r26_counterexample_real).",
       "independence: u, ImaginaryI are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp55Angle.atanLin, ruleDecl := ``OSR.Lp55Angle.atanLin,
+    proofs := [],
+    unproved := [.complex],
+    counterexamples := [(.real, ``OSR.Lp55Angle.atanLin_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p, u independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "scope: the pointwise weighted proof permits arbitrary x-dependent u; no smoothness assumption on u is required.",
+      "counterexample: a=c=d=n=0 and p=u=x=1 give a defined zero source; the mandatory residual divides by d.",
+      "complex: not proved; the complex mapping of the rule is provisional; no complex proof is given yet."] },
+  { rule := OSR.Lp55Angle.atanLinFixed, ruleDecl := ``OSR.Lp55Angle.atanLinFixed,
+    proofs := [(.real, ``OSR.Lp55Angle.atanLinFixed_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: the v1 scalar environment keeps p, u independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "scope: the pointwise weighted proof permits arbitrary x-dependent u; no smoothness assumption on u is required.",
+      "strengthened: append d≠0. The reciprocal in the printed residual requires this guard at every admissible application.",
+      "complex: not proved; the complex mapping of the rule is provisional; no complex proof is given yet."] },
+  { rule := OSR.Lp55Angle.atanSq, ruleDecl := ``OSR.Lp55Angle.atanSq,
+    proofs := [(.real, ``OSR.Lp55Angle.atanSq_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: the v1 scalar environment keeps p, u independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "scope: the pointwise weighted proof permits arbitrary x-dependent u; no smoothness assumption on u is required.",
+      "complex: not proved; the complex mapping of the rule is provisional; no complex proof is given yet."] },
   { rule := OSR.Lp53RefR4.r33, ruleDecl := ``OSR.Lp53RefR4.r33,
     proofs := [],
     unproved := [.complex],
@@ -6232,7 +6294,7 @@ theorem entries8_wellFormed : ∀ e ∈ entries8,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries8, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries9 : List CEntry := [
   { rule := OSR.Lp53RefR7.r123, ruleDecl := ``OSR.Lp53RefR7.r123,
@@ -7193,6 +7255,21 @@ def entries10 : List CEntry := [
     findings := [
       "counterexample: with every metavariable 0 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR5.r24_counterexample_real).",
       "independence: u is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp55Angle.atanhLin, ruleDecl := ``OSR.Lp55Angle.atanhLin,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp55Angle.atanhLin_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p, u independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "scope: the pointwise weighted proof permits arbitrary x-dependent u; no smoothness assumption on u is required.",
+      "counterexample: a=c=d=n=0 and p=u=x=1 give a defined zero source; the mandatory residual divides by d."] },
+  { rule := OSR.Lp55Angle.atanhLinFixed, ruleDecl := ``OSR.Lp55Angle.atanhLinFixed,
+    proofs := [(.real, ``OSR.Lp55Angle.atanhLinFixed_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p, u independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "scope: the pointwise weighted proof permits arbitrary x-dependent u; no smoothness assumption on u is required.",
+      "strengthened: append d≠0. The reciprocal in the printed residual requires this guard at every admissible application."] },
   { rule := OSR.Lp50HyperRules.atanhExpSplit, ruleDecl := ``OSR.Lp50HyperRules.atanhExpSplit,
     proofs := [],
     unproved := [.complex],
@@ -7225,6 +7302,12 @@ def entries10 : List CEntry := [
       "independence: FreeQ explicitly declares every listed parameter independent of the integration variable.",
       "independence: The source explicitly requires a, c, d, m, n, p free of x.",
       "scope: The additional x^m weight preserves its input definedness. An odd n has defined input and a noninteger residual exponent. With integer(n/2) both residual powers are integers. The native positive-scale factorization includes unrestricted real n and p."] },
+  { rule := OSR.Lp55Angle.atanhSq, ruleDecl := ``OSR.Lp55Angle.atanhSq,
+    proofs := [(.real, ``OSR.Lp55Angle.atanhSq_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p, u independent of x in addition to the printed FreeQ list.",
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "scope: the pointwise weighted proof permits arbitrary x-dependent u; no smoothness assumption on u is required."] },
   { rule := OSR.Lp53RefR5.r27, ruleDecl := ``OSR.Lp53RefR5.r27,
     proofs := [],
     unproved := [.complex],
@@ -7431,7 +7514,7 @@ theorem entries10_wellFormed : ∀ e ∈ entries10,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries10, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- The release rules, in loader order. -/
 def entries : List CEntry := entries1 ++ entries2 ++ entries3 ++ entries4 ++ entries5 ++ entries6 ++ entries7 ++ entries8 ++ entries9 ++ entries10
