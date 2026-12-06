@@ -247,6 +247,8 @@ import OSR.Handoff.Lp53RefR6
 import OSR.Handoff.Lp53RefR7
 import OSR.Handoff.Lp53RefR8
 import OSR.Handoff.Lp53RefS1
+import OSR.Handoff.Lp53RepeatedQuadratic
+import OSR.Handoff.Lp53QuadraticRepair
 
 /-! # Integration rules of the RUBI 4.17.3.0 release
 
@@ -1647,6 +1649,19 @@ def entries2 : List CEntry := [
       "independence: the source explicitly requires the exponent p to be an integer.",
       "strengthened: append c≠0 or p=0, the exact condition for the printed 1/c^p under OSR integer powers. With strict undefined 0^0 even p=0 requires c≠0.",
       "independence: The source explicitly requires a, b, c, d, e, m free of x."] },
+  { rule := OSR.Lp53RepeatedQuadratic.quadratic, ruleDecl := ``OSR.Lp53RepeatedQuadratic.quadratic,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp53RepeatedQuadratic.counterexample_real), (.complex, ``OSR.Lp53RepeatedQuadratic.counterexample_complex)],
+    findings := [
+      "independence: the source requires an odd integer m but omits m from FreeQ. The certificate treats m as a scalar parameter constant with respect to x.",
+      "scope: OSR evaluates powers with integer exponents. A defined source fixes an integer p; the source guard makes m odd.",
+      "counterexample: a=d=m=1 and b=c=e=p=0 give integrand 1 and an undefined result at x=0 on both carriers."] },
+  { rule := OSR.Lp53RepeatedQuadratic.fixed, ruleDecl := ``OSR.Lp53RepeatedQuadratic.fixed,
+    proofs := [(.real, ``OSR.Lp53RepeatedQuadratic.fixed_real), (.complex, ``OSR.Lp53RepeatedQuadratic.fixed_complex)],
+    findings := [
+      "independence: the source requires an odd integer m but omits m from FreeQ. The certificate treats m as a scalar parameter constant with respect to x.",
+      "scope: OSR evaluates powers with integer exponents. A defined source fixes an integer p; the source guard makes m odd.",
+      "strengthened: append c ≠ 0 and m+2p+1 ≠ 0. Removing either guard admits a checked counterexample."] },
   { rule := OSR.Lp53RefR3.r5, ruleDecl := ``OSR.Lp53RefR3.r5,
     proofs := [],
     unproved := [.complex],
@@ -1658,7 +1673,7 @@ theorem entries2_wellFormed : ∀ e ∈ entries2,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries2, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries3 : List CEntry := [
   { rule := OSR.Lp53RefR3.r6, ruleDecl := ``OSR.Lp53RefR3.r6,

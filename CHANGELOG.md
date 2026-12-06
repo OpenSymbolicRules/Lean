@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Add RUBI 4.17.3.0 rule 1.2.1.2 #2, refuted over ℝ and ℂ (zero denominator
+  at a=d=m=1, b=c=e=p=0), and its strengthened variant with c ≠ 0 and
+  m+2p+1 ≠ 0, proved over ℝ and ℂ, each guard shown necessary by its own
+  witness (`OSR/Handoff/Lp53RepeatedQuadratic.lean`, `Lp53QuadraticRepair.lean`).
 - Prove 10 more Integration rules over ℂ with the principal square root
   (`OSR/Handoff/Lp58Rx.lean`: 1.2.1.4 #74, #90, #91, 1.2.1.7 #27–#32, 4.1.4.2
   #31), the square roots being named so that denominators split into factors.

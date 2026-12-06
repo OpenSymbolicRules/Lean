@@ -778,6 +778,8 @@ check:
 	lake env leanchecker OSR.Handoff.Lp55Rx11
 	lake env leanchecker OSR.Handoff.Lp57Rx
 	lake env leanchecker OSR.Handoff.Lp58Rx
+	lake env leanchecker OSR.Handoff.Lp53RepeatedQuadratic
+	lake env leanchecker OSR.Handoff.Lp53QuadraticRepair
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":
