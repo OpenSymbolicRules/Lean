@@ -249,6 +249,15 @@ import OSR.Handoff.Lp53RefR8
 import OSR.Handoff.Lp53RefS1
 import OSR.Handoff.Lp53RepeatedQuadratic
 import OSR.Handoff.Lp53QuadraticRepair
+import OSR.Handoff.Lp54AngleRules
+import OSR.Handoff.Lp54AngleProofs
+import OSR.Handoff.Lp54AngleDomains
+import OSR.Handoff.Lp54TangentRules
+import OSR.Handoff.Lp54TangentDomains
+import OSR.Handoff.Lp54QuadraticRules
+import OSR.Handoff.Lp54QuadraticDerivatives
+import OSR.Handoff.Lp54QuadraticProofs
+import OSR.Handoff.Lp54QuadraticBounds
 
 /-! # Integration rules of the RUBI 4.17.3.0 release
 
@@ -450,6 +459,28 @@ def entries1 : List CEntry := [
       "vacuous: over ℝ the integer-power interpreter has no defined source under these conditions. The input contains a quadratic raised to 3/2. Its native formula also divides by a.",
       "domain: native real fractional powers admit the source counterexample. a=0, b=1, t=1 gives a positive input locally and zero denominator a*sqrt(Q).",
       "independence: The source explicitly requires a, b free of x."] },
+  { rule := OSR.Lp54Quadratic.halfRaise, ruleDecl := ``OSR.Lp54Quadratic.halfRaise,
+    proofs := [(.real, ``OSR.Lp54Quadratic.halfRaise_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p constant in x in addition to the source FreeQ list.",
+      "vacuous: the source requires an integer p+3/2 while a defined OSR power requires an integer p. Native fractional powers need separate review."] },
+  { rule := OSR.Lp54Quadratic.lower, ruleDecl := ``OSR.Lp54Quadratic.lower,
+    proofs := [(.real, ``OSR.Lp54Quadratic.lower_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p constant in x in addition to the source FreeQ list.",
+      "scope: the OSR power interpreter verifies integer exponents on the defined source domain."] },
+  { rule := OSR.Lp54Quadratic.raiseRule, ruleDecl := ``OSR.Lp54Quadratic.raiseRule,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp54Quadratic.raiseRule_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p constant in x in addition to the source FreeQ list.",
+      "counterexample: a=0, b=1, p=−2 gives a defined integrand near x=1 and a zero coefficient denominator in the result."] },
+  { rule := OSR.Lp54Quadratic.fixed, ruleDecl := ``OSR.Lp54Quadratic.fixed,
+    proofs := [(.real, ``OSR.Lp54Quadratic.fixed_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps p constant in x in addition to the source FreeQ list.",
+      "strengthened: append a≠0. Definedness of the result implies this condition, and the original admits a counterexample without it.",
+      "scope: the OSR power interpreter verifies integer exponents on the defined source domain."] },
   { rule := OSR.Lp39NewAlgebra.oddQuadratic, ruleDecl := ``OSR.Lp39NewAlgebra.oddQuadratic,
     proofs := [],
     counterexamples := [(.real, ``OSR.Lp39AlgebraFalse.oddQuadratic_refuted_real), (.complex, ``OSR.Lp39AlgebraFalse.oddQuadratic_refuted_complex)],
@@ -955,7 +986,7 @@ theorem entries1_wellFormed : ∀ e ∈ entries1,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries1, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries2 : List CEntry := [
   { rule := OSR.Lp53RefR2.r55, ruleDecl := ``OSR.Lp53RefR2.r55,
@@ -4257,6 +4288,88 @@ def entries6 : List CEntry := [
       "independence: IntegerQ[n] requires a literal integer result after evaluation. The evaluated parameter is independent of the integration variable.",
       "scope: Rubi requires integer n and permits unrestricted constant m and p. The theorem covers integer m and p. Source-defined cotangent gives the nonzero sine required by the exponent shift.",
       "independence: The source explicitly requires a, b, e, f, m, p free of x."] },
+  { rule := OSR.Lp54Tangent.r5, ruleDecl := ``OSR.Lp54Tangent.r5,
+    proofs := [(.real, ``OSR.Lp54Tangent.r5_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r6, ruleDecl := ``OSR.Lp54Tangent.r6,
+    proofs := [(.real, ``OSR.Lp54Tangent.r6_real)],
+    findings := [
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r21, ruleDecl := ``OSR.Lp54Tangent.r21,
+    proofs := [(.real, ``OSR.Lp54Tangent.r21_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r26, ruleDecl := ``OSR.Lp54Tangent.r26,
+    proofs := [(.real, ``OSR.Lp54Tangent.r26_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m, n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r27, ruleDecl := ``OSR.Lp54Tangent.r27,
+    proofs := [(.real, ``OSR.Lp54Tangent.r27_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m, n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r28, ruleDecl := ``OSR.Lp54Tangent.r28,
+    proofs := [(.real, ``OSR.Lp54Tangent.r28_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m, n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r29, ruleDecl := ``OSR.Lp54Tangent.r29,
+    proofs := [(.real, ``OSR.Lp54Tangent.r29_real)],
+    findings := [
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r30, ruleDecl := ``OSR.Lp54Tangent.r30,
+    proofs := [(.real, ``OSR.Lp54Tangent.r30_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r31, ruleDecl := ``OSR.Lp54Tangent.r31,
+    proofs := [(.real, ``OSR.Lp54Tangent.r31_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r33, ruleDecl := ``OSR.Lp54Tangent.r33,
+    proofs := [(.real, ``OSR.Lp54Tangent.r33_real)],
+    findings := [
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r34, ruleDecl := ``OSR.Lp54Tangent.r34,
+    proofs := [(.real, ``OSR.Lp54Tangent.r34_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m, n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r37, ruleDecl := ``OSR.Lp54Tangent.r37,
+    proofs := [(.real, ``OSR.Lp54Tangent.r37_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r38, ruleDecl := ``OSR.Lp54Tangent.r38,
+    proofs := [(.real, ``OSR.Lp54Tangent.r38_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r39, ruleDecl := ``OSR.Lp54Tangent.r39,
+    proofs := [(.real, ``OSR.Lp54Tangent.r39_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m, n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r40, ruleDecl := ``OSR.Lp54Tangent.r40,
+    proofs := [(.real, ``OSR.Lp54Tangent.r40_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r41, ruleDecl := ``OSR.Lp54Tangent.r41,
+    proofs := [(.real, ``OSR.Lp54Tangent.r41_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+  { rule := OSR.Lp54Tangent.r42, ruleDecl := ``OSR.Lp54Tangent.r42,
+    proofs := [(.real, ``OSR.Lp54Tangent.r42_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps n constant in x in addition to the source FreeQ list.",
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
   { rule := OSR.Lp49Elementary.r4321c43, ruleDecl := ``OSR.Lp49Elementary.r4321c43,
     proofs := [(.real, ``OSR.Lp49Elementary.r4321c43_real), (.complex, ``OSR.Lp49Elementary.r4321c43_complex)],
     findings := [
@@ -4608,7 +4721,7 @@ theorem entries6_wellFormed : ∀ e ∈ entries6,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries6, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries7 : List CEntry := [
   { rule := OSR.Lp52Elementary.r4512c37Nondeg, ruleDecl := ``OSR.Lp52Elementary.r4512c37Nondeg,
@@ -5679,6 +5792,11 @@ def entries8 : List CEntry := [
       "scope: The source excludes m=-1. The proof covers all represented integer monomial exponents m and n, including zero and negative values wherever the source is defined in a neighbourhood. The real source also permits noninteger powers in some branches, outside the interpreter. The real ArcCot to reciprocal-arctan lowering excludes c*x^n=0. At m=a=0, b=c=p=n=1 and t=0, the native principal ArcCot equals π/2 and the residual slope is zero; the native rule is false there.",
       "independence: Rubi IGtQ[p,0] requires the evaluated p to be a positive integer independent of x.",
       "independence: The source explicitly requires a, b, c, m, n free of x."] },
+  { rule := OSR.Lp54Angle.cotWeighted, ruleDecl := ``OSR.Lp54Angle.cotWeighted,
+    proofs := [(.real, ``OSR.Lp54Angle.cotWeighted_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps m, n, p constant in x in addition to the source FreeQ list.",
+      "scope: OSR reciprocal arctangent requires a nonzero argument. Native real principal ArcCot includes zero; at c=0 the printed residual divides by zero."] },
   { rule := OSR.Lp53RefR4.r0, ruleDecl := ``OSR.Lp53RefR4.r0,
     proofs := [],
     unproved := [.complex],
@@ -5997,6 +6115,14 @@ def entries8 : List CEntry := [
     findings := [
       "counterexample: with a = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR4.r33_counterexample_real).",
       "independence: u is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp54Angle.cotExp, ruleDecl := ``OSR.Lp54Angle.cotExp,
+    proofs := [(.real, ``OSR.Lp54Angle.cotExp_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: the v1 scalar environment keeps u constant in x in addition to the source FreeQ list.",
+      "scope: the compiled argument rewrite also permits an arbitrary x-dependent weight in the generic residual theorem.",
+      "scope: OSR reciprocal arctangent requires a nonzero argument. Native real principal ArcCot includes zero; at c=0 the printed residual divides by zero.",
+      "complex: not proved; the complex mapping of the rule is provisional; no complex proof is given yet."] },
   { rule := OSR.Lp43HyperRules.cotMonomialParts, ruleDecl := ``OSR.Lp43HyperRules.cotMonomialParts,
     proofs := [(.real, ``OSR.Lp43HyperRules.cotMonomialParts_real)],
     unproved := [.complex],
@@ -6010,6 +6136,14 @@ def entries8 : List CEntry := [
     findings := [
       "counterexample: with a = 2 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR4.r37_counterexample_real).",
       "independence: u is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp54Angle.cotPower, ruleDecl := ``OSR.Lp54Angle.cotPower,
+    proofs := [(.real, ``OSR.Lp54Angle.cotPower_real)],
+    unproved := [.complex],
+    findings := [
+      "independence: the v1 scalar environment keeps u constant in x in addition to the source FreeQ list.",
+      "scope: the compiled argument rewrite also permits an arbitrary x-dependent weight in the generic residual theorem.",
+      "scope: OSR reciprocal arctangent requires a nonzero argument. Native real principal ArcCot includes zero; at c=0 the printed residual divides by zero.",
+      "complex: not proved; the complex mapping of the rule is provisional; no complex proof is given yet."] },
   { rule := OSR.Lp42HyperRules.cotRadicalParts, ruleDecl := ``OSR.Lp42HyperRules.cotRadicalParts,
     proofs := [(.real, ``OSR.Lp42HyperRules.cotRadicalParts_real)],
     unproved := [.complex],
@@ -6098,7 +6232,7 @@ theorem entries8_wellFormed : ∀ e ∈ entries8,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries8, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries9 : List CEntry := [
   { rule := OSR.Lp53RefR7.r123, ruleDecl := ``OSR.Lp53RefR7.r123,
@@ -7127,6 +7261,12 @@ def entries10 : List CEntry := [
     findings := [
       "counterexample: with a = 3, c = 1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR5.r28_counterexample_real).",
       "independence: u, n are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent."] },
+  { rule := OSR.Lp54Angle.cothExp, ruleDecl := ``OSR.Lp54Angle.cothExp,
+    proofs := [(.real, ``OSR.Lp54Angle.cothExp_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps u constant in x in addition to the source FreeQ list.",
+      "scope: the compiled argument rewrite also permits an arbitrary x-dependent weight in the generic residual theorem.",
+      "scope: the real inverse hyperbolic cotangent is evaluated on its open real chart by reciprocal atanh."] },
   { rule := OSR.Lp43HyperRules.cothMonomialParts, ruleDecl := ``OSR.Lp43HyperRules.cothMonomialParts,
     proofs := [(.real, ``OSR.Lp43HyperRules.cothMonomialParts_real)],
     unproved := [.complex],
@@ -7146,6 +7286,12 @@ def entries10 : List CEntry := [
     findings := [
       "counterexample: with a = -1 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR5.r34_counterexample_real).",
       "independence: u is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp54Angle.cothPower, ruleDecl := ``OSR.Lp54Angle.cothPower,
+    proofs := [(.real, ``OSR.Lp54Angle.cothPower_real)],
+    findings := [
+      "independence: the v1 scalar environment keeps u constant in x in addition to the source FreeQ list.",
+      "scope: the compiled argument rewrite also permits an arbitrary x-dependent weight in the generic residual theorem.",
+      "scope: the real inverse hyperbolic cotangent is evaluated on its open real chart by reciprocal atanh."] },
   { rule := OSR.Lp42HyperRules.cothRadicalParts, ruleDecl := ``OSR.Lp42HyperRules.cothRadicalParts,
     proofs := [(.real, ``OSR.Lp42HyperRules.cothRadicalParts_real)],
     unproved := [.complex],
@@ -7285,7 +7431,7 @@ theorem entries10_wellFormed : ∀ e ∈ entries10,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries10, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- The release rules, in loader order. -/
 def entries : List CEntry := entries1 ++ entries2 ++ entries3 ++ entries4 ++ entries5 ++ entries6 ++ entries7 ++ entries8 ++ entries9 ++ entries10

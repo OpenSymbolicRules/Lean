@@ -780,6 +780,15 @@ check:
 	lake env leanchecker OSR.Handoff.Lp58Rx
 	lake env leanchecker OSR.Handoff.Lp53RepeatedQuadratic
 	lake env leanchecker OSR.Handoff.Lp53QuadraticRepair
+	lake env leanchecker OSR.Handoff.Lp54AngleRules
+	lake env leanchecker OSR.Handoff.Lp54AngleProofs
+	lake env leanchecker OSR.Handoff.Lp54AngleDomains
+	lake env leanchecker OSR.Handoff.Lp54TangentRules
+	lake env leanchecker OSR.Handoff.Lp54TangentDomains
+	lake env leanchecker OSR.Handoff.Lp54QuadraticRules
+	lake env leanchecker OSR.Handoff.Lp54QuadraticDerivatives
+	lake env leanchecker OSR.Handoff.Lp54QuadraticProofs
+	lake env leanchecker OSR.Handoff.Lp54QuadraticBounds
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":
