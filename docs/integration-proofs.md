@@ -27,6 +27,26 @@ of refuted rules, and the proofs and refutations added batch by batch after
 the first backlog. The counts of the current catalogue are on the
 [Integration](integration.md) page.
 
+## Six release cells and five guarded variants
+
+The catalogue includes six original cells with real counterexamples. For
+7.3.6 #33, #41 and #43 the guard that `n/2` is an integer makes the
+residual powers representable under OSR integer-power semantics. The
+positive-base real-power factorisation for #41 and #43 holds on
+`−1 < z < 1` for every real exponent.
+
+For 7.3.6 #44 set `Q = 1 − a²`. The printed conditions allow
+`a=b=e=0, c=d=p=u=1, n=2`. At `x=1` the integrand is 2 and the
+derivative of the proposed result with residual primitive `φ(x)=x` is 1.
+The proved variant appends `Q ≠ 0`, integral `n/2` and
+`p = 0 ∨ Q*d + 2*a*b*c = 0`. In #47 the real ArcCoth input domain
+and the ArcTanh residual domain are disjoint. Every additional guard
+admitting a real source neighbourhood still permits a failure.
+
+For 4.1.1.1 #5, a zero affine slope causes division by zero. The
+guard `d ≠ 0` yields certified real and complex proofs. All five
+guarded variants have nonempty real applicability witnesses.
+
 ## Strengthened variants
 
 Most refutations (about 220 of 318) come from a degenerate coefficient: at

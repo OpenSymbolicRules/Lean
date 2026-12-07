@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+
+- Record six RUBI 4.17.3.0 source cells with real counterexamples and five guard-strengthened variants with real proofs. The quarter-turn sine variant is also certified over the complex numbers.
 - Add 8 more RUBI 4.17.3.0 rules and 3 strengthened variants (lp55
   supplement): 1.1.2.3 #6, 1.1.2.2 #30, 1.1.2.8 #21, 5.3.6 #32 and 7.3.6 #36
   proved over ℝ; 1.1.2.3 #20 refuted over ℝ and ℂ and its variant with b ≠ 0

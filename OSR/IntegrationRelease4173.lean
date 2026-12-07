@@ -265,6 +265,17 @@ import OSR.Handoff.Lp55QuadraticWitnesses
 import OSR.Handoff.Lp55AngleRules
 import OSR.Handoff.Lp55AngleProofs
 import OSR.Handoff.Lp55AngleWitnesses
+import OSR.Handoff.Lp43PhaseShift
+import OSR.Handoff.Lp56Rules
+import OSR.Handoff.Lp56Proofs
+import OSR.Handoff.Lp56Domains
+import OSR.Handoff.Lp56HyperRules
+import OSR.Handoff.Lp56Coth
+import OSR.Handoff.Lp56Quadratic
+import OSR.Handoff.Lp56QuadraticDomain
+import OSR.Handoff.Lp56ShiftRules
+import OSR.Handoff.Lp56Shift
+import OSR.Handoff.Lp56ShiftDomain
 
 /-! # Integration rules of the RUBI 4.17.3.0 release
 
@@ -3490,6 +3501,17 @@ def entries5 : List CEntry := [
       "scope: formal verification of the full native half-integer power statement is pending.",
       "strengthened: append d ≠ 0. Definedness of the replacement forces each added condition on every admitted input.",
       "independence: The source explicitly requires b, c, d free of x."] },
+  { rule := OSR.Lp43PhaseShift.shifted, ruleDecl := ``OSR.Lp43PhaseShift.shifted,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp43PhaseShift.refuted_real), (.complex, ``OSR.Lp43PhaseShift.refuted_complex)],
+    findings := [
+      "counterexample: The constant slope d=0 is allowed by the source and makes the printed result divide by zero.",
+      "independence: The source explicitly requires c, d free of x."] },
+  { rule := OSR.Lp43PhaseShift.fixedSlope, ruleDecl := ``OSR.Lp43PhaseShift.fixedSlope,
+    proofs := [(.real, ``OSR.Lp43PhaseShift.fixed_real), (.complex, ``OSR.Lp43PhaseShift.fixed_complex)],
+    findings := [
+      "strengthened: append d≠0, required by the printed output denominator.",
+      "independence: The source explicitly requires c, d free of x."] },
   { rule := OSR.Lp47Elementary.r4111c10, ruleDecl := ``OSR.Lp47Elementary.r4111c10,
     proofs := [(.real, ``OSR.Lp47Elementary.r4111c10_real)],
     unproved := [.complex],
@@ -3951,7 +3973,7 @@ theorem entries5_wellFormed : ∀ e ∈ entries5,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries5, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 def entries6 : List CEntry := [
   { rule := OSR.Lp53RefR1.r64, ruleDecl := ``OSR.Lp53RefR1.r64,
@@ -7281,12 +7303,64 @@ def entries10 : List CEntry := [
       "independence: FreeQ explicitly declares every listed parameter independent of the integration variable.",
       "independence: The source explicitly requires a, c, d, m, n, p free of x.",
       "scope: The additional x^m weight preserves its input definedness. An odd n has defined input and a noninteger residual exponent. With integer(n/2) both residual powers are integers. The native positive-scale factorization includes unrestricted real n and p."] },
+  { rule := OSR.Lp56.quadraticAtanh, ruleDecl := ``OSR.Lp56.quadraticAtanh,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp56.quadraticAtanh_real)],
+    findings := [
+      "independence: the scalar environment additionally binds u independently of x.",
+      "scope: powers follow the OSR integer-exponent interpretation; native real powers have a wider domain.",
+      "counterexample: The strict integer-power interpreter rejects the half-integer residual exponents at n=1, p=1."] },
+  { rule := OSR.Lp56.quadraticAtanhGuarded, ruleDecl := ``OSR.Lp56.quadraticAtanhGuarded,
+    proofs := [(.real, ``OSR.Lp56.quadraticAtanhGuarded_real)],
+    findings := [
+      "independence: the scalar environment additionally binds u independently of x.",
+      "scope: powers follow the OSR integer-exponent interpretation; native real powers have a wider domain.",
+      "strengthened: append integer membership of n/2, forced by integral p and integral p+n/2."] },
   { rule := OSR.Lp55Angle.atanhSq, ruleDecl := ``OSR.Lp55Angle.atanhSq,
     proofs := [(.real, ``OSR.Lp55Angle.atanhSq_real)],
     findings := [
       "independence: the v1 scalar environment keeps p, u independent of x in addition to the printed FreeQ list.",
       "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
       "scope: the pointwise weighted proof permits arbitrary x-dependent u; no smoothness assumption on u is required."] },
+  { rule := OSR.Lp56.atanhExp, ruleDecl := ``OSR.Lp56.atanhExp,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp56.atanhExp_real)],
+    findings := [
+      "scope: powers follow the OSR integer-exponent interpretation; native real powers have a wider domain.",
+      "counterexample: The strict integer-power interpreter rejects n/2 at n=1 although the source exponential is defined.",
+      "independence: The source explicitly requires a, b, c, n free of x."] },
+  { rule := OSR.Lp56.atanhExpGuarded, ruleDecl := ``OSR.Lp56.atanhExpGuarded,
+    proofs := [(.real, ``OSR.Lp56.atanhExpGuarded_real)],
+    findings := [
+      "scope: powers follow the OSR integer-exponent interpretation; native real powers have a wider domain.",
+      "strengthened: append integer membership of n/2 for the residual powers.",
+      "independence: The source explicitly requires a, b, c, n free of x."] },
+  { rule := OSR.Lp56.weightedAtanhExp, ruleDecl := ``OSR.Lp56.weightedAtanhExp,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp56.weightedAtanhExp_real)],
+    findings := [
+      "scope: powers follow the OSR integer-exponent interpretation; native real powers have a wider domain.",
+      "counterexample: The weight can equal one everywhere; the residual still requires integral n/2.",
+      "independence: The source explicitly requires a, b, c, d, e, m, n free of x."] },
+  { rule := OSR.Lp56.weightedAtanhExpGuarded, ruleDecl := ``OSR.Lp56.weightedAtanhExpGuarded,
+    proofs := [(.real, ``OSR.Lp56.weightedAtanhExpGuarded_real)],
+    findings := [
+      "scope: powers follow the OSR integer-exponent interpretation; native real powers have a wider domain.",
+      "strengthened: append integer membership of n/2 for the residual powers.",
+      "independence: The source explicitly requires a, b, c, d, e, m, n free of x."] },
+  { rule := OSR.Lp56.shiftedAtanh, ruleDecl := ``OSR.Lp56.shiftedAtanh,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp56.shiftedAtanh_real)],
+    findings := [
+      "independence: the scalar environment additionally binds u independently of x.",
+      "scope: powers follow the OSR integer-exponent interpretation; native real powers have a wider domain.",
+      "counterexample: The printed guards allow a=b=e=0, c=d=p=u=1, n=2. At x=1 the required derivative is 2 and the residual gives 1."] },
+  { rule := OSR.Lp56.shiftedAtanhGuarded, ruleDecl := ``OSR.Lp56.shiftedAtanhGuarded,
+    proofs := [(.real, ``OSR.Lp56.shiftedAtanhGuarded_real)],
+    findings := [
+      "independence: the scalar environment additionally binds u independently of x.",
+      "scope: powers follow the OSR integer-exponent interpretation; native real powers have a wider domain.",
+      "strengthened: append nonzero 1-a², integer membership of n/2, and (p=0 or (1-a²)d+2abc=0)."] },
   { rule := OSR.Lp53RefR5.r27, ruleDecl := ``OSR.Lp53RefR5.r27,
     proofs := [],
     unproved := [.complex],
@@ -7294,6 +7368,12 @@ def entries10 : List CEntry := [
     findings := [
       "counterexample: with a = 3 (other metavariables 0) the conditions hold and the integrand is defined near x = 1.0, but a residual integrand is not defined at x = 1.0 (Lean theorem OSR.Lp53RefR5.r27_counterexample_real).",
       "independence: u is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent."] },
+  { rule := OSR.Lp56.outsideCoth, ruleDecl := ``OSR.Lp56.outsideCoth,
+    proofs := [],
+    counterexamples := [(.real, ``OSR.Lp56.outsideCoth_real)],
+    findings := [
+      "independence: the scalar environment additionally binds n, u independently of x.",
+      "counterexample: Every point in the real source domain is outside the domain of the residual artanh. Additional guards cannot yield an active real repair."] },
   { rule := OSR.Lp50HyperRules.cothOddSubst, ruleDecl := ``OSR.Lp50HyperRules.cothOddSubst,
     proofs := [(.real, ``OSR.Lp50HyperRules.cothOddSubst_real)],
     unproved := [.complex],
@@ -7493,7 +7573,7 @@ theorem entries10_wellFormed : ∀ e ∈ entries10,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries10, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- The release rules, in loader order. -/
 def entries : List CEntry := entries1 ++ entries2 ++ entries3 ++ entries4 ++ entries5 ++ entries6 ++ entries7 ++ entries8 ++ entries9 ++ entries10

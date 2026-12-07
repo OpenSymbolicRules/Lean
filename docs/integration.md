@@ -597,9 +597,9 @@ The strengthened variants of refuted rules and the proof batches that follow
 are described in [Integration: strengthened variants and later proof
 batches](integration-proofs.md).
 
-Integration exports 4,085 entries. Over ℝ, 1,795 have proofs and 2,290 have
-counterexamples. Over ℂ, 744 have proofs (418 certified), 644 have
-counterexamples, 2,583 are unproved and 114 are unsupported.
+Integration exports 4,096 entries. Over ℝ, 1,800 have proofs and 2,296 have
+counterexamples. Over ℂ, 745 have proofs (419 certified), 645 have
+counterexamples, 2,583 are unproved and 123 are unsupported.
 
 The report lists 529 v0.1 source identities and three pinned RUBI 4.17.3.0
 cells outside the fragment. Cells 4.7.9 #44–45 and 5.3.6 #5 use the

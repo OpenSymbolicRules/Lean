@@ -44,7 +44,7 @@ open OSR OSR.Calculus OSR.Integration
 -- The RUBI 4.17.3.0 release rules: identifiers and legacy identifiers are new, and each
 -- strengthened variant appends conditions to a refuted release rule and proves a domain where
 -- that rule is not proved.
-#guard IntegrationRelease4173.entries.length == 1004
+#guard IntegrationRelease4173.entries.length == 1015
 #guard IntegrationRelease4173.notMigrated.length == 3
 #guard IntegrationRelease4173.notMigrated.all fun (legacy, reason) =>
   reason.contains "ImaginaryI" && !(Integration.catalog.any (·.rule.legacyId == some legacy))
@@ -60,7 +60,7 @@ open OSR OSR.Calculus OSR.Integration
     o.rule.body == v.rule.body && o.rule.result == v.rule.result &&
     o.rule.conditions.length < v.rule.conditions.length &&
     v.rule.conditions.take o.rule.conditions.length == o.rule.conditions
-#guard (IntegrationRelease4173.entries.filter (·.findings.any (·.startsWith "strengthened:"))).length == 142
+#guard (IntegrationRelease4173.entries.filter (·.findings.any (·.startsWith "strengthened:"))).length == 147
 
 -- Descendants: each strengthens a strengthened variant that is refuted over ℂ, with the
 -- parent's conditions first, the same pattern, replacement and legacy identifier, and is proved
@@ -1097,7 +1097,7 @@ private def rules : List CRule :=
   "integration.release4173_4_1_0_2_r23_nondegenerate", "integration.release4173_4_1_0_2_r24_nondegenerate", "integration.release4173_4_1_0_2_r25_nondegenerate",
   "integration.release4173_4_1_0_3_r7_nondegenerate", "integration.release4173_4_1_0_3_r8_nondegenerate", "integration.release4173_4_1_0_3_r9_nondegenerate",
   "integration.release4173_4_1_0_3_r10_nondegenerate", "integration.release4173_4_1_0_3_r14_nondegenerate", "integration.release4173_4_1_1_1_r3_nondegenerate",
-  "integration.release4173_4_1_1_1_r4_nondegenerate", "integration.release4173_4_1_1_1_r10", "integration.release4173_4_1_1_1_r19_nondegenerate",
+  "integration.release4173_4_1_1_1_r4_nondegenerate", "integration.release4173_4_1_1_1_r5_nondegenerate", "integration.release4173_4_1_1_1_r10", "integration.release4173_4_1_1_1_r19_nondegenerate",
   "integration.release4173_4_1_1_1_r26_nondegenerate", "integration.release4173_4_1_1_1_r34_nondegenerate", "integration.release4173_4_1_1_1_r36",
   "integration.release4173_4_1_1_3_r9", "integration.release4173_4_1_1_3_r10", "integration.release4173_4_1_1_3_r11",
   "integration.release4173_4_1_1_3_r12", "integration.release4173_4_1_1_3_r13", "integration.release4173_4_1_1_3_r18",
@@ -1157,7 +1157,7 @@ private def rules : List CRule :=
   "integration.release4173_7_3_4_r120", "integration.release4173_7_3_4_r137", "integration.release4173_7_3_4_r141",
   "integration.release4173_7_3_4_r143", "integration.release4173_7_3_4_r145", "integration.release4173_7_3_4_r147",
   "integration.release4173_7_3_4_r155", "integration.release4173_7_3_4_r161", "integration.release4173_7_3_6_r1",
-  "integration.release4173_7_3_6_r2", "integration.release4173_7_3_6_r9_nondegenerate", "integration.release4173_7_3_6_r18_nondegenerate", "integration.release4173_7_3_6_r29_nondegenerate", "integration.release4173_7_3_6_r36",
+  "integration.release4173_7_3_6_r2", "integration.release4173_7_3_6_r9_nondegenerate", "integration.release4173_7_3_6_r18_nondegenerate", "integration.release4173_7_3_6_r29_nondegenerate", "integration.release4173_7_3_6_r33_nondegenerate", "integration.release4173_7_3_6_r36", "integration.release4173_7_3_6_r41_nondegenerate", "integration.release4173_7_3_6_r43_nondegenerate", "integration.release4173_7_3_6_r44_nondegenerate",
   "integration.release4173_7_3_6_r48", "integration.release4173_7_3_6_r49", "integration.release4173_7_3_6_r88", "integration.release4173_7_3_7_r2",
   "integration.release4173_7_3_7_r4", "integration.release4173_7_3_7_r12", "integration.release4173_7_3_7_r14", "integration.release4173_7_3_7_r24",
   "integration.release4173_7_3_7_r28", "integration.release4173_7_3_7_r30", "integration.release4173_7_3_7_r44",
