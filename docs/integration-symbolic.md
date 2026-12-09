@@ -233,5 +233,6 @@ thus restricts a parameter to the positive reals in a complex statement. Before,
 a condition was unsupported over ℂ; 2,165 Integration rules contain one, 1,507 of them with no other
 symbol lacking a complex interpretation. The exporter now reports a domain without proof or
 counterexample as unproved whenever the registry interprets every symbol of the rule there
-(`Export.openStatus`), and as unsupported otherwise.
+(`Export.openStatus`), and as unsupported otherwise. With order conditions interpreted, the transport of real counterexamples
+(previous section) refutes 593 more rules over ℂ (`OSR/Handoff/Lp62Cx*.lean`).
 
