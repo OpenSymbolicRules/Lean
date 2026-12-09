@@ -223,3 +223,15 @@ cosine of small integers through their real values. 279 rules (177 of the main c
 RUBI 4.17.3.0 release) are refuted over ℂ this way; the witnesses that fail over ℂ (for instance a
 logarithm of a negative number, defined over ℂ) are left unproved.
 
+## Order conditions over ℂ
+
+ℂ is not ordered. The registry now maps `relation1#gt` and `relation1#geq` over ℂ provisionally,
+between real values only: `a > b` holds when both values are real and `a > b`
+(`Semantics.complexGt`, which is the order `Interp.complex.lt` used by `Cond.Holds`), and `a ≥ b`
+holds when `a > b` in that sense or `a = b` (`Semantics.complexGeq`). A condition such as `a > 0`
+thus restricts a parameter to the positive reals in a complex statement. Before, a rule with such
+a condition was unsupported over ℂ; 2,165 Integration rules contain one, 1,507 of them with no other
+symbol lacking a complex interpretation. The exporter now reports a domain without proof or
+counterexample as unproved whenever the registry interprets every symbol of the rule there
+(`Export.openStatus`), and as unsupported otherwise.
+

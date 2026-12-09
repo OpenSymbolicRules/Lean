@@ -18,8 +18,8 @@ mathematical statement:
   exponents only: rules with a symbolic exponent (`1^x`, `log(a^b)`) apply
   where the exponent is an integer.
 
-`relation1#gt` has no complex interpretation, so the logarithm-of-a-product
-rule is stated and certified over ℝ only.
+`relation1#gt` holds over ℂ between real values only (a provisional mapping), and the
+logarithm-of-a-product rule is proved over ℝ only.
 
 Four square-root rules are authored in OSR rather than migrated, with the real
 principal square root (`arith1#root` with index 2): `sqrt(a^2) ⟶ a` for `a ≥ 0`,
@@ -658,18 +658,18 @@ def catalog : List CatalogEntry := [
     findings := ["semantics: the fragment interprets arith1#power for integer exponents only, so the rule is certified where the exponent is an integer; the v0.1 rule states no condition on the exponent."] },
   { rule := lnMul, ruleDecl := ``lnMul,
     proofs := [(.real, ``lnMul_real)],
-    findings := ["complex: not stated; the condition a > 0 (relation1#gt) has no complex interpretation."] },
+    findings := ["complex: not proved; relation1#gt is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] },
   { rule := lnPow, ruleDecl := ``lnPow,
     proofs := [(.real, ``lnPow_real)],
     findings := ["semantics: the fragment interprets arith1#power for integer exponents only, so the rule is certified where the exponent is an integer; the v0.1 rule states no condition on the exponent.",
-      "complex: not stated; the condition a > 0 (relation1#gt) has no complex interpretation."] },
+      "complex: not proved; relation1#gt is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] },
   { rule := expLn, ruleDecl := ``expLn,
     proofs := [(.real, ``expLn_real), (.complex, ``expLn_complex)],
     findings := ["real: the v0.1 condition z != 0 (from the complex Fungrim entry d87f6e) does not suffice over ℝ; the rule holds because ln is defined only for z > 0 there, so engines must not apply it to a negative real z."] },
   { rule := sqrtSq, ruleDecl := ``sqrtSq,
     proofs := [(.real, ``sqrtSq_real)],
     findings := ["authored: not in OSR v0.1 Algebra; added for the real principal square root (Mathlib Real.sqrt_sq). Without the condition the rule is false: sqrt((-1)^2) = 1.",
-      "complex: not stated; the condition a ≥ 0 (relation1#geq) has no complex interpretation."] },
+      "complex: not proved; relation1#geq is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] },
   { rule := sqrtSqAbs, ruleDecl := ``sqrtSqAbs,
     proofs := [(.real, ``sqrtSqAbs_real)],
     findings := ["authored: not in OSR v0.1 Algebra; the real principal square root of a square is the absolute value (Mathlib Real.sqrt_sq_eq_abs). The rule is unconditional, so the reference engine applies it.",
@@ -677,11 +677,11 @@ def catalog : List CatalogEntry := [
   { rule := sqSqrt, ruleDecl := ``sqSqrt,
     proofs := [(.real, ``sqSqrt_real)],
     findings := ["authored: not in OSR v0.1 Algebra (Mathlib Real.sq_sqrt). The condition repeats the definedness of sqrt a over ℝ; it is kept so that engines see the guard.",
-      "complex: not stated; the conditions (relation1#geq) have no complex interpretation."] },
+      "complex: not proved; relation1#geq is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] },
   { rule := sqrtMul, ruleDecl := ``sqrtMul,
     proofs := [(.real, ``sqrtMul_real)],
     findings := ["authored: not in OSR v0.1 Algebra (Mathlib Real.sqrt_mul). Without the conditions the rule is false over ℝ: sqrt((-1)(-1)) = 1 while sqrt(-1) is undefined.",
-      "complex: not stated; the conditions (relation1#geq) have no complex interpretation."] },
+      "complex: not proved; relation1#geq is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] },
   { rule := distribute, ruleDecl := ``distribute,
     proofs := [(.real, ``distribute_real), (.complex, ``distribute_complex)] },
   { rule := factorLeftAdd, ruleDecl := ``factorLeftAdd,

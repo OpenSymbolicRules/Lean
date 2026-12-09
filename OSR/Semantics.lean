@@ -106,6 +106,20 @@ theorem real_gt_cmp (a b c : ℝ) (h₁ : a > b) (h₂ : b > c) : a > c := lt_tr
 
 /-- `relation1#geq` CMP: `a ≥ b ∧ b ≥ c → a ≥ c` (real). -/
 theorem real_geq_cmp (a b c : ℝ) (h₁ : a ≥ b) (h₂ : b ≥ c) : a ≥ c := le_trans h₂ h₁
+/-- `relation1#gt` over ℂ, as `Interp.complex.lt`: both operands real and ordered. -/
+def complexGt (a b : ℂ) : Prop := b.im = 0 ∧ a.im = 0 ∧ b.re < a.re
+/-- `relation1#geq` over ℂ, as in `Cond.Holds`: greater, or equal. -/
+def complexGeq (a b : ℂ) : Prop := complexGt a b ∨ a = b
+theorem complex_gt_interp (a b : ℂ) : Interp.complex.lt b a ↔ complexGt a b := by
+  simp only [Interp.complex, complexGt]
+theorem complex_gt_cmp (a b c : ℂ) (h₁ : complexGt a b) (h₂ : complexGt b c) : complexGt a c :=
+  ⟨h₂.1, h₁.2.1, lt_trans h₂.2.2 h₁.2.2⟩
+theorem complex_geq_cmp (a b c : ℂ) (h₁ : complexGeq a b) (h₂ : complexGeq b c) : complexGeq a c := by
+  rcases h₁ with h₁ | rfl
+  · rcases h₂ with h₂ | rfl
+    · exact Or.inl (complex_gt_cmp a b c h₁ h₂)
+    · exact Or.inl h₁
+  · exact h₂
 
 /-- `logic1#or` CMP 1 for conditions (propositions): `x ∨ ¬x`. -/
 theorem prop_or_cmp1 (p : Prop) : p ∨ ¬p := Classical.em p
@@ -622,19 +636,28 @@ def entries : List SymbolEntry := [
           { cmp := "for all z | the statements z is an integer and z is a natural number or -z is a natural number are equivalent",
             theoremName := ``setname1_Z_cmp }] } },
   { symbol := ⟨"relation1", "gt"⟩, arity := 2,
-    fragment := "conditions only; no complex interpretation (ℂ is not ordered)",
+    fragment := "conditions only; over ℂ between real values only",
     interpretations := [
       { domain := .real, leanConst := ``GT.gt, assurance := .formallyRelated,
         definedness := "both operands defined",
         justification := "The order of the reals; OSR conditions additionally require both operands to be defined.",
-        obligations := [{ cmp := "a>b and b>c implies a>c", theoremName := ``real_gt_cmp }] }] },
+        obligations := [{ cmp := "a>b and b>c implies a>c", theoremName := ``real_gt_cmp }] },
+      { domain := .complex, leanConst := ``complexGt, assurance := .provisional,
+        definedness := "both operands defined",
+        justification := "ℂ is not ordered; the fragment reads a > b over ℂ as: both operands are real numbers and a > b (Interp.complex.lt). A condition such as a > 0 therefore restricts a parameter to the positive reals.",
+        obligations := [{ cmp := "a>b and b>c implies a>c", theoremName := ``complex_gt_cmp },
+          { cmp := "(interpretation)", theoremName := ``complex_gt_interp, note := "not a CMP; the order used by Cond.Holds" }] }] },
   { symbol := ⟨"relation1", "geq"⟩, arity := 2,
-    fragment := "conditions only; no complex interpretation (ℂ is not ordered)",
+    fragment := "conditions only; over ℂ between real values, or equal values",
     interpretations := [
       { domain := .real, leanConst := ``GE.ge, assurance := .formallyRelated,
         definedness := "both operands defined",
         justification := "The order of the reals; OSR conditions additionally require both operands to be defined.",
-        obligations := [{ cmp := "a>=b and b>=c implies a>=c", theoremName := ``real_geq_cmp }] }] }
+        obligations := [{ cmp := "a>=b and b>=c implies a>=c", theoremName := ``real_geq_cmp }] },
+      { domain := .complex, leanConst := ``complexGeq, assurance := .provisional,
+        definedness := "both operands defined",
+        justification := "ℂ is not ordered; the fragment reads a ≥ b over ℂ as: a > b between real values, or a = b.",
+        obligations := [{ cmp := "a>=b and b>=c implies a>=c", theoremName := ``complex_geq_cmp }] }] }
 ]
 
 /-- Look up the entry of an OpenMath symbol.  Unknown symbols return `none`

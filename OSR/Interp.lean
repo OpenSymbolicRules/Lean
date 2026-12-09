@@ -152,7 +152,7 @@ noncomputable def Interp.complex : Interp ℂ where
   tanDefined z := Complex.cos z ≠ 0
   arctanDefined z := z ≠ Complex.I ∧ z ≠ -Complex.I
   lnDefined z := z ≠ 0
-  -- Not an OpenMath mapping (`relation1#gt` has no complex interpretation):
+  -- `relation1#gt` over ℂ (a provisional mapping, `Semantics.complexGt`):
   -- both operands real and ordered.
   lt z w := z.im = 0 ∧ w.im = 0 ∧ z.re < w.re
   toInt? := intValue?

@@ -62,10 +62,16 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
     ((e.interpretation? .boolean).isSome && (e.interpretation? .real).isNone)
 #guard [Domain.boolean, .real, .complex].all fun d =>
   Registry.mappingAssurance [⟨"logic1", "or"⟩] d == .formallyRelated
-#guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .unsupported
--- relation1#geq, like gt, has no complex interpretation.
+-- relation1#gt and relation1#geq hold over ℂ between real values only (provisional).
+#guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .provisional
 #guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .real == .formallyRelated
-#guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .complex == .unsupported
+#guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .complex == .provisional
+-- A domain without proof or counterexample is unproved when the entry says so or when
+-- the registry interprets every symbol there, unsupported otherwise.
+#guard Export.openStatus true .unsupported == .unproved
+#guard Export.openStatus false .provisional == .unproved
+#guard Export.openStatus false .reviewed == .unproved
+#guard Export.openStatus false .unsupported == .unsupported
 
 -- Symbols of an expression are collected without duplicates, in first-use order.
 #guard (Expr.symbols (.app2 .add (.pow (.app1 .sin (.var "x")) (.int 2))

@@ -85,7 +85,7 @@ unsafe def auditEntry (e : CatalogEntry) : MetaM (List Verification) := do
     match e.proofs.lookup d with
     | some thm => out := out ++ [← auditProof e d thm]
     | none =>
-      let status := if e.unproved.contains d then Status.unproved else Status.unsupported
+      let status := openStatus (e.unproved.contains d) (Registry.mappingAssurance e.rule.symbols d)
       out := out ++ [{ domain := d, status, theoremName := none, statement := none, axioms := [],
                        mappingAssurance := Registry.mappingAssurance e.rule.symbols d,
                        certified := false }]
@@ -719,7 +719,7 @@ unsafe def auditCalcEntry (e : Calculus.CEntry) : MetaM (List Verification) := d
             mappingAssurance := assurance, certified := false }
         out := out ++ [v]
       | none =>
-        let status := if e.unproved.contains d then Status.unproved else Status.unsupported
+        let status := openStatus (e.unproved.contains d) assurance
         let v : Verification :=
           { domain := d, status, theoremName := none, statement := none, axioms := [],
             mappingAssurance := assurance, certified := false }

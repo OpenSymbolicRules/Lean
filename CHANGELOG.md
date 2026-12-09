@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `p`), as v1 faithfulness requires.
 
 ### Changed
+- The exporter reports a domain without proof or counterexample as unproved
+  whenever the registry interprets every symbol of the rule there, and as
+  unsupported otherwise (`Export.openStatus`); before, an explicit `unproved`
+  mark was required.
 - `Algebra.normalize_sound_complex` and `Algebra.profileRules_sound_complex`
   now cover `Algebra.complexProfileRules`, the profile rules without
   `sqrt(a^2) ⟶ |a|`, which is false over ℂ once `arith1#root` has a complex
@@ -34,6 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Interpret `relation1#gt` and `relation1#geq` over ℂ provisionally, between
+  real values only (`Semantics.complexGt`, `complexGeq`, with transitivity
+  obligations): the order `Interp.complex.lt` already used by `Cond.Holds`.
+  2,165 Integration rules with an order condition get a complex mapping.
 - Refute 279 Integration rules over ℂ by transporting their real
   counterexamples: the same parameters and point, read as complex numbers,
   satisfy the conditions, the integrand is defined near the point

@@ -39,9 +39,8 @@ in OSRv1).
 - **Algebra.**  Done for the constructs below; the rest is open:
   - `transc1#ln` (positive argument over ℝ, nonzero over ℂ, principal branch)
     and `transc1#exp`: done;
-  - `relation1#gt` conditions, interpreted over ℝ only; the interpretation
-    carries an order and `relation1#gt` has no complex mapping, so a rule
-    using it is not certified over ℂ: done (the `Cond` type did not need to
+  - `relation1#gt` conditions, interpreted over ℝ, and over ℂ between real
+    values only (provisional mapping, since 2026-12): done (the `Cond` type did not need to
     become domain-indexed);
   - integer exponents: done.  `Expr.pow` takes an expression exponent,
     interpreted only where it is an integer (nonzero base if negative);

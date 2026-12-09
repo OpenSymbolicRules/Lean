@@ -29,6 +29,12 @@ inductive Status where
   | generationError
   deriving DecidableEq, Repr, BEq
 
+/-- The status of a domain without proof or counterexample: unproved when the entry marks it
+unproved or when the registry interprets every symbol of the rule there (assurance other than
+unsupported), unsupported otherwise. -/
+def openStatus (unproved : Bool) (a : Assurance) : Status :=
+  if unproved || a != .unsupported then .unproved else .unsupported
+
 /-- Stable key of a status. -/
 def Status.key : Status → String
   | .proved => "proved"
