@@ -807,6 +807,36 @@ check:
 	lake env leanchecker OSR.Handoff.Lp56ShiftRules
 	lake env leanchecker OSR.Handoff.Lp56Shift
 	lake env leanchecker OSR.Handoff.Lp56ShiftDomain
+	lake env leanchecker OSR.Handoff.Lp60Cx9
+	lake env leanchecker OSR.Handoff.Lp60Cx10
+	lake env leanchecker OSR.Handoff.Lp60Cx11
+	lake env leanchecker OSR.Handoff.Lp60Cx12
+	lake env leanchecker OSR.Handoff.Lp60Cx13
+	lake env leanchecker OSR.Handoff.Lp60Cx14
+	lake env leanchecker OSR.Handoff.Lp60Cx15
+	lake env leanchecker OSR.Handoff.Lp60Cx16
+	lake env leanchecker OSR.Handoff.Lp60Cx17
+	lake env leanchecker OSR.Handoff.Lp60Cx18
+	lake env leanchecker OSR.Handoff.Lp60Cx19
+	lake env leanchecker OSR.Handoff.Lp60Cx20
+	lake env leanchecker OSR.Handoff.Lp60Cx21
+	lake env leanchecker OSR.Handoff.Lp60Cx22
+	lake env leanchecker OSR.Handoff.Lp60Cx23
+	lake env leanchecker OSR.Handoff.Lp60Cx24
+	lake env leanchecker OSR.Handoff.Lp60Cx25
+	lake env leanchecker OSR.Handoff.Lp60Cx26
+	lake env leanchecker OSR.Handoff.Lp60Cx28
+	lake env leanchecker OSR.Handoff.Lp61Cx1
+	lake env leanchecker OSR.Handoff.Lp61Cx2
+	lake env leanchecker OSR.Handoff.Lp61Cx3
+	lake env leanchecker OSR.Handoff.Lp60Cx1
+	lake env leanchecker OSR.Handoff.Lp60Cx2
+	lake env leanchecker OSR.Handoff.Lp60Cx3
+	lake env leanchecker OSR.Handoff.Lp60Cx4
+	lake env leanchecker OSR.Handoff.Lp60Cx5
+	lake env leanchecker OSR.Handoff.Lp60Cx6
+	lake env leanchecker OSR.Handoff.Lp60Cx7
+	lake env leanchecker OSR.Handoff.Lp60Cx8
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

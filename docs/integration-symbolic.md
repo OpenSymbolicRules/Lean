@@ -209,3 +209,17 @@ maps a neighbourhood of `t` onto a neighbourhood of `0`) and proves six more rul
 denominators split into nonzero factors, and proves ten more. In Algebra,
 `sqrt(a^2) ⟶ |a|` is false over ℂ (`sqrtSqAbs_not_complex`), so the reference engine is proved
 sound over ℂ with `complexProfileRules`, which leaves it out.
+
+## Complex counterexamples transported from real ones
+
+Many rules refuted over ℝ fail over ℂ for the same reason: a division by zero or an undefined
+square root at a real point where the integrand is defined nearby. `OSR/Handoff/Lp60Cx*.lean` and
+`Lp61Cx*.lean` restate the real witness over ℂ (the same parameters and point, as complex
+numbers). The conditions are checked on `Interp.complex`; the integrand is defined near the point
+because it is differentiable there (`SymDeriv.eventually_defined` applied to `Calc.complex`, from the
+obligations `Ok` and `Defined` at the point); and the same part of the result, or the same residual
+integrand, is undefined at the point. Small helper lemmas evaluate the principal square root, sine and
+cosine of small integers through their real values. 279 rules (177 of the main catalogue, 102 of the
+RUBI 4.17.3.0 release) are refuted over ℂ this way; the witnesses that fail over ℂ (for instance a
+logarithm of a negative number, defined over ℂ) are left unproved.
+

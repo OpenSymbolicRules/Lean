@@ -34,6 +34,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Refute 279 Integration rules over ℂ by transporting their real
+  counterexamples: the same parameters and point, read as complex numbers,
+  satisfy the conditions, the integrand is defined near the point
+  (`SymDeriv.eventually_defined` with `Calc.complex`) and the same part of the
+  result or of a residual integrand is undefined there
+  (`OSR/Handoff/Lp60Cx*.lean`, `Lp61Cx*.lean`; 177 main-catalogue rules and 102
+  rules of the RUBI 4.17.3.0 release).
 
 - Record six RUBI 4.17.3.0 source cells with real counterexamples and five guard-strengthened variants with real proofs. The quarter-turn sine variant is also certified over the complex numbers.
 - Add 8 more RUBI 4.17.3.0 rules and 3 strengthened variants (lp55
