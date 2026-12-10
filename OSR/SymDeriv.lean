@@ -53,6 +53,10 @@ def d (x : String) : Expr → Expr
     .app2 .mul (.app1 .neg (.app2 .div (.app1 .sinh a) (.pow (.app1 .cosh a) (.int 2)))) (d x a)
   | .app1 .csch a =>
     .app2 .mul (.app1 .neg (.app2 .div (.app1 .cosh a) (.pow (.app1 .sinh a) (.int 2)))) (d x a)
+  | .app1 .coth a =>
+    .app2 .mul (.app1 .neg (.app2 .div (.int 1) (.pow (.app1 .sinh a) (.int 2)))) (d x a)
+  | .app1 .arctanh a =>
+    .app2 .mul (.app2 .div (.int 1) (.app2 .sub (.int 1) (.pow a (.int 2)))) (d x a)
   | .app1 _ _ => .int 0
   | .app2 .add a b => .app2 .add (d x a) (d x b)
   | .app2 .sub a b => .app2 .sub (d x a) (d x b)
@@ -110,6 +114,9 @@ structure Calc (I : Interp 𝕜) where
     HasStrictDerivAt (I.fn .sech) (-(I.fn .sinh z / I.fn .cosh z ^ (2 : ℤ))) z
   csch : ∀ z, fnOk .csch z →
     HasStrictDerivAt (I.fn .csch) (-(I.fn .cosh z / I.fn .sinh z ^ (2 : ℤ))) z
+  /-- `coth` and `arctanh` (the real interpretation leaves them out: `fnOk` is false). -/
+  coth : ∀ z, fnOk .coth z → HasStrictDerivAt (I.fn .coth) (-(1 / I.fn .sinh z ^ (2 : ℤ))) z
+  arctanh : ∀ z, fnOk .arctanh z → HasStrictDerivAt (I.fn .arctanh) (1 / (1 - z ^ (2 : ℤ))) z
   fnOpen : ∀ o z, fnOk o z → ∀ᶠ w in 𝓝 z, I.fnDefined o w
 
 variable {I : Interp 𝕜}
@@ -137,6 +144,8 @@ def Ok (C : Calc I) (x : String) (ρ : String → 𝕜) : Expr → Prop
   | .app1 .tanh a => Ok C x ρ a ∧ C.fnOk .tanh (eval I ρ a)
   | .app1 .sech a => Ok C x ρ a ∧ C.fnOk .sech (eval I ρ a)
   | .app1 .csch a => Ok C x ρ a ∧ C.fnOk .csch (eval I ρ a)
+  | .app1 .coth a => Ok C x ρ a ∧ C.fnOk .coth (eval I ρ a)
+  | .app1 .arctanh a => Ok C x ρ a ∧ C.fnOk .arctanh (eval I ρ a)
   | .app1 _ _ => False
   | .app2 .add a b => Ok C x ρ a ∧ Ok C x ρ b
   | .app2 .sub a b => Ok C x ρ a ∧ Ok C x ρ b
@@ -246,6 +255,16 @@ theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) 
       convert (C.csch _ h.2).comp t (ih h.1) using 1
       · rfl
       · simp only [d, eval, h2]
+    case coth =>
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      convert (C.coth _ h.2).comp t (ih h.1) using 1
+      · rfl
+      · simp only [d, eval, h2, Int.cast_one]
+    case arctanh =>
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      convert (C.arctanh _ h.2).comp t (ih h.1) using 1
+      · rfl
+      · simp only [d, eval, h2, Int.cast_one]
     all_goals exact (by simp [Ok] at h)
   | app2 o a b iha ihb =>
     intro h
@@ -361,6 +380,8 @@ noncomputable def Calc.real : Calc Interp.real where
     convert h using 1
     · funext w; simp [Interp.real, Fn.csch]
     · simp [Interp.real]; ring
+  coth _ hz := False.elim hz
+  arctanh _ hz := False.elim hz
   fnOpen o z hz := by
     cases o
     case sec => exact Real.continuous_cos.continuousAt.eventually_ne hz
@@ -435,7 +456,8 @@ noncomputable def Calc.complex : Calc Interp.complex where
     | .sec => Complex.cos z ≠ 0
     | .csc | .cot => Complex.sin z ≠ 0
     | .tanh | .sech => Complex.cosh z ≠ 0
-    | .csch => Complex.sinh z ≠ 0
+    | .csch | .coth => Complex.sinh z ≠ 0
+    | .arctanh => (1 + z) ∈ Complex.slitPlane ∧ (1 - z) ∈ Complex.slitPlane
     | _ => False
   sec z hz := by
     have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_cos z) hz
@@ -473,14 +495,46 @@ noncomputable def Calc.complex : Calc Interp.complex where
     convert h using 1
     · funext w; simp [Interp.complex, FnC.csch]
     · simp [Interp.complex]; ring
+  coth z hz := by
+    have h := (Complex.hasStrictDerivAt_cosh z).div (Complex.hasStrictDerivAt_sinh z) hz
+    refine h.congr_deriv ?_
+    have hc := Complex.cosh_sq_sub_sinh_sq z
+    show (Complex.sinh z * Complex.sinh z - Complex.cosh z * Complex.cosh z) / Complex.sinh z ^ 2 =
+      -(1 / Complex.sinh z ^ (2 : ℤ))
+    rw [zpow_ofNat]
+    field_simp
+    linear_combination -hc
+  arctanh z hz := by
+    have hz1 : (1 + z) ≠ 0 := Complex.slitPlane_ne_zero hz.1
+    have hz2 : (1 - z) ≠ 0 := Complex.slitPlane_ne_zero hz.2
+    have h1 : HasStrictDerivAt (fun w : ℂ => 1 + w) 1 z := (hasStrictDerivAt_id z).const_add 1
+    have h2 : HasStrictDerivAt (fun w : ℂ => 1 - w) (-1) z := (hasStrictDerivAt_id z).const_sub 1
+    have hl := ((h1.clog hz.1).sub (h2.clog hz.2)).div_const 2
+    refine hl.congr_deriv ?_
+    have h3 : (1 : ℂ) - z ^ 2 ≠ 0 := by
+      rw [show (1 : ℂ) - z ^ 2 = (1 + z) * (1 - z) by ring]
+      exact mul_ne_zero hz1 hz2
+    rw [zpow_ofNat]
+    field_simp
+    ring
   fnOpen o z hz := by
     cases o
     case sec => exact Complex.continuous_cos.continuousAt.eventually_ne hz
     case csc => exact Complex.continuous_sin.continuousAt.eventually_ne hz
     case cot => exact Complex.continuous_sin.continuousAt.eventually_ne hz
     case csch => exact Complex.continuous_sinh.continuousAt.eventually_ne hz
+    case coth => exact Complex.continuous_sinh.continuousAt.eventually_ne hz
     case tanh => exact Complex.continuous_cosh.continuousAt.eventually_ne hz
     case sech => exact Complex.continuous_cosh.continuousAt.eventually_ne hz
+    case arctanh =>
+      have h1 : ∀ᶠ w in 𝓝 z, (1 + w) ∈ Complex.slitPlane :=
+        (continuous_const.add continuous_id).continuousAt.preimage_mem_nhds
+          (Complex.isOpen_slitPlane.mem_nhds hz.1)
+      have h2 : ∀ᶠ w in 𝓝 z, (1 - w) ∈ Complex.slitPlane :=
+        (continuous_const.sub continuous_id).continuousAt.preimage_mem_nhds
+          (Complex.isOpen_slitPlane.mem_nhds hz.2)
+      filter_upwards [h1, h2] with w a b
+      exact ⟨a, b⟩
     all_goals exact hz.elim
 
 /-- Where `Ok` holds, definedness is an open condition: an expression defined at the point is
@@ -547,6 +601,14 @@ theorem eventually_defined (C : Calc I) (x : String) (env : String → 𝕜) (t 
       filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
       exact ⟨h1, h2⟩
     case csch =>
+      have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
+      filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
+      exact ⟨h1, h2⟩
+    case coth =>
+      have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
+      filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
+      exact ⟨h1, h2⟩
+    case arctanh =>
       have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
       filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
       exact ⟨h1, h2⟩

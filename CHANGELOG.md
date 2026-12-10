@@ -38,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Interpret `transc1#coth` over ℂ as `cosh z / sinh z` (formally related, CMP
+  `coth A = 1/tanh A`) and `transc1#arctanh` as the principal value
+  `(log (1 + z) - log (1 - z)) / 2` off its branch cuts (provisional), and
+  differentiate both over ℂ (`SymDeriv`: new `Calc` fields `coth` and
+  `arctanh`, the real calculus leaves them out).
 - Prove 15 Integration rules over ℂ whose order conditions now have a complex
   meaning, by the symbolic derivative (`OSR/Handoff/Lp63Gp*.lean`; 13
   main-catalogue rules and two RUBI 4.17.3.0 release rules).

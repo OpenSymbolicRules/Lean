@@ -62,6 +62,10 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
     ((e.interpretation? .boolean).isSome && (e.interpretation? .real).isNone)
 #guard [Domain.boolean, .real, .complex].all fun d =>
   Registry.mappingAssurance [⟨"logic1", "or"⟩] d == .formallyRelated
+-- transc1#coth is interpreted over ℂ as in the CMP; transc1#arctanh as the principal
+-- inverse hyperbolic tangent off its branch cuts (provisional).
+#guard Registry.mappingAssurance [⟨"transc1", "coth"⟩] .complex == .formallyRelated
+#guard Registry.mappingAssurance [⟨"transc1", "arctanh"⟩] .complex == .provisional
 -- relation1#gt and relation1#geq hold over ℂ between real values only (provisional).
 #guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .provisional
 #guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .real == .formallyRelated

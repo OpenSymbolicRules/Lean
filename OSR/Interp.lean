@@ -67,6 +67,11 @@ noncomputable def csch (z : ℂ) : ℂ := 1 / Complex.sinh z
 `z ^ (1/2) = exp (log z / 2)` (`0 ^ (1/2) = 0`); the fragment uses it off its
 branch cut, the negative reals. -/
 noncomputable def sqrt (z : ℂ) : ℂ := z ^ (2⁻¹ : ℂ)
+/-- `transc1#coth` over ℂ: `coth z = cosh z / sinh z` (equal to `1 / tanh z`). -/
+noncomputable def coth (z : ℂ) : ℂ := Complex.cosh z / Complex.sinh z
+/-- `transc1#arctanh` over ℂ: the principal value `(log (1 + z) - log (1 - z)) / 2`; the fragment
+uses it off its branch cuts, the real half-lines `(-∞, -1]` and `[1, ∞)`. -/
+noncomputable def arctanh (z : ℂ) : ℂ := (Complex.log (1 + z) - Complex.log (1 - z)) / 2
 
 end FnC
 
@@ -161,6 +166,7 @@ noncomputable def Interp.complex : Interp ℂ where
     | .sinh => Complex.sinh | .cosh => Complex.cosh | .tanh => Complex.tanh
     | .cot => Complex.cot
     | .sec => FnC.sec | .csc => FnC.csc | .sech => FnC.sech | .csch => FnC.csch
+    | .coth => FnC.coth | .arctanh => FnC.arctanh
     | _ => fun _ => 0
   -- sinh, cosh, tanh, cot and the reciprocals sec, csc, sech, csch have a complex
   -- interpretation here; the other functions do not.
@@ -169,7 +175,8 @@ noncomputable def Interp.complex : Interp ℂ where
     | .tanh | .sech => fun z => Complex.cosh z ≠ 0
     | .cot | .csc => fun z => Complex.sin z ≠ 0
     | .sec => fun z => Complex.cos z ≠ 0
-    | .csch => fun z => Complex.sinh z ≠ 0
+    | .csch | .coth => fun z => Complex.sinh z ≠ 0
+    | .arctanh => fun z => (1 + z) ∈ Complex.slitPlane ∧ (1 - z) ∈ Complex.slitPlane
     | _ => fun _ => False
   -- `arith1#root` with index 2: the principal square root, defined off its branch
   -- cut (the negative reals), where it is analytic, and at 0. Unlike `ln`, which is

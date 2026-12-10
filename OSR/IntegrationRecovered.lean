@@ -2910,34 +2910,34 @@ private def part11 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
   { rule := rubi_5_3_7_r53, ruleDecl := ``rubi_5_3_7_r53,
     proofs := [], unproved := [.real],
-    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#coth.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
+    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#coth is interpreted over ℂ as cosh z / sinh z, as in the CMP; no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
 private def part12 : List CEntry := [
   { rule := rubi_6_7_9_r46, ruleDecl := ``rubi_6_7_9_r46,
     proofs := [], unproved := [.real],
-    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#coth.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
+    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#coth is interpreted over ℂ as cosh z / sinh z, as in the CMP; no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
   { rule := rubi_6_7_9_r47, ruleDecl := ``rubi_6_7_9_r47,
     proofs := [], unproved := [.real],
-    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#coth.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
+    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#coth is interpreted over ℂ as cosh z / sinh z, as in the CMP; no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
   { rule := rubi_7_2_3_r3, ruleDecl := ``rubi_7_2_3_r3,
     proofs := [], unproved := [.real],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#arccosh.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
   { rule := rubi_7_3_7_r25, ruleDecl := ``rubi_7_3_7_r25,
     proofs := [], unproved := [.real],
-    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#arctanh.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
+    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
   { rule := rubi_7_3_7_r27, ruleDecl := ``rubi_7_3_7_r27,
     proofs := [], unproved := [.real],
-    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#arctanh, transc1#coth.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
+    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); transc1#coth is interpreted over ℂ as cosh z / sinh z, as in the CMP; no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
   { rule := rubi_7_3_7_r29, ruleDecl := ``rubi_7_3_7_r29,
     proofs := [], unproved := [.real],
-    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#arctanh.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
+    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
   { rule := rubi_7_3_7_r31, ruleDecl := ``rubi_7_3_7_r31,
     proofs := [], unproved := [.real],
-    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#arctanh, transc1#coth.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
+    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); transc1#coth is interpreted over ℂ as cosh z / sinh z, as in the CMP; no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
   { rule := rubi_7_3_7_r43, ruleDecl := ``rubi_7_3_7_r43,
     proofs := [], unproved := [.real],
-    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#arctanh.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
+    counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
 def entries : List CEntry :=

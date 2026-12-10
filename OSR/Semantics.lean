@@ -160,6 +160,10 @@ theorem complex_sech_cmp (z : ℂ) : FnC.sech z = 1 / Complex.cosh z := rfl
 theorem complex_csch_cmp (z : ℂ) : FnC.csch z = 1 / Complex.sinh z := rfl
 theorem complex_sec_cmp (z : ℂ) : FnC.sec z = 1 / Complex.cos z := rfl
 theorem complex_csc_cmp (z : ℂ) : FnC.csc z = 1 / Complex.sin z := rfl
+theorem complex_coth_cmp (z : ℂ) : FnC.coth z = 1 / Complex.tanh z := by
+  rw [FnC.coth, Complex.tanh_eq_sinh_div_cosh, one_div_div]
+theorem complex_arctanh_def (z : ℂ) :
+    FnC.arctanh z = (Complex.log (1 + z) - Complex.log (1 - z)) / 2 := rfl
 theorem real_arcsinh_cmp (x : ℝ) : Real.arsinh x = Real.log (x + Real.sqrt (1 + x ^ 2)) := rfl
 theorem real_root_cmp (a : ℝ) (h : 0 ≤ a) : Real.sqrt a ^ 2 = a := Real.sq_sqrt h
 theorem complex_root_cmp (a : ℂ) : FnC.sqrt a ^ 2 = a := Complex.cpow_ofNat_inv_pow a 2
@@ -491,7 +495,12 @@ def entries : List SymbolEntry := [
         definedness := "sinh x ≠ 0",
         justification := "Defined as in the CMP.",
         obligations := [
-          { cmp := "coth A = 1/tanh A", theoremName := ``real_coth_cmp }] }] },
+          { cmp := "coth A = 1/tanh A", theoremName := ``real_coth_cmp }] },
+      { domain := .complex, leanConst := ``OSR.FnC.coth, assurance := .formallyRelated,
+        definedness := "sinh z ≠ 0",
+        justification := "coth z = cosh z / sinh z, defined as in the CMP.",
+        obligations := [
+          { cmp := "coth A = 1/tanh A", theoremName := ``complex_coth_cmp }] }] },
   { symbol := ⟨"transc1", "sech"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``OSR.Fn.sech, assurance := .formallyRelated,
@@ -582,7 +591,13 @@ def entries : List SymbolEntry := [
     interpretations := [
       { domain := .real, leanConst := ``Real.artanh, assurance := .reviewed,
         definedness := "-1 < x < 1",
-        justification := "Mathlib's real inverse hyperbolic tangent on (-1, 1)." }] },
+        justification := "Mathlib's real inverse hyperbolic tangent on (-1, 1)." },
+      { domain := .complex, leanConst := ``OSR.FnC.arctanh, assurance := .provisional,
+        definedness := "1 + z and 1 - z off the negative reals (z off the cuts (-∞, -1] and [1, ∞))",
+        justification := "The principal inverse hyperbolic tangent (log (1 + z) - log (1 - z)) / 2, which agrees with the real one on (-1, 1). The fragment leaves it undefined on its branch cuts, where the principal value exists, as for the square root.",
+        obligations := [
+          { cmp := "(principal branch)", theoremName := ``complex_arctanh_def,
+            note := "not a CMP; the defining formula" }] }] },
   { symbol := ⟨"arith1", "root"⟩, arity := 2,
     fragment := "square root only (second argument 2); over ℂ the principal square root off its branch cut",
     interpretations := [

@@ -236,3 +236,14 @@ counterexample as unproved whenever the registry interprets every symbol of the 
 (`Export.openStatus`), and as unsupported otherwise. With order conditions interpreted, the transport of real counterexamples
 (previous section) refutes 593 more rules over ℂ (`OSR/Handoff/Lp62Cx*.lean`).
 
+## Inverse hyperbolic tangent and hyperbolic cotangent over ℂ
+
+`transc1#coth` is interpreted over ℂ as `cosh z / sinh z`, defined where `sinh z ≠ 0`; in Lean this
+equals `1 / tanh z` everywhere (`complex_coth_cmp`). `transc1#arctanh` is interpreted as the
+principal value `(log (1 + z) - log (1 - z)) / 2` (`OSR.FnC.arctanh`), which agrees with the real
+inverse hyperbolic tangent on `(-1, 1)`; as for the square root, the fragment leaves it undefined
+on its branch cuts `(-∞, -1]` and `[1, ∞)`, where it is not analytic (provisional mapping). The
+symbolic derivative has two new fields, `Calc.coth` and `Calc.arctanh`; the real calculus keeps
+them out (`fnOk` is false), the complex one proves `coth' = -1/sinh²` and `arctanh' = 1/(1 - z²)`
+off the cuts. 470 Integration rules contain `arctanh` and 67 contain `coth`.
+
