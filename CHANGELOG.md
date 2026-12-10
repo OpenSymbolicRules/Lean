@@ -38,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Refute 177 more Integration rules over ℂ, which contain `coth` or `arctanh`,
+  by transporting their real counterexamples (`OSR/Handoff/Lp64Cx*.lean`).
 - Interpret `transc1#coth` over ℂ as `cosh z / sinh z` (formally related, CMP
   `coth A = 1/tanh A`) and `transc1#arctanh` as the principal value
   `(log (1 + z) - log (1 - z)) / 2` off its branch cuts (provisional), and
