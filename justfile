@@ -869,6 +869,13 @@ check:
 	lake env leanchecker OSR.Handoff.Lp62Cx6
 	lake env leanchecker OSR.Handoff.Lp62Cx7
 	lake env leanchecker OSR.Handoff.Lp62Cx8
+	lake env leanchecker OSR.Handoff.Lp63Gp32a
+	lake env leanchecker OSR.Handoff.Lp63Gp32c
+	lake env leanchecker OSR.Handoff.Lp63Gp32d
+	lake env leanchecker OSR.Handoff.Lp63Gp32g
+	lake env leanchecker OSR.Handoff.Lp63Gp32j
+	lake env leanchecker OSR.Handoff.Lp63Gp28
+	lake env leanchecker OSR.Handoff.Lp63Gp29
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

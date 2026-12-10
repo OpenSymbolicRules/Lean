@@ -112,6 +112,11 @@ import OSR.Handoff.Lp62Cx30
 import OSR.Handoff.Lp62Cx31
 import OSR.Handoff.Lp62Cx32
 import OSR.Handoff.Lp62Cx33
+import OSR.Handoff.Lp63Gp32a
+import OSR.Handoff.Lp63Gp32c
+import OSR.Handoff.Lp63Gp32d
+import OSR.Handoff.Lp63Gp32g
+import OSR.Handoff.Lp63Gp32j
 
 /-! # Integration evidence of lot lp37
 
@@ -2210,7 +2215,46 @@ def evidence : List Evidence := [
     findings := ["complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and a residual integrand is undefined there (Lean theorem OSR.Lp62Cx33.rubi479r50_counterexample_complex)."] },
   { id := "integration.rubi_6_7_9_r51",
     counterexamples := [(.complex, ``OSR.Lp62Cx33.rubi679r51_counterexample_complex)],
-    findings := ["complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and a residual integrand is undefined there (Lean theorem OSR.Lp62Cx33.rubi679r51_counterexample_complex)."] }]
+    findings := ["complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and a residual integrand is undefined there (Lean theorem OSR.Lp62Cx33.rubi679r51_counterexample_complex)."] },
+  { id := "integration.rubi_4_5_10_r5_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32a.rubi4510r5Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32a.rubi4510r5Nondeg_complex)."] },
+  { id := "integration.rubi_4_7_6_r19_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32c.rubi476r19Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32c.rubi476r19Nondeg_complex)."] },
+  { id := "integration.rubi_4_7_6_r21_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32c.rubi476r21Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32c.rubi476r21Nondeg_complex)."] },
+  { id := "integration.rubi_4_7_6_r9_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32c.rubi476r9Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32c.rubi476r9Nondeg_complex)."] },
+  { id := "integration.rubi_1_2_1_4_r70_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32d.rubi1214r70Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32d.rubi1214r70Nondeg_complex)."] },
+  { id := "integration.rubi_4_7_6_r18_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32d.rubi476r18Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32d.rubi476r18Nondeg_complex)."] },
+  { id := "integration.rubi_4_7_6_r20_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32d.rubi476r20Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32d.rubi476r20Nondeg_complex)."] },
+  { id := "integration.rubi_4_7_6_r8_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32d.rubi476r8Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32d.rubi476r8Nondeg_complex)."] },
+  { id := "integration.rubi_1_1_1_7_r14_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32d.rubi1117r14Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32d.rubi1117r14Nondeg_complex)."] },
+  { id := "integration.rubi_4_1_5_r29_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32g.rubi415r29Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32g.rubi415r29Nondeg_complex)."] },
+  { id := "integration.rubi_4_1_5_r30_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32g.rubi415r30Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32g.rubi415r30Nondeg_complex)."] },
+  { id := "integration.rubi_6_7_6_r18_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32j.rubi676r18Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32j.rubi676r18Nondeg_complex)."] },
+  { id := "integration.rubi_6_7_6_r20_nondegenerate",
+    proofs := [(.complex, ``OSR.Lp63Gp32j.rubi676r20Nondeg_complex)],
+    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32j.rubi676r20Nondeg_complex)."] }]
 
 /-- Findings that only record that a domain is still open. -/
 def stale : Domain → String → Bool

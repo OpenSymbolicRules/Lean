@@ -38,6 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Prove 15 Integration rules over ℂ whose order conditions now have a complex
+  meaning, by the symbolic derivative (`OSR/Handoff/Lp63Gp*.lean`; 13
+  main-catalogue rules and two RUBI 4.17.3.0 release rules).
 - Refute 593 more Integration rules over ℂ by the same transport of real
   counterexamples, now that their order conditions have a complex meaning
   (`OSR/Handoff/Lp62Cx*.lean`; 360 main-catalogue rules and 233 rules of the

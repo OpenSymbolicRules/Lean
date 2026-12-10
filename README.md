@@ -19,7 +19,7 @@ Status: **pilot** (`1.0.0-alpha.1` format).  Five rule sets are migrated:
 | Algebra (20 migrated, 4 authored) | 24 | 24 / 24 | 18 / 18 | 0 |
 | Logic (domain 𝔹) | 39 | 39 / 39 in 𝔹 | — | 0 |
 | Calculus | 30 | 29 / 29 (+1 counterexample) | 17 / 17 | 3 |
-| Integration (RUBI: 2355 v0.1 rules considered and 1017 release-addressed entries, 1224 strengthened and 14 corrected variants; four order-free generalizations) | 4096 | 1800 / 1800 (+2296 counterexamples, 0 unproved) | 745 / 419 (+1517 counterexamples, 1788 unproved, 46 unsupported) | 532 |
+| Integration (RUBI: 2355 v0.1 rules considered and 1017 release-addressed entries, 1224 strengthened and 14 corrected variants; four order-free generalizations) | 4096 | 1800 / 1800 (+2296 counterexamples, 0 unproved) | 760 / 419 (+1517 counterexamples, 1773 unproved, 46 unsupported) | 532 |
 
 `tan(arctan z) = z` over ℂ is proved but not certified, because the mapping of
 `transc1#arctan` to `Complex.arctan` is provisional.  `ln(ab) = ln a + ln b`

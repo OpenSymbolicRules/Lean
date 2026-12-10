@@ -292,6 +292,8 @@ import OSR.Handoff.Lp62Cx5
 import OSR.Handoff.Lp62Cx6
 import OSR.Handoff.Lp62Cx7
 import OSR.Handoff.Lp62Cx8
+import OSR.Handoff.Lp63Gp28
+import OSR.Handoff.Lp63Gp29
 
 /-! # Integration rules of the RUBI 4.17.3.0 release
 
@@ -1094,10 +1096,11 @@ def entries2 : List CEntry := [
       "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent.",
       "complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and the result is undefined there (Lean theorem OSR.Lp62Cx2.r61_counterexample_complex)."] },
   { rule := OSR.Lp55Quadratic.pole, ruleDecl := ``OSR.Lp55Quadratic.pole,
-    proofs := [(.real, ``OSR.Lp55Quadratic.pole_real)],
+    proofs := [(.real, ``OSR.Lp55Quadratic.pole_real), (.complex, ``OSR.Lp63Gp29.pole_complex)],
     findings := [
       "independence: the v1 scalar environment keeps p independent of x in addition to the printed FreeQ list.",
-      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain."] },
+      "scope: the checked OSR power interpretation accepts integer exponents on the defined source domain.",
+      "complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp29.pole_complex)."] },
   { rule := OSR.Lp43Algebra.r1128c23, ruleDecl := ``OSR.Lp43Algebra.r1128c23,
     proofs := [(.real, ``OSR.Lp43AlgebraSplits.r1128c23_real), (.complex, ``OSR.Lp43AlgebraSplits.r1128c23_complex)],
     findings := [
@@ -4395,10 +4398,11 @@ def entries6 : List CEntry := [
     findings := [
       "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
   { rule := OSR.Lp54Tangent.r30, ruleDecl := ``OSR.Lp54Tangent.r30,
-    proofs := [(.real, ``OSR.Lp54Tangent.r30_real)],
+    proofs := [(.real, ``OSR.Lp54Tangent.r30_real), (.complex, ``OSR.Lp63Gp28.r30_complex)],
     findings := [
       "independence: the v1 scalar environment keeps n constant in x in addition to the source FreeQ list.",
-      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions."] },
+      "vacuous: over the reals a²+b²=0 forces a=b=0, contradicting bc−ad≠0 in the original conditions.",
+      "complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp28.r30_complex)."] },
   { rule := OSR.Lp54Tangent.r31, ruleDecl := ``OSR.Lp54Tangent.r31,
     proofs := [(.real, ``OSR.Lp54Tangent.r31_real)],
     findings := [
