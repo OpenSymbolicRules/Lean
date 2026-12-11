@@ -897,6 +897,20 @@ check:
 	lake env leanchecker OSR.Handoff.Lp64Cx28
 	lake env leanchecker OSR.Handoff.Lp64Cx1
 	lake env leanchecker OSR.Handoff.Lp64Cx3
+	lake env leanchecker OSR.Handoff.Lp66Cx4
+	lake env leanchecker OSR.Handoff.Lp66Cx5
+	lake env leanchecker OSR.Handoff.Lp66Cx6
+	lake env leanchecker OSR.Handoff.Lp66Cx7
+	lake env leanchecker OSR.Handoff.Lp66Cx8
+	lake env leanchecker OSR.Handoff.Lp66Cx9
+	lake env leanchecker OSR.Handoff.Lp66Cx10
+	lake env leanchecker OSR.Handoff.Lp66Cx11
+	lake env leanchecker OSR.Handoff.Lp66Cx12
+	lake env leanchecker OSR.Handoff.Lp66Cx13
+	lake env leanchecker OSR.Handoff.Lp66Cx14
+	lake env leanchecker OSR.Handoff.Lp66Cx1
+	lake env leanchecker OSR.Handoff.Lp66Cx2
+	lake env leanchecker OSR.Handoff.Lp66Cx3
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

@@ -38,6 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Refute 127 more Integration rules over ℂ, which contain `arcsin`, `arccos` or
+  `arcsinh`, by transporting their real counterexamples
+  (`OSR/Handoff/Lp66Cx*.lean`).
 - Interpret `transc1#arcsin`, `transc1#arccos` and `transc1#arcsinh` over ℂ as
   their principal values (`-i log (i z + sqrt (1 - z²))`, `π/2 - arcsin z`,
   `log (z + sqrt (z² + 1))`) off their branch cuts (provisional), and
