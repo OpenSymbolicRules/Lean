@@ -38,6 +38,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Interpret `transc1#arcsin`, `transc1#arccos` and `transc1#arcsinh` over ℂ as
+  their principal values (`-i log (i z + sqrt (1 - z²))`, `π/2 - arcsin z`,
+  `log (z + sqrt (z² + 1))`) off their branch cuts (provisional), and
+  differentiate them there (`SymDeriv.Calc.complex`: `asin`, `acos` and the new
+  field `arcsinh`). The principal square root has a positive real part off its
+  cut (`FnC.sqrt_re_pos`), which keeps the logarithm off its cut.
 - Refute 177 more Integration rules over ℂ, which contain `coth` or `arctanh`,
   by transporting their real counterexamples (`OSR/Handoff/Lp64Cx*.lean`).
 - Interpret `transc1#coth` over ℂ as `cosh z / sinh z` (formally related, CMP

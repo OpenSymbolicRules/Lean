@@ -66,6 +66,9 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
 -- inverse hyperbolic tangent off its branch cuts (provisional).
 #guard Registry.mappingAssurance [⟨"transc1", "coth"⟩] .complex == .formallyRelated
 #guard Registry.mappingAssurance [⟨"transc1", "arctanh"⟩] .complex == .provisional
+-- arcsin, arccos and arcsinh: principal values off their branch cuts (provisional).
+#guard [⟨"transc1", "arcsin"⟩, ⟨"transc1", "arccos"⟩, ⟨"transc1", "arcsinh"⟩].all fun s =>
+  Registry.mappingAssurance [s] .complex == .provisional
 -- relation1#gt and relation1#geq hold over ℂ between real values only (provisional).
 #guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .provisional
 #guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .real == .formallyRelated

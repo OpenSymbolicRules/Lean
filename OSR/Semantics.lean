@@ -162,6 +162,10 @@ theorem complex_sec_cmp (z : ℂ) : FnC.sec z = 1 / Complex.cos z := rfl
 theorem complex_csc_cmp (z : ℂ) : FnC.csc z = 1 / Complex.sin z := rfl
 theorem complex_coth_cmp (z : ℂ) : FnC.coth z = 1 / Complex.tanh z := by
   rw [FnC.coth, Complex.tanh_eq_sinh_div_cosh, one_div_div]
+theorem complex_arcsin_def (z : ℂ) :
+    FnC.arcsin z = -Complex.I * Complex.log (Complex.I * z + FnC.sqrt (1 - z ^ 2)) := rfl
+theorem complex_arccos_def (z : ℂ) : FnC.arccos z = (Real.pi : ℂ) / 2 - FnC.arcsin z := rfl
+theorem complex_arcsinh_cmp (z : ℂ) : FnC.arcsinh z = Complex.log (z + FnC.sqrt (z ^ 2 + 1)) := rfl
 theorem complex_arctanh_def (z : ℂ) :
     FnC.arctanh z = (Complex.log (1 + z) - Complex.log (1 - z)) / 2 := rfl
 theorem real_arcsinh_cmp (x : ℝ) : Real.arsinh x = Real.log (x + Real.sqrt (1 + x ^ 2)) := rfl
@@ -567,21 +571,33 @@ def entries : List SymbolEntry := [
         definedness := "-1 ≤ x ≤ 1 (Lean clamps outside)",
         justification := "Mathlib's real arcsine, the inverse of sin on [-π/2, π/2].",
         obligations := [
-          { cmp := "x in [-(pi/2),(pi/2)] implies arcsin(sin x) = x", theoremName := ``Real.arcsin_sin }] }] },
+          { cmp := "x in [-(pi/2),(pi/2)] implies arcsin(sin x) = x", theoremName := ``Real.arcsin_sin }] },
+      { domain := .complex, leanConst := ``OSR.FnC.arcsin, assurance := .provisional,
+        definedness := "1 - z² off the negative reals (z off the cuts (-∞, -1] and [1, ∞))",
+        justification := "The principal arcsine -i log (i z + sqrt (1 - z²)), which agrees with the real one on (-1, 1); the fragment leaves it undefined on its branch cuts.",
+        obligations := [{ cmp := "(principal branch)", theoremName := ``complex_arcsin_def, note := "not a CMP; the defining formula" }] }] },
   { symbol := ⟨"transc1", "arccos"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.arccos, assurance := .formallyRelated,
         definedness := "-1 ≤ x ≤ 1 (Lean clamps outside)",
         justification := "Mathlib's real arccosine, the inverse of cos on [0, π].",
         obligations := [
-          { cmp := "x in [0,pi] implies arccos(cos x) = x", theoremName := ``Real.arccos_cos }] }] },
+          { cmp := "x in [0,pi] implies arccos(cos x) = x", theoremName := ``Real.arccos_cos }] },
+      { domain := .complex, leanConst := ``OSR.FnC.arccos, assurance := .provisional,
+        definedness := "1 - z² off the negative reals (the cuts of arcsin)",
+        justification := "The principal arccosine π/2 - arcsin z, with the cuts of the principal arcsine.",
+        obligations := [{ cmp := "(principal branch)", theoremName := ``complex_arccos_def, note := "not a CMP; arccos z = π/2 - arcsin z" }] }] },
   { symbol := ⟨"transc1", "arcsinh"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.arsinh, assurance := .formallyRelated,
         definedness := "everywhere",
         justification := "Mathlib's real inverse hyperbolic sine.",
         obligations := [
-          { cmp := "arcsinh z = ln(z + sqrt(1+z^2))", theoremName := ``real_arcsinh_cmp }] }] },
+          { cmp := "arcsinh z = ln(z + sqrt(1+z^2))", theoremName := ``real_arcsinh_cmp }] },
+      { domain := .complex, leanConst := ``OSR.FnC.arcsinh, assurance := .provisional,
+        definedness := "z² + 1 off the negative reals (z off the cuts of the imaginary axis beyond ±i)",
+        justification := "The principal inverse hyperbolic sine log (z + sqrt (z² + 1)) of the CMP, with the principal logarithm and square root; the fragment leaves it undefined on its branch cuts.",
+        obligations := [{ cmp := "arcsinh z = ln(z + sqrt(1+z^2))", theoremName := ``complex_arcsinh_cmp }] }] },
   { symbol := ⟨"transc1", "arccosh"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.arcosh, assurance := .reviewed,

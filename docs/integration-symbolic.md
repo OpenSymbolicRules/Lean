@@ -247,3 +247,16 @@ symbolic derivative has two new fields, `Calc.coth` and `Calc.arctanh`; the real
 them out (`fnOk` is false), the complex one proves `coth' = -1/sinh²` and `arctanh' = 1/(1 - z²)`
 off the cuts. 470 Integration rules contain `arctanh` and 67 contain `coth`.
 
+## Inverse sine, cosine and hyperbolic sine over ℂ
+
+`transc1#arcsin`, `transc1#arccos` and `transc1#arcsinh` are interpreted over ℂ as their principal
+values: `arcsin z = -i log (i z + sqrt (1 - z²))`, `arccos z = π/2 - arcsin z` and
+`arcsinh z = log (z + sqrt (z² + 1))` (the CMP of `arcsinh`), with the principal logarithm and square
+root. The fragment uses them off their branch cuts, where `1 - z²` (respectively `z² + 1`) is off
+the negative reals (provisional mapping). There the principal square root `s` has a positive real
+part (`FnC.sqrt_re_pos`); since `(i z + s)(-i z + s) = 1` (respectively `(z + s)(-z + s) = 1`), the
+argument of the logarithm has a positive real part too, so the logarithm is differentiable, and the
+derivatives are `1/sqrt (1 - z²)`, `-1/sqrt (1 - z²)` and `1/sqrt (z² + 1)`
+(`FnC.hasStrictDerivAt_arcsin`, `hasStrictDerivAt_arcsinh`). `transc1#arccosh` keeps no complex
+interpretation.
+
