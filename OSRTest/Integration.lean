@@ -85,7 +85,7 @@ open OSR OSR.Calculus OSR.Integration
 
 -- Corrected variants (V1-R-005g): each changes the replacement of a refuted parent, keeps its
 -- pattern, legacy identifier and conditions, and is proved.
-#guard IntegrationCorrected.entries.length == 59
+#guard IntegrationCorrected.entries.length == 63
 #guard IntegrationCorrected.entries.all fun v =>
   -- Use the parent named in the finding. A shorter prefix can be an unrelated
   -- rule (power vs power_binomial_times_linear), or the parent's own ancestor.
@@ -1226,7 +1226,11 @@ private def rules : List CRule :=
   "integration.rubi_3_1_2_r10_raise",
   "integration.release4173_1_2_1_3_r54_transfer",
   "integration.rubi_1_2_3_4_r35_weight",
-  "integration.rubi_1_2_3_4_r39_weight"]
+  "integration.rubi_1_2_3_4_r39_weight",
+  "integration.rubi_4_1_2_1_r89_transfer",
+  "integration.release4173_4_1_2_1_r92_transfer",
+  "integration.rubi_4_1_2_2_r87_transfer",
+  "integration.rubi_4_1_1_2_r22_primitive"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),
