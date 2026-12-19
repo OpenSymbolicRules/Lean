@@ -132,6 +132,11 @@ def entries : List CEntry := [
     findings := [
       "corrected: corrects integration.release4173_1_1_2_8_r112: when d = 0 replace the division by d by extraction of c^n.",
       recFinding] },
+  { rule := OSR.ConstantFactor.sineFactor, ruleDecl := ``OSR.ConstantFactor.sineFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.sineFactor_real), (.complex, ``OSR.ConstantFactor.sineFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_5_1_6_r3: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
   { rule := OSR.ConstantFactor.oneFactor, ruleDecl := ``OSR.ConstantFactor.oneFactor,
     proofs := [(.real, ``OSR.ConstantFactor.oneFactor_real), (.complex, ``OSR.ConstantFactor.oneFactor_complex)],
     findings := [
@@ -195,6 +200,11 @@ def entries : List CEntry := [
       "corrected: corrects integration.rubi_3_1_2_r10: when b n (p+1) ≠ 0 raise the logarithm power by parts without forming (m+1)/n.",
       recFinding,
       "complex: counterexample at x = -1, a = p = 0, m = -1, b = c = d = n = 1: the result reduces locally to the discontinuous principal logarithm."] },
+  { rule := OSR.ConstantFactor.tanFactor, ruleDecl := ``OSR.ConstantFactor.tanFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.tanFactor_real), (.complex, ``OSR.ConstantFactor.tanFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_5_3_5_r9: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
   { rule := OSR.MixedTransfer.negativePoleTransfer, ruleDecl := ``OSR.MixedTransfer.negativePoleTransfer,
     proofs := [(.real, ``OSR.MixedTransfer.negativePoleTransfer_real), (.complex, ``OSR.MixedTransfer.negativePoleTransfer_complex)],
     findings := [
@@ -235,6 +245,6 @@ theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 end OSR.ProductCorrections

@@ -34,6 +34,38 @@ def outer (op : Op1) (k : String) (u : Expr) : Expr :=
   .pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 op u))) (.var k)
 def linear : Expr := .pow (affine "e" "f") (.var "m")
 
+def sineFactor : CRule where
+  id := "integration.rubi_5_1_6_r3_constant"
+  legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:3"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul linear (outer .arcsin "n" (affine "c" "d"))
+  result := .app2 .mul (outer .arcsin "n" (.var "c")) (.var "I1")
+  integrals := [("I1", linear)]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n"]
+  conditions := [.eq (.var "d") (.int 0)]
+  priority := 19338
+  description := "RUBI 5.1.6 #3: remove a constant arcsin factor"
+  provenance := {method := .derived, sources := [
+    {name := "OpenSymbolicRules/Integration", revision := some "f84ed2a81702836c019e647e0a586b8d576ae7c6", license := some "MIT",
+     locator := "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:3"},
+    {name := "Rubi", revision := some "4.16.1", license := some "MIT",
+     locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#3"}]}
+
+theorem sineFactor_holds (C : Calc I) : sineFactor.HoldsIn I := by
+  refine extract C sineFactor.conditions linear (outer .arcsin "n" (affine "c" "d"))
+    (outer .arcsin "n" (.var "c")) (by decide) (by simp [linear, affine, Defined, Ok, Expr.varList, imp_iff_not_or, or_comm]) ?_
+  intro env hc t
+  have hd := hc (.eq (.var "d") (.int 0)) (by simp [sineFactor])
+  norm_num [Cond.Holds, Defined, eval] at hd
+  simp [outer, affine, Defined, eval, hd]
+
+theorem sineFactor_real : sineFactor.Holds .real :=
+  sineFactor_holds Calc.real
+
+theorem sineFactor_complex : sineFactor.Holds .complex :=
+  sineFactor_holds Calc.complex
+
 def onePower : Expr := .pow (affine "d" "e") (.var "m")
 def twoPowers : Expr := .app2 .mul onePower (.pow (affine "f" "g") (.var "n"))
 def scalar : Expr := .pow (.var "a") (.var "p")
@@ -104,5 +136,39 @@ theorem twoFactors_real : twoFactors.Holds .real :=
 
 theorem twoFactors_complex : twoFactors.Holds .complex :=
   twoFactors_holds Calc.complex
+
+def tanFactor : CRule where
+  id := "integration.rubi_5_3_5_r9_constant"
+  legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p:9"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul linear (outer .arctan "p" (affine "c" "d"))
+  result := .app2 .mul (outer .arctan "p" (.var "c")) (.var "I1")
+  integrals := [("I1", linear)]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "p"]
+  conditions := [.int (.var "p"),
+    .gt (.var "p") (.int 0),
+    .eq (.var "d") (.int 0)]
+  priority := 19093
+  description := "RUBI 5.3.5 #9: remove a constant arctan factor"
+  provenance := {method := .derived, sources := [
+    {name := "OpenSymbolicRules/Integration", revision := some "f84ed2a81702836c019e647e0a586b8d576ae7c6", license := some "MIT",
+     locator := "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p:9"},
+    {name := "Rubi", revision := some "4.16.1", license := some "MIT",
+     locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p.m#9"}]}
+
+theorem tanFactor_holds (C : Calc I) : tanFactor.HoldsIn I := by
+  refine extract C tanFactor.conditions linear (outer .arctan "p" (affine "c" "d"))
+    (outer .arctan "p" (.var "c")) (by decide) (by simp [linear, affine, Defined, Ok, Expr.varList, imp_iff_not_or, or_comm]) ?_
+  intro env hc t
+  have hd := hc (.eq (.var "d") (.int 0)) (by simp [tanFactor])
+  norm_num [Cond.Holds, Defined, eval] at hd
+  simp [outer, affine, Defined, eval, hd]
+
+theorem tanFactor_real : tanFactor.Holds .real :=
+  tanFactor_holds Calc.real
+
+theorem tanFactor_complex : tanFactor.Holds .complex :=
+  tanFactor_holds Calc.complex
 
 end OSR.ConstantFactor
