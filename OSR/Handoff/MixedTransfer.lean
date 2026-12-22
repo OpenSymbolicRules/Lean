@@ -98,4 +98,106 @@ theorem releaseBinomialTransfer_real : releaseBinomialTransfer.Holds .real :=
 theorem releaseBinomialTransfer_complex : releaseBinomialTransfer.Holds .complex :=
   binomialTransfer_holds Calc.complex
 
+def quadratic : Expr := .pow (.app2 .add (affine "a" "b")
+  (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")
+
+def weighted (k : Expr) : Expr := .app2 .mul (.pow (affine "d" "e") k) quadratic
+
+def quadraticTransfer : CRule where
+  id := "integration.release4173_1_2_1_3_r57_transfer"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:57"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul (.app2 .mul (.pow (affine "d" "e") (.var "m")) (affine "f" "g")) quadratic
+  result := combine "d" "e" "f" "g"
+  integrals := [("I1", weighted (.var "m")), ("I2", weighted (increment "m"))]
+  independent := ["a", "b", "c", "d", "e", "f", "g", "m", "p"]
+  conditions := [.gt (.int (-1)) (.var "m"),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0)]
+  priority := 1274
+  description := "RUBI 1.2.1.3 #57: eliminate f+g x without dividing by a resultant"
+  provenance := {method := .derived, sources := [
+    {name := "Rubi", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT",
+     locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#57"}]}
+
+def negativeQuadraticTransfer : CRule where
+  id := "integration.release4173_1_2_1_3_r55_transfer"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:55"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul (.app2 .mul (.pow (affine "d" "e") (.var "m")) (affine "f" "g")) quadratic
+  result := combine "d" "e" "f" "g"
+  integrals := [("I1", weighted (.var "m")), ("I2", weighted (increment "m"))]
+  independent := ["a", "b", "c", "d", "e", "f", "g", "m", "p"]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0)]
+  priority := 1272
+  description := "RUBI 1.2.1.3 #55: eliminate f+g x without dividing by the discriminant"
+  provenance := {method := .derived, sources := [
+    {name := "Rubi", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT",
+     locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#55"}]}
+
+theorem quadraticTransfer_holds (C : Calc I) (cs : List Cond) (hs : Cond.ne (.var "e") (.int 0) ∈ cs) :
+    AntiderivRecHolds I "x" cs quadraticTransfer.body quadraticTransfer.result quadraticTransfer.integrals := by
+  refine antiderivRec_lin2 C _ (weighted (.var "m")) (weighted (increment "m"))
+    (offset "d" "e" "f" "g") (ratio "e" "g") (by decide) (by decide) ?_
+  intro env hcs t hF
+  have he := hcs _ hs
+  norm_num [Cond.Holds, Defined, eval] at he
+  have h0 := hF.self_of_nhds
+  rcases hm : I.toInt? (env "m") with _ | m
+  · simp [quadraticTransfer, affine, quadratic, Defined, eval, hm] at h0
+  rcases hp : I.toInt? (env "p") with _ | p
+  · simp [quadraticTransfer, affine, quadratic, Defined, eval, hp] at h0
+  have two : I.toInt? (2 : 𝕜) = some 2 := (I.toInt?_eq _ _).mpr (by simp)
+  norm_num [quadraticTransfer, quadratic, affine, Defined, eval, hm, hp, two] at h0
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals norm_num [quadraticTransfer, weighted, quadratic, affine, offset, ratio, increment,
+    Defined, Ok, eval, Expr.varList, hm, hp, readNext hm, readInv, two, he]
+  all_goals try solve | grind -ring
+  rw [raisePower _ m h0.1, exchange (env "d") _ (env "f") (env "g") t he]
+  ring
+
+theorem quadraticTransfer_real : quadraticTransfer.Holds .real :=
+  quadraticTransfer_holds Calc.real quadraticTransfer.conditions (by simp [quadraticTransfer])
+
+theorem quadraticTransfer_complex : quadraticTransfer.Holds .complex :=
+  quadraticTransfer_holds Calc.complex quadraticTransfer.conditions (by simp [quadraticTransfer])
+
+theorem negativeQuadraticTransfer_real : negativeQuadraticTransfer.Holds .real :=
+  quadraticTransfer_holds Calc.real negativeQuadraticTransfer.conditions (by simp [negativeQuadraticTransfer])
+
+theorem negativeQuadraticTransfer_complex : negativeQuadraticTransfer.Holds .complex :=
+  quadraticTransfer_holds Calc.complex negativeQuadraticTransfer.conditions (by simp [negativeQuadraticTransfer])
+
+def negativePoleTransfer : CRule where
+  id := "integration.release4173_1_2_1_3_r54_transfer"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:54"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul (.app2 .mul (.pow (affine "d" "e") (.var "m")) (affine "f" "g")) quadratic
+  result := combine "d" "e" "f" "g"
+  integrals := [("I1", weighted (.var "m")), ("I2", weighted (increment "m"))]
+  independent := ["a", "b", "c", "d", "e", "f", "g", "m", "p"]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .gt (.var "m") (.int 0),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0)]
+  priority := 1271
+  description := "RUBI 1.2.1.3 #54: absorb the numerator into the linear power"
+  provenance := {method := .derived, sources := [
+    {name := "Rubi", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT",
+     locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#54"}]}
+
+theorem negativePoleTransfer_real : negativePoleTransfer.Holds .real :=
+  quadraticTransfer_holds Calc.real negativePoleTransfer.conditions (by simp [negativePoleTransfer])
+
+theorem negativePoleTransfer_complex : negativePoleTransfer.Holds .complex :=
+  quadraticTransfer_holds Calc.complex negativePoleTransfer.conditions (by simp [negativePoleTransfer])
+
 end OSR.MixedTransfer
