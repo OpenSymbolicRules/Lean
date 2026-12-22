@@ -172,6 +172,8 @@ check:
 	lake env leanchecker OSR.Handoff.NumeratorReduction
 	lake env leanchecker OSR.Handoff.QuadraticHermite
 	lake env leanchecker OSR.Handoff.PolynomialEndpoints
+	lake env leanchecker OSR.Handoff.LogWeight
+	lake env leanchecker OSR.Handoff.LogRaise
 	lake env leanchecker OSR.Handoff.TrinomialWeight
 	lake env leanchecker OSR.Handoff.ProductCorrections
 	lake env leanchecker OSR.Handoff.ScaleReduction

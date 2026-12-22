@@ -85,7 +85,7 @@ open OSR OSR.Calculus OSR.Integration
 
 -- Corrected variants (V1-R-005g): each changes the replacement of a refuted parent, keeps its
 -- pattern, legacy identifier and conditions, and is proved.
-#guard IntegrationCorrected.entries.length == 56
+#guard IntegrationCorrected.entries.length == 59
 #guard IntegrationCorrected.entries.all fun v =>
   -- Use the parent named in the finding. A shorter prefix can be an unrelated
   -- rule (power vs power_binomial_times_linear), or the parent's own ancestor.
@@ -1221,6 +1221,9 @@ private def rules : List CRule :=
   "integration.release4173_1_2_1_2_r68_cubic",
   "integration.linear_power_constant",
   "integration.release4173_1_1_1_1_r23_constant",
+  "integration.rubi_3_1_2_r11_weight",
+  "integration.rubi_3_3_r2_weight",
+  "integration.rubi_3_1_2_r10_raise",
   "integration.release4173_1_2_1_3_r54_transfer",
   "integration.rubi_1_2_3_4_r35_weight",
   "integration.rubi_1_2_3_4_r39_weight"]

@@ -46,3 +46,14 @@ are unchanged.
   the same jump (`OSR.LinearPoles.simplePoles_counterexample_complex`;
   real proof: `OSR.LinearPoles.simplePoles_real`). Separate variants
   cover the coincident and both-constant factors over ℝ and ℂ.
+
+## Complex limit of a logarithmic pole recurrence
+
+**RUBI 3.1.2 #10**, v0.1 transcription (historical label 4.16.1):
+`integration.rubi_3_1_2_r10_raise` proves the real recurrence that raises
+`p` to `p+1` by parts, with `bn(p+1) ≠ 0` and without dividing by `d`
+or testing integrality of `(m+1)/n`. At `x = −1`, `a = p = 0`, `m = −1`,
+`b = c = d = n = 1`, the complex result reduces locally to the principal
+logarithm on its cut. `OSR.LogRaise.raiseLog_counterexample_complex`
+refutes this variant over ℂ; `OSR.LogRaise.raiseLog_real` proves it over ℝ.
+This concerns the correction, not an observed RUBI dispatch failure.

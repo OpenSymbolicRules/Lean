@@ -14,6 +14,8 @@ public import OSR.Handoff.ConstantFactor
 public import OSR.Handoff.NumeratorReduction
 public import OSR.Handoff.QuadraticHermite
 public import OSR.Handoff.PolynomialEndpoints
+public import OSR.Handoff.LogWeight
+public import OSR.Handoff.LogRaise
 public import OSR.Handoff.TrinomialWeight
 
 @[expose] public section
@@ -175,6 +177,23 @@ def entries : List CEntry := [
     proofs := [(.real, ``OSR.PolynomialEndpoints.scaledFlat_real), (.complex, ``OSR.PolynomialEndpoints.scaledFlat_complex)],
     findings := [
       "corrected: corrects integration.release4173_1_1_1_1_r23: when b = 0 multiply the constant integrand by x instead of dividing by b."] },
+  { rule := OSR.LogWeight.powerWeight, ruleDecl := ``OSR.LogWeight.powerWeight,
+    proofs := [(.real, ``OSR.LogWeight.powerWeight_real), (.complex, ``OSR.LogWeight.powerWeight_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_3_1_2_r11: take d^m outside the integral directly; no division by x^(m q).",
+      recFinding] },
+  { rule := OSR.LogWeight.affineWeight, ruleDecl := ``OSR.LogWeight.affineWeight,
+    proofs := [(.real, ``OSR.LogWeight.affineWeight_real), (.complex, ``OSR.LogWeight.affineWeight_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_3_3_r2: when e ≠ 0 extract (g/e)^q and keep the logarithm unchanged, even at d = 0.",
+      recFinding] },
+  { rule := OSR.LogRaise.raiseLog, ruleDecl := ``OSR.LogRaise.raiseLog,
+    proofs := [(.real, ``OSR.LogRaise.raiseLog_real)],
+    counterexamples := [(.complex, ``OSR.LogRaise.raiseLog_counterexample_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_3_1_2_r10: when b n (p+1) ≠ 0 raise the logarithm power by parts without forming (m+1)/n.",
+      recFinding,
+      "complex: counterexample at x = -1, a = p = 0, m = -1, b = c = d = n = 1: the result reduces locally to the discontinuous principal logarithm."] },
   { rule := OSR.MixedTransfer.negativePoleTransfer, ruleDecl := ``OSR.MixedTransfer.negativePoleTransfer,
     proofs := [(.real, ``OSR.MixedTransfer.negativePoleTransfer_real), (.complex, ``OSR.MixedTransfer.negativePoleTransfer_complex)],
     findings := [
@@ -196,6 +215,6 @@ theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 end OSR.ProductCorrections
