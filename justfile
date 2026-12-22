@@ -176,6 +176,7 @@ check:
 	lake env leanchecker OSR.Handoff.LogRaise
 	lake env leanchecker OSR.Handoff.TrinomialWeight
 	lake env leanchecker OSR.Handoff.SineTransfer
+	lake env leanchecker OSR.Handoff.HyperbolicPullback
 	lake env leanchecker OSR.Handoff.ProductCorrections
 	lake env leanchecker OSR.Handoff.ScaleReduction
 	lake env leanchecker OSR.Handoff.ScaleEndpoint

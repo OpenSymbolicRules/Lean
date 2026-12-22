@@ -137,6 +137,21 @@ def entries : List CEntry := [
     findings := [
       "corrected: corrects integration.rubi_5_1_6_r3: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
       recFinding] },
+  { rule := OSR.ConstantFactor.sinhFactor, ruleDecl := ``OSR.ConstantFactor.sinhFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.sinhFactor_real), (.complex, ``OSR.ConstantFactor.sinhFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_7_1_6_r2: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.tanhFactor, ruleDecl := ``OSR.ConstantFactor.tanhFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.tanhFactor_real), (.complex, ``OSR.ConstantFactor.tanhFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_7_3_2_r9: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.tanhMiscFactor, ruleDecl := ``OSR.ConstantFactor.tanhMiscFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.tanhMiscFactor_real), (.complex, ``OSR.ConstantFactor.tanhMiscFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_7_3_5_r9: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
   { rule := OSR.ConstantFactor.oneFactor, ruleDecl := ``OSR.ConstantFactor.oneFactor,
     proofs := [(.real, ``OSR.ConstantFactor.oneFactor_real), (.complex, ``OSR.ConstantFactor.oneFactor_complex)],
     findings := [
@@ -200,10 +215,20 @@ def entries : List CEntry := [
       "corrected: corrects integration.rubi_3_1_2_r10: when b n (p+1) ≠ 0 raise the logarithm power by parts without forming (m+1)/n.",
       recFinding,
       "complex: counterexample at x = -1, a = p = 0, m = -1, b = c = d = n = 1: the result reduces locally to the discontinuous principal logarithm."] },
+  { rule := OSR.ConstantFactor.coshFactor, ruleDecl := ``OSR.ConstantFactor.coshFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.coshFactor_real), (.complex, ``OSR.ConstantFactor.coshFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_7_2_6_r2: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
   { rule := OSR.ConstantFactor.tanFactor, ruleDecl := ``OSR.ConstantFactor.tanFactor,
     proofs := [(.real, ``OSR.ConstantFactor.tanFactor_real), (.complex, ``OSR.ConstantFactor.tanFactor_complex)],
     findings := [
       "corrected: corrects integration.rubi_5_3_5_r9: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.expFactor, ruleDecl := ``OSR.ConstantFactor.expFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.expFactor_real), (.complex, ``OSR.ConstantFactor.expFactor_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_7_3_6_r43: when b = 0 extract the constant exponential instead of dividing by b.",
       recFinding] },
   { rule := OSR.MixedTransfer.negativePoleTransfer, ruleDecl := ``OSR.MixedTransfer.negativePoleTransfer,
     proofs := [(.real, ``OSR.MixedTransfer.negativePoleTransfer_real), (.complex, ``OSR.MixedTransfer.negativePoleTransfer_complex)],
@@ -245,6 +270,6 @@ theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 end OSR.ProductCorrections

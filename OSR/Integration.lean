@@ -484,6 +484,7 @@ public import OSR.Handoff.AlgebraicRootSplit
 public import OSR.Handoff.BinomialOpen
 public import OSR.Handoff.BinomialPrimitive
 public import OSR.Handoff.BinomialProductRec
+public import OSR.Handoff.HyperbolicPullback
 public import OSR.Handoff.Rubi1135Complex
 public import OSR.Handoff.Rubi1135Eight
 public import OSR.Handoff.Rubi1135Seven
@@ -20147,21 +20148,19 @@ def catalogPart22 : List CEntry := [
       condFinding "EqQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]; IGtQ[p, 0]",
       optionalFinding "e., f., m., a., b., d. and p."] },
   { rule := rubi732r9Nondeg, ruleDecl := ``rubi732r9Nondeg,
-    proofs := [(.real, ``rubi732r9Nondeg_real)],
-    unproved := [.complex],
+    proofs := [(.real, ``rubi732r9Nondeg_real),
+      (.complex, ``OSR.HyperbolicPullback.rubi732r9Nondeg_complex)],
     findings := [
       "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_3_2_r9, which stays refuted.",
-      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[p, 0]",
       optionalFinding "e., f., m., a., b., d. and p."] },
   { rule := rubi735r9Nondeg, ruleDecl := ``rubi735r9Nondeg,
-    proofs := [(.real, ``rubi735r9Nondeg_real)],
-    unproved := [.complex],
+    proofs := [(.real, ``rubi735r9Nondeg_real),
+      (.complex, ``OSR.HyperbolicPullback.rubi735r9Nondeg_complex)],
     findings := [
       "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_3_5_r9, which stays refuted.",
-      "domain: proved over ℝ only; the complex domain is unproved.",
       "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       recFinding,
       condFinding "IGtQ[p, 0]",
@@ -20677,11 +20676,10 @@ def catalogPart23 : List CEntry := [
       condFinding "EqQ[e, Multiply[Power[c, 2], d]]; IGtQ[m, 0]; GtQ[d, 0]; LtQ[n, -1]",
       optionalFinding "g., m., a., b., c. and e."] },
   { rule := rubi716r2Nondeg, ruleDecl := ``rubi716r2Nondeg,
-    proofs := [(.real, ``rubi716r2Nondeg_real)],
-    unproved := [.complex],
+    proofs := [(.real, ``rubi716r2Nondeg_real),
+      (.complex, ``OSR.HyperbolicPullback.rubi716r2Nondeg_complex)],
     findings := [
       "strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_1_6_r2, which stays refuted.",
-      "domain: proved over ℝ only; the complex domain is unproved.",
       recFinding,
       optionalFinding "e., f., m., a., b., d. and n."] },
   { rule := rubi722r2Nondeg, ruleDecl := ``rubi722r2Nondeg,
