@@ -17,6 +17,7 @@ public import OSR.Handoff.PolynomialEndpoints
 public import OSR.Handoff.LogWeight
 public import OSR.Handoff.LogRaise
 public import OSR.Handoff.TrinomialWeight
+public import OSR.Handoff.SineTransfer
 
 @[expose] public section
 
@@ -208,13 +209,32 @@ def entries : List CEntry := [
     proofs := [(.real, ``OSR.TrinomialWeight.split39_real), (.complex, ``OSR.TrinomialWeight.split39_complex)],
     findings := [
       "corrected: corrects integration.rubi_1_2_3_4_r39: extract f^m and split the numerator into monomial weights x^m and x^(m+n), with no new guards.",
-      recFinding] }]
+      recFinding] },
+  { rule := OSR.SineTransfer.lower, ruleDecl := ``OSR.SineTransfer.lower,
+    proofs := [(.real, ``OSR.SineTransfer.lower_real), (.complex, ``OSR.SineTransfer.lower_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_4_1_2_1_r89: for d ≠ 0 and m > 0 expand one copy of the first sine factor in the basis 1, c+d sin(e+f x).",
+      recFinding] },
+  { rule := OSR.SineTransfer.releaseLower, ruleDecl := ``OSR.SineTransfer.releaseLower,
+    proofs := [(.real, ``OSR.SineTransfer.releaseLower_real), (.complex, ``OSR.SineTransfer.releaseLower_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_4_1_2_1_r92: for d ≠ 0 and m > 0 expand one copy of the first sine factor in the basis 1, c+d sin(e+f x).",
+      recFinding] },
+  { rule := OSR.SineTransfer.weightedLower, ruleDecl := ``OSR.SineTransfer.weightedLower,
+    proofs := [(.real, ``OSR.SineTransfer.weightedLower_real), (.complex, ``OSR.SineTransfer.weightedLower_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_4_1_2_2_r87: for d ≠ 0 and m > 0 expand one copy of the first sine factor in the basis 1, c+d sin(e+f x).",
+      recFinding] },
+  { rule := OSR.SineTransfer.singleCosine, ruleDecl := ``OSR.SineTransfer.singleCosine,
+    proofs := [(.real, ``OSR.SineTransfer.singleCosine_real), (.complex, ``OSR.SineTransfer.singleCosine_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_4_1_1_2_r22: when p = 1 and b f (m+1) ≠ 0 use a closed primitive obtained by raising the sine power."] }]
 
 set_option maxHeartbeats 800000 in
 theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 end OSR.ProductCorrections
