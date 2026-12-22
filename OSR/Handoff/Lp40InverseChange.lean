@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp40Algebra
+module
+
+public import OSR.Handoff.Lp40Algebra
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp40InverseChange
 abbrev inverseVar := Expr.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))

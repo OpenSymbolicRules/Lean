@@ -1,6 +1,10 @@
-import OSR.IntegrationRec111
-import OSR.IntegrationRec112
-import OSR.IntegrationRec114
+module
+
+public import OSR.IntegrationRec111
+public import OSR.IntegrationRec112
+public import OSR.IntegrationRec114
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp38C

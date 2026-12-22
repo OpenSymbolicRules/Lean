@@ -1,4 +1,8 @@
-import OSR.Rule
+module
+
+public import OSR.Rule
+
+@[expose] public section
 
 /-!
 # Reference rewriter

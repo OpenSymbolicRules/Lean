@@ -1,17 +1,23 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.IntegrationAtanh
-private abbrev x : Expr := .var "x"
-private abbrev v (s : String) : Expr := .var s
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev pow (a b : Expr) : Expr := .pow a b
-private abbrev inv (a : Expr) : Expr := pow a (.int (-1))
-private abbrev sq (a : Expr) : Expr := pow a (.int 2)
-private abbrev sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
-private abbrev rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
-private abbrev arg : Expr := mul (mul (v "c") x) (inv rad)
-private abbrev atanh : Expr := .app1 .arctanh arg
+abbrev Helpers.x : Expr := .var "x"
+
+open OSR.IntegrationAtanh.Helpers
+abbrev Helpers.v (s : String) : Expr := .var s
+abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev Helpers.pow (a b : Expr) : Expr := .pow a b
+abbrev Helpers.inv (a : Expr) : Expr := pow a (.int (-1))
+abbrev Helpers.sq (a : Expr) : Expr := pow a (.int 2)
+abbrev Helpers.sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
+abbrev Helpers.rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
+abbrev Helpers.arg : Expr := mul (mul (v "c") x) (inv rad)
+abbrev Helpers.atanh : Expr := .app1 .arctanh arg
 
 def rubi737r19 : CRule where
   id := "integration.rubi_7_3_7_r19"
@@ -52,10 +58,10 @@ theorem rubi737r19_counterexample_real : ¬ rubi737r19.Holds .real := by
     have hatneg : Real.artanh (w * (Real.sqrt (3+w^2))⁻¹) < 0 := Real.artanh_neg ⟨harglower,hargneg⟩
     have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
     have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-    simp [rubi737r19, rad, arg, atanh, inv, sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1, hpos.le, hspos.ne', harglower, hargupper, ne_of_lt hatneg]
+    simp [rubi737r19, rad, arg, atanh, inv, Helpers.sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1, hpos.le, hspos.ne', harglower, hargupper, ne_of_lt hatneg]
   · have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
     have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-    simp [rubi737r19, rad, arg, atanh, inv, sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1]
+    simp [rubi737r19, rad, arg, atanh, inv, Helpers.sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1]
     have hn : Real.artanh (-(1/2 : ℝ)) < 0 := Real.artanh_neg (by norm_num)
     norm_num at *
     exact hn.le

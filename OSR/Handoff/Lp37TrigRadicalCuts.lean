@@ -1,5 +1,9 @@
-import OSR.IntegrationRecovered
-import OSR.Handoff.SourceWitness
+module
+
+public import OSR.IntegrationRecovered
+public import OSR.Handoff.SourceWitness
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37TrigRadicalCuts

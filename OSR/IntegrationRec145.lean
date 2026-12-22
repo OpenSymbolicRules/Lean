@@ -1,5 +1,9 @@
-import OSR.IntegrationRec91
-import OSR.IntegrationRec138
+module
+
+public import OSR.IntegrationFindings
+public import OSR.IntegrationRec138
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): `log(f + g x²) artanh(c x)/x` with `g = -c² f`
@@ -19,10 +23,12 @@ namespace OSR.IntegrationRec145
 
 open OSR OSR.Calculus Filter Topology
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def Helpers.repo : String := "OpenSymbolicRules/Integration"
 
-private def migrated (legacy rubi : String) : Provenance :=
+open OSR.IntegrationRec145.Helpers
+def Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+
+def Helpers.migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },

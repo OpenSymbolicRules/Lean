@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Tangent
+
+@[expose] public section
 
 /-! # Strengthened variants with explicit terms and residual integrals
 

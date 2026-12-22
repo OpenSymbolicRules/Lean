@@ -1,5 +1,9 @@
-import OSR.Handoff.ReauthLogRepair
-import OSR.IntegrationRec156
+module
+
+public import OSR.Handoff.ReauthLogRepair
+public import OSR.IntegrationRec156
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.ReauthLog Filter Topology
 namespace OSR.Lp37AlgebraBranches
 private def extend (env : String → ℂ) (s : String) : ℂ :=

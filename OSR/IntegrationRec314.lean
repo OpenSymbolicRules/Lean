@@ -1,5 +1,9 @@
-import OSR.IntegrationRec129
-import OSR.RecLin
+module
+
+public import OSR.IntegrationRec129
+public import OSR.RecLin
+
+@[expose] public section
 
 /-! In each recurrence the coefficient is constant and every factor in a
 residual integrand already occurs in the input. The proof differentiates the

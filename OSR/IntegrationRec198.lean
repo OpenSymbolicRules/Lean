@@ -1,4 +1,9 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.IntegrationFindings
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): a proved strengthened numerical variant
@@ -15,7 +20,9 @@ set_option linter.unnecessarySeqFocus false
 
 namespace OSR.IntegrationRec198
 
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR.IntegrationNum1
+
+open OSR OSR.Calculus Filter Topology
 
 section Proofs
 

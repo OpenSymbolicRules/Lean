@@ -1,4 +1,8 @@
-import OSR.IntegrationRec215
+module
+
+public import OSR.IntegrationRec215
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rules: `(d + e x^2)^q (a + b artanh(c x))^p`
 

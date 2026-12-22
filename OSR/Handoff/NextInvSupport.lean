@@ -1,6 +1,10 @@
-import OSR.Handoff.BinomialOpen
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.Handoff.BinomialOpen
+public import OSR.IntegrationFindings
+public import OSR.SymDeriv
+
+@[expose] public section
 
 namespace OSR.NextInv
 

@@ -1,4 +1,8 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 open Filter Topology
 
 namespace OSR.IntegrationAcosh
@@ -35,12 +39,14 @@ theorem arcosh_derivative (a b t : ℝ) (ha : 0 < a) (hu : a < b*t) :
 
 
 open OSR OSR.Calculus
-private abbrev x : Expr := .var "x"
-private abbrev v (s : String) : Expr := .var s
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev inv (a : Expr) : Expr := .pow a (.int (-1))
-private abbrev sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
+abbrev Helpers.x : Expr := .var "x"
+
+open OSR.IntegrationAcosh.Helpers
+abbrev Helpers.v (s : String) : Expr := .var s
+abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev Helpers.inv (a : Expr) : Expr := .pow a (.int (-1))
+abbrev Helpers.sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
 
 def rubi1112r21 : CRule where
   id := "integration.rubi_1_1_1_2_r21"

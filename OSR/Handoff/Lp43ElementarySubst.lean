@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp43Elementary
+module
+
+public import OSR.Handoff.Lp43Elementary
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp43Elementary
 set_option linter.unusedSimpArgs false

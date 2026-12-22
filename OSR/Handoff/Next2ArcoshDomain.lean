@@ -1,5 +1,9 @@
-import OSR.Handoff.ReauthRealDerivatives
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
+module
+
+public import OSR.Handoff.ReauthRealDerivatives
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+@[expose] public section
 
 open Filter Topology
 

@@ -1,37 +1,41 @@
-import OSR.Calculus
-import OSR.Handoff.SourceComplexWitness
-import OSR.Handoff.SourceWitness
-import OSR.Handoff.SourceLinear
-import OSR.Handoff.BoundsBX
-import OSR.Handoff.ComplexSourcesA
-import OSR.Handoff.ComplexSourcesB
-import OSR.Handoff.ComplexSourcesC
-import OSR.Handoff.ComplexSourcesD
-import OSR.Handoff.ComplexSourcesE
-import OSR.Handoff.RealSourcesA
-import OSR.Handoff.RealSourcesB
-import OSR.Handoff.RealSourcesC
-import OSR.Handoff.RealSourcesD
-import OSR.Handoff.SourceAngleFraction
-import OSR.Handoff.SourceArc
-import OSR.Handoff.SourceComplexHyperbolic
-import OSR.Handoff.SourceCosecant
-import OSR.Handoff.SourceCoshCut
-import OSR.Handoff.SourceHyperbolicCut
-import OSR.Handoff.SourceCutSpecialisation
-import OSR.Handoff.SourceDoubleAngles
-import OSR.Handoff.SourceHyperbolic
-import OSR.Handoff.SourceHyperbolicPoles
-import OSR.Handoff.SourceIdentities
-import OSR.Handoff.SourceIsotropic
-import OSR.Handoff.SourceLinearBatch
-import OSR.Handoff.SourceLogCut
-import OSR.Handoff.SourceLogProjection
-import OSR.Handoff.SourceNestedPower
-import OSR.Handoff.SourcePartialFractions
-import OSR.Handoff.SourceQuartic
-import OSR.Handoff.SourceTanPowers
-import OSR.Handoff.SourceTrigQuotient
+module
+
+public import OSR.Calculus
+public import OSR.Handoff.SourceComplexWitness
+public import OSR.Handoff.SourceWitness
+public import OSR.Handoff.SourceLinear
+public import OSR.Handoff.BoundsBX
+public import OSR.Handoff.ComplexSourcesA
+public import OSR.Handoff.ComplexSourcesB
+public import OSR.Handoff.ComplexSourcesC
+public import OSR.Handoff.ComplexSourcesD
+public import OSR.Handoff.ComplexSourcesE
+public import OSR.Handoff.RealSourcesA
+public import OSR.Handoff.RealSourcesB
+public import OSR.Handoff.RealSourcesC
+public import OSR.Handoff.RealSourcesD
+public import OSR.Handoff.SourceAngleFraction
+public import OSR.Handoff.SourceArc
+public import OSR.Handoff.SourceComplexHyperbolic
+public import OSR.Handoff.SourceCosecant
+public import OSR.Handoff.SourceCoshCut
+public import OSR.Handoff.SourceHyperbolicCut
+public import OSR.Handoff.SourceCutSpecialisation
+public import OSR.Handoff.SourceDoubleAngles
+public import OSR.Handoff.SourceHyperbolic
+public import OSR.Handoff.SourceHyperbolicPoles
+public import OSR.Handoff.SourceIdentities
+public import OSR.Handoff.SourceIsotropic
+public import OSR.Handoff.SourceLinearBatch
+public import OSR.Handoff.SourceLogCut
+public import OSR.Handoff.SourceLogProjection
+public import OSR.Handoff.SourceNestedPower
+public import OSR.Handoff.SourcePartialFractions
+public import OSR.Handoff.SourceQuartic
+public import OSR.Handoff.SourceTanPowers
+public import OSR.Handoff.SourceTrigQuotient
+
+@[expose] public section
 
 /-! # Integration evidence of lot lp36
 
@@ -888,8 +892,10 @@ def stale : Domain → String → Bool
     f == "domain: proved over ℝ only; the complex domain is unproved."
   | _, _ => false
 
-private def pendingSentence : String :=
+def Helpers.pendingSentence : String :=
   "The source conditions are transcribed. A derivative proof or a counterexample is pending."
+
+open OSR.IntegrationLp36.Helpers
 
 /-- The entry with its later evidence: new proofs and counterexamples, the adjudicated
 domains removed from `unproved` and their stale findings dropped. -/

@@ -1,5 +1,9 @@
-import OSR.IntegrationRec207
-import OSR.IntegrationRec26
+module
+
+public import OSR.IntegrationRec207
+public import OSR.IntegrationRec26
+
+@[expose] public section
 
 /-! # A complex branch-cut counterexample for RUBI 3.1.2 #2 -/
 

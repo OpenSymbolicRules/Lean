@@ -1,4 +1,8 @@
-import OSR.IntegrationBounds
+module
+
+public import OSR.IntegrationBounds
+
+@[expose] public section
 
 /-! The two quartic recurrences use a single differentiated term. Strictly negative
 integer exponents and the reciprocal square root provide its local domain. -/

@@ -1,4 +1,8 @@
-import OSR.IntegrationRecovered
+module
+
+public import OSR.IntegrationRecovered
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRecovered Filter Topology
 namespace OSR.Lp37ComplexCotRepair

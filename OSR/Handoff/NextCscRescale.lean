@@ -1,5 +1,9 @@
-import OSR.RecLin
-import OSR.IntegrationNum1
+module
+
+public import OSR.RecLin
+public import OSR.IntegrationNum1.Secant
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.NextRescale

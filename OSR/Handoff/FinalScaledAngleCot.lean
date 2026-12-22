@@ -1,5 +1,10 @@
-import OSR.Handoff.FinalSubst
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+module
+
+public import OSR.IntegrationNum1.Tangent
+public import OSR.Handoff.FinalSubst
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 Filter Topology
 namespace OSR.FinalScaledAngle

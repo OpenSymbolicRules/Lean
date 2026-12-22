@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp38CBase
+module
+
+public import OSR.Handoff.Lp38CBase
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRec111 OSR.Lp38C Filter Topology
 namespace OSR.Lp38CZeroLinear

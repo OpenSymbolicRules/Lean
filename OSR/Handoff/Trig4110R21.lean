@@ -1,4 +1,9 @@
-import OSR.Handoff.TrigPowerShift
+module
+
+public import OSR.IntegrationNum1.Sine
+public import OSR.Handoff.TrigPowerShift
+
+@[expose] public section
 
 namespace OSR.TrigCandidates
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology

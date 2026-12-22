@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp51Algebra
-import OSR.Handoff.Lp49AlgebraKernels
+module
+
+public import OSR.Handoff.Lp51Algebra
+public import OSR.Handoff.Lp49AlgebraKernels
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.Lp51Algebra OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
 namespace OSR.Lp51AlgebraProofs

@@ -1,5 +1,10 @@
-import OSR.IntegrationRec131
-import OSR.IntegrationRec134
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.IntegrationRec131
+public import OSR.IntegrationRec134
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rules: `artanh(c + d tanh)` and `artanh(c + d coth)`
 

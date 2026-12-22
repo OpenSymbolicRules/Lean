@@ -1,4 +1,8 @@
-import OSR.Handoff.FinalSubst
+module
+
+public import OSR.Handoff.FinalSubst
+
+@[expose] public section
 namespace OSR.Final322Late
 
 /-- Cancel the Möbius chart factors while keeping the integer powers of the two

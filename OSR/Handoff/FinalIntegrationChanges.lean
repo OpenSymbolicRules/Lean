@@ -1,12 +1,29 @@
-import OSR.Handoff.Final322Fifth
-import OSR.Handoff.Final322Fourth
-import OSR.Handoff.FinalInverseCosRadical
-import OSR.Handoff.FinalInversePowers
-import OSR.Handoff.FinalParityChart
-import OSR.Handoff.FinalRadicalDoubleRules
-import OSR.Handoff.FinalRadicalSingleRules
-import OSR.Handoff.FinalUnlogged
-import OSR.Export
+module
+
+public import OSR.Handoff.Final322Fifth
+public import OSR.Handoff.Final322Fourth
+public import OSR.Handoff.FinalInverseCosRadical
+public import OSR.Handoff.FinalInversePowers
+public import OSR.Handoff.FinalParityChart
+public import OSR.Handoff.FinalRadicalDoubleRules
+public import OSR.Handoff.FinalRadicalSingleRules
+public import OSR.Handoff.FinalUnlogged
+public import OSR.Export
+
+meta import OSR.Handoff.Final322Fifth
+meta import OSR.Handoff.Final322Fourth
+meta import OSR.Handoff.FinalInverseCosRadical
+meta import OSR.Handoff.FinalInversePowers
+meta import OSR.Handoff.FinalParityChart
+meta import OSR.Handoff.FinalRadicalDoubleRules
+meta import OSR.Handoff.FinalRadicalSingleRules
+meta import OSR.Handoff.FinalUnlogged
+meta import OSR.IntegrationNum1.InverseTrigonometric
+meta import OSR.IntegrationNum1.Logarithmic
+meta import OSR.IntegrationNum1.Sine
+meta import OSR.Export
+
+@[expose] public section
 open OSR OSR.Calculus Lean
 namespace OSR.FinalChanges
 private def syntaxJson (r : CRule) : Json := Json.mkObj [

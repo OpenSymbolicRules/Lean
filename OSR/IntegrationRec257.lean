@@ -1,4 +1,9 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.MiscTrigonometric
+
+@[expose] public section
 
 /-! # Strengthened trigonometric and hyperbolic variants: three-factor quotients by `a + b z`
 

@@ -1,8 +1,15 @@
-import OSR.IntegrationRec112
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.IntegrationRec112
+public import OSR.IntegrationFindings
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp38MiscLog
+
+open OSR.IntegrationNum1
 open IntegrationRec112 IntegrationNum1
 
 /-- The nonzero denominator in the parent implies that e=0 also forces d=0. -/

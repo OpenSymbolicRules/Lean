@@ -1,5 +1,10 @@
-import OSR.Handoff.NextInvSupport
-import OSR.Handoff.ReauthRealDerivatives
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.Handoff.NextInvSupport
+public import OSR.Handoff.ReauthRealDerivatives
+
+@[expose] public section
 
 namespace OSR.Next2Hyper
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
@@ -15,7 +20,9 @@ macro_rules
 @[local simp] private theorem readPlus (k : ℤ) : intValue? ((k:ℝ)+1)=some (k+1) := (intValue?_eq _ _).2 (by push_cast; rfl)
 @[local simp] private theorem readMinus (k : ℤ) : intValue? ((k:ℝ)+ -1)=some (k-1) := (intValue?_eq _ _).2 (by push_cast; ring)
 
-private def sample (k : String) : ℝ := if k="m" then -1 else 1
+def _root_.OSR.Handoff.Next2Rubi715R8.Helpers.sample (k : String) : ℝ := if k="m" then -1 else 1
+
+open OSR.Handoff.Next2Rubi715R8.Helpers
 
 theorem rubi715r8Nondeg_admissible :
     (∀ c ∈ rubi715r8Nondeg.conditions, c.Holds Interp.real sample) ∧

@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp44HyperRules
-import OSR.Handoff.Lp43HyperKernels
+module
+
+public import OSR.Handoff.Lp44HyperRules
+public import OSR.Handoff.Lp43HyperKernels
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp43HyperKernels Filter Topology
 namespace OSR.Lp44HyperRules
 set_option linter.unusedSimpArgs false

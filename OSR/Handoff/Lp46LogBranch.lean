@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp46LogSubstitution
-import OSR.Handoff.CalculusLogCut
+module
+
+public import OSR.Handoff.Lp46LogSubstitution
+public import OSR.Handoff.CalculusLogCut
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp46LogSubstitution

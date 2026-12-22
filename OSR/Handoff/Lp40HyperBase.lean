@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp40HyperRules
+module
+
+public import OSR.Handoff.Lp40HyperRules
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp40HyperRules

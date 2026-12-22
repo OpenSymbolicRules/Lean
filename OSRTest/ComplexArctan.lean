@@ -1,4 +1,8 @@
-import OSR.ComplexArctan
+module
+
+public import OSR.ComplexArctan
+
+@[expose] public section
 
 open Complex OSR
 

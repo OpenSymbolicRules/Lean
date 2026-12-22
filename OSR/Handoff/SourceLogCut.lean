@@ -1,5 +1,9 @@
-import OSR.Handoff.CalculusLogCut
-import OSR.IntegrationRec165
+module
+
+public import OSR.Handoff.CalculusLogCut
+public import OSR.IntegrationRec165
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRec165 Filter Topology
 namespace OSR.SourceLogCut

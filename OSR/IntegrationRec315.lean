@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1.TrinomialProducts
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # RUBI 1.2.1.2 entry 76 over the complex numbers
 

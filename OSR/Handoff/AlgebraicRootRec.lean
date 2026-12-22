@@ -1,4 +1,8 @@
-import OSR.Handoff.AlgebraicRootSplit
+module
+
+public import OSR.Handoff.AlgebraicRootSplit
+
+@[expose] public section
 
 namespace OSR.AlgebraicProofs
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology

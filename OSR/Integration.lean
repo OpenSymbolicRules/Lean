@@ -1,548 +1,552 @@
-import OSR.IntegrationBounds
-import OSR.IntegrationRecovered
-import OSR.IntegrationLp36
-import OSR.IntegrationLp37
-import OSR.IntegrationRelease4173
-import OSR.IntegrationDescendants
-import OSR.IntegrationCorrected
-import OSR.Calculus
-import OSR.IntegrationCandidate
-import OSR.IntegrationAcosh
-import OSR.IntegrationAtanh
-import OSR.IntegrationExpPower
-import OSR.IntegrationRec48
-import OSR.IntegrationNum1
-import OSR.IntegrationRec117
-import OSR.IntegrationRec118
-import OSR.IntegrationRec119
-import OSR.IntegrationRec120
-import OSR.IntegrationRec121
-import OSR.IntegrationRec122
-import OSR.IntegrationRec123
-import OSR.IntegrationRec124
-import OSR.IntegrationRec125
-import OSR.IntegrationRec126
-import OSR.IntegrationRec127
-import OSR.IntegrationRec128
-import OSR.IntegrationRec129
-import OSR.IntegrationRec130
-import OSR.IntegrationRec131
-import OSR.IntegrationRec132
-import OSR.IntegrationRec133
-import OSR.IntegrationRec134
-import OSR.IntegrationRec135
-import OSR.IntegrationRec136
-import OSR.IntegrationRec137
-import OSR.IntegrationRec138
-import OSR.IntegrationRec139
-import OSR.IntegrationRec140
-import OSR.IntegrationRec141
-import OSR.IntegrationRec142
-import OSR.IntegrationRec143
-import OSR.IntegrationRec144
-import OSR.IntegrationRec145
-import OSR.IntegrationRec146
-import OSR.IntegrationRec147
-import OSR.IntegrationRec148
-import OSR.IntegrationRec149
-import OSR.IntegrationRec150
-import OSR.IntegrationRec151
-import OSR.IntegrationRec152
-import OSR.IntegrationRec153
-import OSR.IntegrationRec154
-import OSR.IntegrationRec155
-import OSR.IntegrationRec156
-import OSR.IntegrationRec157
-import OSR.IntegrationRec158
-import OSR.IntegrationRec159
-import OSR.IntegrationRec160
-import OSR.IntegrationRec161
-import OSR.IntegrationRec162
-import OSR.IntegrationRec163
-import OSR.IntegrationRec164
-import OSR.IntegrationRec165
-import OSR.IntegrationRec166
-import OSR.IntegrationRec167
-import OSR.IntegrationRec168
-import OSR.IntegrationRec169
-import OSR.IntegrationRec170
-import OSR.IntegrationRec171
-import OSR.IntegrationRec172
-import OSR.IntegrationRec173
-import OSR.IntegrationRec174
-import OSR.IntegrationRec175
-import OSR.IntegrationRec176
-import OSR.IntegrationRec177
-import OSR.IntegrationRec178
-import OSR.IntegrationRec179
-import OSR.IntegrationRec180
-import OSR.IntegrationRec181
-import OSR.IntegrationRec182
-import OSR.IntegrationRec183
-import OSR.IntegrationRec184
-import OSR.IntegrationRec185
-import OSR.IntegrationRec186
-import OSR.IntegrationRec187
-import OSR.IntegrationRec188
-import OSR.IntegrationRec189
-import OSR.IntegrationRec190
-import OSR.IntegrationRec191
-import OSR.IntegrationRec192
-import OSR.IntegrationRec193
-import OSR.IntegrationRec194
-import OSR.IntegrationRec195
-import OSR.IntegrationRec196
-import OSR.IntegrationRec197
-import OSR.IntegrationRec198
-import OSR.IntegrationRec199
-import OSR.IntegrationRec200
-import OSR.IntegrationRec201
-import OSR.IntegrationRec202
-import OSR.IntegrationRec203
-import OSR.IntegrationRec204
-import OSR.IntegrationRec205
-import OSR.IntegrationRec206
-import OSR.IntegrationRec207
-import OSR.IntegrationRec208
-import OSR.IntegrationRec209
-import OSR.IntegrationRec210
-import OSR.IntegrationRec211
-import OSR.IntegrationRec212
-import OSR.IntegrationRec213
-import OSR.IntegrationRec214
-import OSR.IntegrationRec215
-import OSR.IntegrationRec216
-import OSR.IntegrationRec217
-import OSR.IntegrationRec218
-import OSR.IntegrationRec219
-import OSR.IntegrationRec220
-import OSR.IntegrationRec221
-import OSR.IntegrationRec222
-import OSR.IntegrationRec223
-import OSR.IntegrationRec224
-import OSR.IntegrationRec225
-import OSR.IntegrationRec226
-import OSR.IntegrationRec227
-import OSR.IntegrationRec228
-import OSR.IntegrationRec229
-import OSR.IntegrationRec230
-import OSR.IntegrationRec231
-import OSR.IntegrationRec232
-import OSR.IntegrationRec233
-import OSR.IntegrationRec234
-import OSR.IntegrationRec235
-import OSR.IntegrationRec236
-import OSR.IntegrationRec237
-import OSR.IntegrationRec238
-import OSR.IntegrationRec239
-import OSR.IntegrationRec240
-import OSR.IntegrationRec241
-import OSR.IntegrationRec242
-import OSR.IntegrationRec243
-import OSR.IntegrationRec245
-import OSR.IntegrationRec246
-import OSR.IntegrationRec247
-import OSR.IntegrationRec248
-import OSR.IntegrationRec249
-import OSR.IntegrationRec250
-import OSR.IntegrationRec251
-import OSR.IntegrationRec252
-import OSR.IntegrationRec253
-import OSR.IntegrationRec254
-import OSR.IntegrationRec255
-import OSR.IntegrationRec256
-import OSR.IntegrationRec257
-import OSR.IntegrationRec258
-import OSR.IntegrationRec259
-import OSR.IntegrationRec260
-import OSR.IntegrationRec261
-import OSR.IntegrationRec262
-import OSR.IntegrationRec263
-import OSR.IntegrationRec264
-import OSR.IntegrationRec265
-import OSR.IntegrationRec266
-import OSR.IntegrationRec267
-import OSR.IntegrationRec268
-import OSR.IntegrationRec269
-import OSR.IntegrationRec270
-import OSR.IntegrationRec271
-import OSR.IntegrationRec272
-import OSR.IntegrationRec273
-import OSR.IntegrationRec274
-import OSR.IntegrationRec275
-import OSR.IntegrationRec276
-import OSR.IntegrationRec277
-import OSR.IntegrationRec278
-import OSR.IntegrationRec279
-import OSR.IntegrationRec280
-import OSR.IntegrationRec281
-import OSR.IntegrationRec282
-import OSR.IntegrationRec283
-import OSR.IntegrationRec285
-import OSR.IntegrationRec288
-import OSR.IntegrationRec289
-import OSR.IntegrationRec290
-import OSR.IntegrationRec291
-import OSR.IntegrationRec293
-import OSR.IntegrationRec294
-import OSR.IntegrationRec296
-import OSR.IntegrationRec297
-import OSR.IntegrationRec298
-import OSR.IntegrationRec299
-import OSR.IntegrationRec317
-import OSR.IntegrationRec318
-import OSR.IntegrationRec319
-import OSR.IntegrationRec320
-import OSR.IntegrationRec321
-import OSR.IntegrationRec310
-import OSR.IntegrationRec311
-import OSR.IntegrationRec312
-import OSR.IntegrationRec313
-import OSR.IntegrationRec314
-import OSR.IntegrationRec315
-import OSR.IntegrationRec316
-import OSR.IntegrationRec309
-import OSR.IntegrationRec308
-import OSR.IntegrationRec307
-import OSR.IntegrationRec305
-import OSR.IntegrationRec306
-import OSR.IntegrationRec304
-import OSR.IntegrationRec303
-import OSR.IntegrationRec301
-import OSR.IntegrationRec302
-import OSR.IntegrationRec300
-import OSR.IntegrationRec116
-import OSR.IntegrationRec115
-import OSR.IntegrationRec114
-import OSR.IntegrationRec113
-import OSR.IntegrationRec112
-import OSR.IntegrationRec111
-import OSR.IntegrationRec110
-import OSR.IntegrationRec109
-import OSR.IntegrationRec108
-import OSR.IntegrationRec107
-import OSR.IntegrationRec106
-import OSR.IntegrationRec105
-import OSR.IntegrationRec104
-import OSR.IntegrationRec103
-import OSR.IntegrationRec102
-import OSR.IntegrationRec101
-import OSR.IntegrationRec100
-import OSR.IntegrationRec99
-import OSR.IntegrationRec98
-import OSR.IntegrationRec97
-import OSR.IntegrationRec96
-import OSR.IntegrationRec95
-import OSR.IntegrationRec94
-import OSR.IntegrationRec93
-import OSR.IntegrationRec92
-import OSR.IntegrationRec91
-import OSR.IntegrationRec90
-import OSR.IntegrationRec89
-import OSR.IntegrationRec88
-import OSR.IntegrationRec87
-import OSR.IntegrationRec86
-import OSR.IntegrationRec85
-import OSR.IntegrationRec84
-import OSR.IntegrationRec83
-import OSR.IntegrationRec82
-import OSR.IntegrationRec81
-import OSR.IntegrationRec80
-import OSR.IntegrationRec79
-import OSR.IntegrationRec78
-import OSR.IntegrationRec77
-import OSR.IntegrationRec76
-import OSR.IntegrationRec75
-import OSR.IntegrationRec74
-import OSR.IntegrationRec73
-import OSR.IntegrationRec72
-import OSR.IntegrationRec71
-import OSR.IntegrationRec70
-import OSR.IntegrationRec69
-import OSR.IntegrationRec68
-import OSR.IntegrationRec67
-import OSR.IntegrationRec66
-import OSR.IntegrationRec65
-import OSR.IntegrationRec64
-import OSR.IntegrationRec63
-import OSR.IntegrationRec62
-import OSR.IntegrationRec61
-import OSR.IntegrationRec60
-import OSR.IntegrationRec59
-import OSR.IntegrationRec58
-import OSR.IntegrationRec57
-import OSR.IntegrationRec56
-import OSR.IntegrationRec55
-import OSR.IntegrationRec54
-import OSR.IntegrationRec53
-import OSR.IntegrationRec52
-import OSR.IntegrationRec51
-import OSR.IntegrationRec50
-import OSR.IntegrationRec49
-import OSR.Handoff.BoundsHyperbolic
-import OSR.Handoff.BoundsHyperbolicDeriv
-import OSR.Handoff.BoundsHyperbolicPositive
-import OSR.Handoff.OriginalLogRefutations
-import OSR.Handoff.Reauth4131Complex
-import OSR.Handoff.Reauth4131Real
-import OSR.Handoff.ReauthRadicals
-import OSR.Handoff.ReauthSinRadical
-import OSR.Handoff.ReauthTrig4112
-import OSR.Handoff.ReauthTrig4121
-import OSR.Handoff.ReauthTrig4122R38
-import OSR.IntegrationRec322
-import OSR.Handoff.HyperbolicRepairDeriv
-import OSR.Handoff.HyperbolicRepairSolve
-import OSR.Handoff.HyperbolicNonzeroB
-import OSR.Handoff.HyperbolicVariants
-import OSR.Handoff.NextMiscVacuous
-import OSR.Handoff.CalculusLogCut
-import OSR.Handoff.NextMiscWitnesses
-import OSR.Handoff.NextRadicalFactor
-import OSR.Handoff.NextSecArtanh
-import OSR.Handoff.NextOosSupport
-import OSR.Handoff.NextCscRescale
-import OSR.Handoff.NextInvSupport
-import OSR.Handoff.NextMiscFactor
-import OSR.Handoff.NextMiscHyperbolicA
-import OSR.Handoff.NextMiscHyperbolicB
-import OSR.Handoff.NextMiscRealLogs
-import OSR.Handoff.NextMiscRealLogsBase
-import OSR.Handoff.NextMiscAffine
-import OSR.Handoff.NextMiscLogCuts
-import OSR.Handoff.NextCotRoot
-import OSR.Handoff.NextO4102R15
-import OSR.Handoff.NextO4113R1x
-import OSR.Handoff.NextO4311R19
-import OSR.Handoff.NextO4311R20
-import OSR.Handoff.NextO4312R1
-import OSR.Handoff.NextO4312R23
-import OSR.Handoff.NextO4312R25
-import OSR.Handoff.NextO4510R6
-import OSR.Handoff.NextO4510R7
-import OSR.Handoff.NextO4510R8
-import OSR.Handoff.NextO4510R9
-import OSR.Handoff.NextO4511R17x
-import OSR.Handoff.NextO4511R18
-import OSR.Handoff.NextO4512R23
-import OSR.Handoff.NextO4512R55
-import OSR.Handoff.NextO4512R7
-import OSR.Handoff.NextO4512R75
-import OSR.Handoff.NextO4531R1
-import OSR.Handoff.NextO4531R18
-import OSR.Handoff.NextO4531R22
-import OSR.Handoff.NextO4531R23
-import OSR.Handoff.NextO4531R26
-import OSR.Handoff.NextO4531R30
-import OSR.Handoff.NextO4531R34
-import OSR.Handoff.NextO4531R39
-import OSR.Handoff.NextO4541R16
-import OSR.Handoff.NextO4541R5
-import OSR.Handoff.NextO4542R23
-import OSR.Handoff.NextO4542R24
-import OSR.Handoff.NextO4542R27
-import OSR.Handoff.NextO4542R28
-import OSR.Handoff.NextO4542R3
-import OSR.Handoff.NextO4542R31
-import OSR.Handoff.NextO4542R32
-import OSR.Handoff.NextO4542R33
-import OSR.Handoff.NextO4542R34
-import OSR.Handoff.NextO4542R4
-import OSR.Handoff.NextO476R6
-import OSR.Handoff.NextO476R7
-import OSR.Handoff.NextO534R104
-import OSR.Handoff.NextO534R11
-import OSR.Handoff.NextO534R27
-import OSR.Handoff.NextO534R31
-import OSR.Handoff.NextO534R59
-import OSR.Handoff.NextO534R60
-import OSR.Handoff.NextO534R63
-import OSR.Handoff.NextO534R67
-import OSR.Handoff.NextO534R69
-import OSR.Handoff.NextO534R73
-import OSR.Handoff.NextO534R74
-import OSR.Handoff.NextO534R9
-import OSR.Handoff.NextTan4311R11
-import OSR.Handoff.NextTan4311R6
-import OSR.Handoff.NextTan4331R18
-import OSR.Handoff.NextTan4342R14
-import OSR.Handoff.NextTan4342R15
-import OSR.Handoff.NextInv512R10
-import OSR.Handoff.NextInv512R3
-import OSR.Handoff.NextInv512R4
-import OSR.Handoff.NextInv512R9
-import OSR.Handoff.NextInv513R3
-import OSR.Handoff.NextInv513R4
-import OSR.Handoff.NextInvLocal
-import OSR.Handoff.NextInv514R45
-import OSR.Handoff.NextInv514R46
-import OSR.Handoff.NextInv515R3
-import OSR.Handoff.NextInv515R4
-import OSR.Handoff.NextInvPowers
-import OSR.Handoff.NextInv534R62
-import OSR.Handoff.NextInv534R81
-import OSR.Handoff.NextInvMisc315R1
-import OSR.Handoff.NextInvMisc322R1
-import OSR.Handoff.NextInvMisc322R2
-import OSR.Handoff.NextInvMisc35R20
-import OSR.Handoff.NextInv514R33
-import OSR.Handoff.NextInv514R34
-import OSR.Handoff.NextInv532R15
-import OSR.Handoff.NextInv532R16
-import OSR.Handoff.NextInv533R10
-import OSR.Handoff.NextInv535R8
-import OSR.Handoff.NextInv536R60
-import OSR.Handoff.ReauthRealDerivatives
-import OSR.Handoff.Next2Rubi676Support
-import OSR.Handoff.Next2Rubi676Basic
-import OSR.Handoff.Next2Rubi676Affine
-import OSR.Handoff.Next2Rubi676Witness
-import OSR.Handoff.Next2Rubi676Negative
-import OSR.Handoff.Next2HyperProposals
-import OSR.Handoff.Next2HyperExport
-import OSR.Handoff.Next2HyperWitness
-import OSR.Handoff.Next2RadicalRatio
-import OSR.Handoff.Next2Rubi715R8
-import OSR.Handoff.Next2HyperSupport
-import OSR.Handoff.Next2ArcoshDomain
-import OSR.Handoff.Next2Rubi722R5
-import OSR.Handoff.Next2Arcosh
-import OSR.Handoff.Next2TanhPower
-import OSR.Handoff.Next2HyperAngle
-import OSR.Handoff.Next2HyperProofs
-import OSR.Handoff.Next2Samples
-import OSR.Handoff.Next2TanhPowerWitness
-import OSR.Handoff.Next2AngleWitness
-import OSR.Handoff.Next2PriorSamples
-import OSR.Handoff.Next2Rubi712R5
-import OSR.Handoff.FinalSubst
-import OSR.Handoff.Final322Counter
-import OSR.Handoff.Final322Mobius
-import OSR.Handoff.Final322First
-import OSR.Handoff.Final322Fourth
-import OSR.Handoff.Final322Fifth
-import OSR.Handoff.FinalAlgWitness
-import OSR.Handoff.Final322Witness
-import OSR.Handoff.Final322LateAlgebra
-import OSR.Handoff.Final322LateR7
-import OSR.Handoff.Final322LateR8
-import OSR.Handoff.FinalTrigPowersWitness
-import OSR.Handoff.FinalAlgSupport
-import OSR.Handoff.FinalAlgPolynomial
-import OSR.Handoff.FinalAlgQuadraticRoots
-import OSR.Handoff.FinalAlgNestedRoot
-import OSR.Handoff.ReauthProposals
-import OSR.Handoff.FinalCircle
-import OSR.Handoff.FinalInverseSupport
-import OSR.Handoff.FinalExp315R27
-import OSR.Handoff.FinalExp315R27ComplexCounterexample
-import OSR.Handoff.FinalHalfAngle
-import OSR.Handoff.FinalInverseLocal
-import OSR.Handoff.FinalInverseCosRadical
-import OSR.Handoff.FinalInversePowers
-import OSR.Handoff.FinalParityChart
-import OSR.Handoff.FinalRadicalChart
-import OSR.Handoff.FinalRadicalDouble
-import OSR.Handoff.FinalRadicalDoubleRules
-import OSR.Handoff.FinalRadicalSingleRules
-import OSR.Handoff.FinalUnlogged
-import OSR.Handoff.FinalIntegrationChanges
-import OSR.Handoff.FinalInverseAffine
-import OSR.Handoff.FinalInverseAtan
-import OSR.Handoff.FinalInverseCounterexamples
-import OSR.Handoff.FinalInverseExamples
-import OSR.Handoff.FinalInverseRational
-import OSR.Handoff.FinalInverseScale
-import OSR.Handoff.FinalInverseScale724
-import OSR.Handoff.FinalLogDen
-import OSR.Handoff.FinalLogNum
-import OSR.Handoff.FinalLogPowers
-import OSR.Handoff.FinalLogReciprocal
-import OSR.Handoff.FinalLogRoot323
-import OSR.Handoff.FinalExamples
-import OSR.Handoff.FinalRadicalWitness
-import OSR.Handoff.FinalScaledAngleWitness
-import OSR.Handoff.FinalMobius
-import OSR.Handoff.FinalPending
-import OSR.Handoff.FinalRadicalDomain
-import OSR.Handoff.FinalReciprocalPower
-import OSR.Handoff.FinalScaledAngleCot
-import OSR.Handoff.FinalScaledAngleTan
-import OSR.Handoff.FinalScaledSin
-import OSR.Handoff.FinalSecantChart
-import OSR.Handoff.FinalSinTan
-import OSR.Handoff.FinalTangent
-import OSR.Handoff.FinalTrigPoles
-import OSR.Handoff.FinalTrigPowers4103R2
-import OSR.Handoff.FinalTrigPowers4312R21
-import OSR.Handoff.FinalTrigPowers4513R3
-import OSR.Handoff.Algebraic1135r3
-import OSR.Handoff.AlgebraicRootRec
-import OSR.Handoff.AlgebraicRootSplit
-import OSR.Handoff.BinomialOpen
-import OSR.Handoff.BinomialPrimitive
-import OSR.Handoff.BinomialProductRec
-import OSR.Handoff.Rubi1135Eight
-import OSR.Handoff.Rubi1135Seven
-import OSR.Handoff.Rubi1135Six
-import OSR.Handoff.Rubi1137Fields
-import OSR.Handoff.Rubi1213Complex
-import OSR.Handoff.Rubi1233Real
-import OSR.Handoff.Rubi1235Fields
-import OSR.Handoff.Rubi133Cubic
-import OSR.Handoff.RubiDoubleRadical
-import OSR.Handoff.RubiThreeRoots
-import OSR.Handoff.RubiTwoPowers
-import OSR.Handoff.RubiWeightedFields
-import OSR.Handoff.Trig4110R20
-import OSR.Handoff.Trig4110R21
-import OSR.Handoff.Trig4110R29
-import OSR.Handoff.Trig4110R30
-import OSR.Handoff.Trig4110Recurrences
-import OSR.Handoff.Trig4111R13x
-import OSR.Handoff.Trig4111R14
-import OSR.Handoff.Trig4112R25
-import OSR.Handoff.Trig4112R51
-import OSR.Handoff.Trig4112R52
-import OSR.Handoff.Trig4121R29
-import OSR.Handoff.Trig4121R30
-import OSR.Handoff.Trig4121R59
-import OSR.Handoff.Trig4131Fields
-import OSR.Handoff.Trig4131R24
-import OSR.Handoff.Trig4131R34
-import OSR.Handoff.Trig4131R6
-import OSR.Handoff.Trig4142Complex
-import OSR.Handoff.Trig4142Degenerate
-import OSR.Handoff.Trig4142Primitive
-import OSR.Handoff.Trig4142Reduction
-import OSR.Handoff.Trig4142Residual
-import OSR.Handoff.Trig415R23
-import OSR.Handoff.Trig415R24
-import OSR.Handoff.Trig415R29
-import OSR.Handoff.Trig415R30
-import OSR.Handoff.Trig415R33
-import OSR.Handoff.Trig415R34
-import OSR.Handoff.Trig415R35
-import OSR.Handoff.Trig415R36
-import OSR.Handoff.Trig4310R5
-import OSR.Handoff.Trig4BinomialA
-import OSR.Handoff.Trig4BinomialB
-import OSR.Handoff.Trig4BinomialC
-import OSR.Handoff.Trig4Support
-import OSR.Handoff.TrigComplexPrimitive
-import OSR.Handoff.TrigPowerShift
-import OSR.Handoff.TrigRecThree
-import OSR.Handoff.Trinomial1232R13
-import OSR.Handoff.Trinomial1232R16
-import OSR.Handoff.Trinomial1233R26
-import OSR.Handoff.Trinomial1234R31
-import OSR.Handoff.Trinomial1234R32
-import OSR.Handoff.Trinomial1234R35
-import OSR.Handoff.Trinomial1234R36
-import OSR.Handoff.Trinomial1234R37
-import OSR.Handoff.Trinomial1234R39
-import OSR.Handoff.TrinomialSupport
-import OSR.Handoff.WeightedTrinomial
+module
+
+public import OSR.IntegrationBounds
+public import OSR.IntegrationRecovered
+public import OSR.IntegrationLp36
+public import OSR.IntegrationLp37
+public import OSR.IntegrationRelease4173
+public import OSR.IntegrationDescendants
+public import OSR.IntegrationCorrected
+public import OSR.Calculus
+public import OSR.IntegrationCandidate
+public import OSR.IntegrationAcosh
+public import OSR.IntegrationAtanh
+public import OSR.IntegrationExpPower
+public import OSR.IntegrationRec48
+public import OSR.IntegrationNum1
+public import OSR.IntegrationRec117
+public import OSR.IntegrationRec118
+public import OSR.IntegrationRec119
+public import OSR.IntegrationRec120
+public import OSR.IntegrationRec121
+public import OSR.IntegrationRec122
+public import OSR.IntegrationRec123
+public import OSR.IntegrationRec124
+public import OSR.IntegrationRec125
+public import OSR.IntegrationRec126
+public import OSR.IntegrationRec127
+public import OSR.IntegrationRec128
+public import OSR.IntegrationRec129
+public import OSR.IntegrationRec130
+public import OSR.IntegrationRec131
+public import OSR.IntegrationRec132
+public import OSR.IntegrationRec133
+public import OSR.IntegrationRec134
+public import OSR.IntegrationRec135
+public import OSR.IntegrationRec136
+public import OSR.IntegrationRec137
+public import OSR.IntegrationRec138
+public import OSR.IntegrationRec139
+public import OSR.IntegrationRec140
+public import OSR.IntegrationRec141
+public import OSR.IntegrationRec142
+public import OSR.IntegrationRec143
+public import OSR.IntegrationRec144
+public import OSR.IntegrationRec145
+public import OSR.IntegrationRec146
+public import OSR.IntegrationRec147
+public import OSR.IntegrationRec148
+public import OSR.IntegrationRec149
+public import OSR.IntegrationRec150
+public import OSR.IntegrationRec151
+public import OSR.IntegrationRec152
+public import OSR.IntegrationRec153
+public import OSR.IntegrationRec154
+public import OSR.IntegrationRec155
+public import OSR.IntegrationRec156
+public import OSR.IntegrationRec157
+public import OSR.IntegrationRec158
+public import OSR.IntegrationRec159
+public import OSR.IntegrationRec160
+public import OSR.IntegrationRec161
+public import OSR.IntegrationRec162
+public import OSR.IntegrationRec163
+public import OSR.IntegrationRec164
+public import OSR.IntegrationRec165
+public import OSR.IntegrationRec166
+public import OSR.IntegrationRec167
+public import OSR.IntegrationRec168
+public import OSR.IntegrationRec169
+public import OSR.IntegrationRec170
+public import OSR.IntegrationRec171
+public import OSR.IntegrationRec172
+public import OSR.IntegrationRec173
+public import OSR.IntegrationRec174
+public import OSR.IntegrationRec175
+public import OSR.IntegrationRec176
+public import OSR.IntegrationRec177
+public import OSR.IntegrationRec178
+public import OSR.IntegrationRec179
+public import OSR.IntegrationRec180
+public import OSR.IntegrationRec181
+public import OSR.IntegrationRec182
+public import OSR.IntegrationRec183
+public import OSR.IntegrationRec184
+public import OSR.IntegrationRec185
+public import OSR.IntegrationRec186
+public import OSR.IntegrationRec187
+public import OSR.IntegrationRec188
+public import OSR.IntegrationRec189
+public import OSR.IntegrationRec190
+public import OSR.IntegrationRec191
+public import OSR.IntegrationRec192
+public import OSR.IntegrationRec193
+public import OSR.IntegrationRec194
+public import OSR.IntegrationRec195
+public import OSR.IntegrationRec196
+public import OSR.IntegrationRec197
+public import OSR.IntegrationRec198
+public import OSR.IntegrationRec199
+public import OSR.IntegrationRec200
+public import OSR.IntegrationRec201
+public import OSR.IntegrationRec202
+public import OSR.IntegrationRec203
+public import OSR.IntegrationRec204
+public import OSR.IntegrationRec205
+public import OSR.IntegrationRec206
+public import OSR.IntegrationRec207
+public import OSR.IntegrationRec208
+public import OSR.IntegrationRec209
+public import OSR.IntegrationRec210
+public import OSR.IntegrationRec211
+public import OSR.IntegrationRec212
+public import OSR.IntegrationRec213
+public import OSR.IntegrationRec214
+public import OSR.IntegrationRec215
+public import OSR.IntegrationRec216
+public import OSR.IntegrationRec217
+public import OSR.IntegrationRec218
+public import OSR.IntegrationRec219
+public import OSR.IntegrationRec220
+public import OSR.IntegrationRec221
+public import OSR.IntegrationRec222
+public import OSR.IntegrationRec223
+public import OSR.IntegrationRec224
+public import OSR.IntegrationRec225
+public import OSR.IntegrationRec226
+public import OSR.IntegrationRec227
+public import OSR.IntegrationRec228
+public import OSR.IntegrationRec229
+public import OSR.IntegrationRec230
+public import OSR.IntegrationRec231
+public import OSR.IntegrationRec232
+public import OSR.IntegrationRec233
+public import OSR.IntegrationRec234
+public import OSR.IntegrationRec235
+public import OSR.IntegrationRec236
+public import OSR.IntegrationRec237
+public import OSR.IntegrationRec238
+public import OSR.IntegrationRec239
+public import OSR.IntegrationRec240
+public import OSR.IntegrationRec241
+public import OSR.IntegrationRec242
+public import OSR.IntegrationRec243
+public import OSR.IntegrationRec245
+public import OSR.IntegrationRec246
+public import OSR.IntegrationRec247
+public import OSR.IntegrationRec248
+public import OSR.IntegrationRec249
+public import OSR.IntegrationRec250
+public import OSR.IntegrationRec251
+public import OSR.IntegrationRec252
+public import OSR.IntegrationRec253
+public import OSR.IntegrationRec254
+public import OSR.IntegrationRec255
+public import OSR.IntegrationRec256
+public import OSR.IntegrationRec257
+public import OSR.IntegrationRec258
+public import OSR.IntegrationRec259
+public import OSR.IntegrationRec260
+public import OSR.IntegrationRec261
+public import OSR.IntegrationRec262
+public import OSR.IntegrationRec263
+public import OSR.IntegrationRec264
+public import OSR.IntegrationRec265
+public import OSR.IntegrationRec266
+public import OSR.IntegrationRec267
+public import OSR.IntegrationRec268
+public import OSR.IntegrationRec269
+public import OSR.IntegrationRec270
+public import OSR.IntegrationRec271
+public import OSR.IntegrationRec272
+public import OSR.IntegrationRec273
+public import OSR.IntegrationRec274
+public import OSR.IntegrationRec275
+public import OSR.IntegrationRec276
+public import OSR.IntegrationRec277
+public import OSR.IntegrationRec278
+public import OSR.IntegrationRec279
+public import OSR.IntegrationRec280
+public import OSR.IntegrationRec281
+public import OSR.IntegrationRec282
+public import OSR.IntegrationRec283
+public import OSR.IntegrationRec285
+public import OSR.IntegrationRec288
+public import OSR.IntegrationRec289
+public import OSR.IntegrationRec290
+public import OSR.IntegrationRec291
+public import OSR.IntegrationRec293
+public import OSR.IntegrationRec294
+public import OSR.IntegrationRec296
+public import OSR.IntegrationRec297
+public import OSR.IntegrationRec298
+public import OSR.IntegrationRec299
+public import OSR.IntegrationRec317
+public import OSR.IntegrationRec318
+public import OSR.IntegrationRec319
+public import OSR.IntegrationRec320
+public import OSR.IntegrationRec321
+public import OSR.IntegrationRec310
+public import OSR.IntegrationRec311
+public import OSR.IntegrationRec312
+public import OSR.IntegrationRec313
+public import OSR.IntegrationRec314
+public import OSR.IntegrationRec315
+public import OSR.IntegrationRec316
+public import OSR.IntegrationRec309
+public import OSR.IntegrationRec308
+public import OSR.IntegrationRec307
+public import OSR.IntegrationRec305
+public import OSR.IntegrationRec306
+public import OSR.IntegrationRec304
+public import OSR.IntegrationRec303
+public import OSR.IntegrationRec301
+public import OSR.IntegrationRec302
+public import OSR.IntegrationRec300
+public import OSR.IntegrationRec116
+public import OSR.IntegrationRec115
+public import OSR.IntegrationRec114
+public import OSR.IntegrationRec113
+public import OSR.IntegrationRec112
+public import OSR.IntegrationRec111
+public import OSR.IntegrationRec110
+public import OSR.IntegrationRec109
+public import OSR.IntegrationRec108
+public import OSR.IntegrationRec107
+public import OSR.IntegrationRec106
+public import OSR.IntegrationRec105
+public import OSR.IntegrationRec104
+public import OSR.IntegrationRec103
+public import OSR.IntegrationRec102
+public import OSR.IntegrationRec101
+public import OSR.IntegrationRec100
+public import OSR.IntegrationRec99
+public import OSR.IntegrationRec98
+public import OSR.IntegrationRec97
+public import OSR.IntegrationRec96
+public import OSR.IntegrationRec95
+public import OSR.IntegrationRec94
+public import OSR.IntegrationRec93
+public import OSR.IntegrationRec92
+public import OSR.IntegrationRec91
+public import OSR.IntegrationRec90
+public import OSR.IntegrationRec89
+public import OSR.IntegrationRec88
+public import OSR.IntegrationRec87
+public import OSR.IntegrationRec86
+public import OSR.IntegrationRec85
+public import OSR.IntegrationRec84
+public import OSR.IntegrationRec83
+public import OSR.IntegrationRec82
+public import OSR.IntegrationRec81
+public import OSR.IntegrationRec80
+public import OSR.IntegrationRec79
+public import OSR.IntegrationRec78
+public import OSR.IntegrationRec77
+public import OSR.IntegrationRec76
+public import OSR.IntegrationRec75
+public import OSR.IntegrationRec74
+public import OSR.IntegrationRec73
+public import OSR.IntegrationRec72
+public import OSR.IntegrationRec71
+public import OSR.IntegrationRec70
+public import OSR.IntegrationRec69
+public import OSR.IntegrationRec68
+public import OSR.IntegrationRec67
+public import OSR.IntegrationRec66
+public import OSR.IntegrationRec65
+public import OSR.IntegrationRec64
+public import OSR.IntegrationRec63
+public import OSR.IntegrationRec62
+public import OSR.IntegrationRec61
+public import OSR.IntegrationRec60
+public import OSR.IntegrationRec59
+public import OSR.IntegrationRec58
+public import OSR.IntegrationRec57
+public import OSR.IntegrationRec56
+public import OSR.IntegrationRec55
+public import OSR.IntegrationRec54
+public import OSR.IntegrationRec53
+public import OSR.IntegrationRec52
+public import OSR.IntegrationRec51
+public import OSR.IntegrationRec50
+public import OSR.IntegrationRec49
+public import OSR.Handoff.BoundsHyperbolic
+public import OSR.Handoff.BoundsHyperbolicDeriv
+public import OSR.Handoff.BoundsHyperbolicPositive
+public import OSR.Handoff.OriginalLogRefutations
+public import OSR.Handoff.Reauth4131Complex
+public import OSR.Handoff.Reauth4131Real
+public import OSR.Handoff.ReauthRadicals
+public import OSR.Handoff.ReauthSinRadical
+public import OSR.Handoff.ReauthTrig4112
+public import OSR.Handoff.ReauthTrig4121
+public import OSR.Handoff.ReauthTrig4122R38
+public import OSR.IntegrationRec322
+public import OSR.Handoff.HyperbolicRepairDeriv
+public import OSR.Handoff.HyperbolicRepairSolve
+public import OSR.Handoff.HyperbolicNonzeroB
+public import OSR.Handoff.HyperbolicVariants
+public import OSR.Handoff.NextMiscVacuous
+public import OSR.Handoff.CalculusLogCut
+public import OSR.Handoff.NextMiscWitnesses
+public import OSR.Handoff.NextRadicalFactor
+public import OSR.Handoff.NextSecArtanh
+public import OSR.Handoff.NextOosSupport
+public import OSR.Handoff.NextCscRescale
+public import OSR.Handoff.NextInvSupport
+public import OSR.Handoff.NextMiscFactor
+public import OSR.Handoff.NextMiscHyperbolicA
+public import OSR.Handoff.NextMiscHyperbolicB
+public import OSR.Handoff.NextMiscRealLogs
+public import OSR.Handoff.NextMiscRealLogsBase
+public import OSR.Handoff.NextMiscAffine
+public import OSR.Handoff.NextMiscLogCuts
+public import OSR.Handoff.NextCotRoot
+public import OSR.Handoff.NextO4102R15
+public import OSR.Handoff.NextO4113R1x
+public import OSR.Handoff.NextO4311R19
+public import OSR.Handoff.NextO4311R20
+public import OSR.Handoff.NextO4312R1
+public import OSR.Handoff.NextO4312R23
+public import OSR.Handoff.NextO4312R25
+public import OSR.Handoff.NextO4510R6
+public import OSR.Handoff.NextO4510R7
+public import OSR.Handoff.NextO4510R8
+public import OSR.Handoff.NextO4510R9
+public import OSR.Handoff.NextO4511R17x
+public import OSR.Handoff.NextO4511R18
+public import OSR.Handoff.NextO4512R23
+public import OSR.Handoff.NextO4512R55
+public import OSR.Handoff.NextO4512R7
+public import OSR.Handoff.NextO4512R75
+public import OSR.Handoff.NextO4531R1
+public import OSR.Handoff.NextO4531R18
+public import OSR.Handoff.NextO4531R22
+public import OSR.Handoff.NextO4531R23
+public import OSR.Handoff.NextO4531R26
+public import OSR.Handoff.NextO4531R30
+public import OSR.Handoff.NextO4531R34
+public import OSR.Handoff.NextO4531R39
+public import OSR.Handoff.NextO4541R16
+public import OSR.Handoff.NextO4541R5
+public import OSR.Handoff.NextO4542R23
+public import OSR.Handoff.NextO4542R24
+public import OSR.Handoff.NextO4542R27
+public import OSR.Handoff.NextO4542R28
+public import OSR.Handoff.NextO4542R3
+public import OSR.Handoff.NextO4542R31
+public import OSR.Handoff.NextO4542R32
+public import OSR.Handoff.NextO4542R33
+public import OSR.Handoff.NextO4542R34
+public import OSR.Handoff.NextO4542R4
+public import OSR.Handoff.NextO476R6
+public import OSR.Handoff.NextO476R7
+public import OSR.Handoff.NextO534R104
+public import OSR.Handoff.NextO534R11
+public import OSR.Handoff.NextO534R27
+public import OSR.Handoff.NextO534R31
+public import OSR.Handoff.NextO534R59
+public import OSR.Handoff.NextO534R60
+public import OSR.Handoff.NextO534R63
+public import OSR.Handoff.NextO534R67
+public import OSR.Handoff.NextO534R69
+public import OSR.Handoff.NextO534R73
+public import OSR.Handoff.NextO534R74
+public import OSR.Handoff.NextO534R9
+public import OSR.Handoff.NextTan4311R11
+public import OSR.Handoff.NextTan4311R6
+public import OSR.Handoff.NextTan4331R18
+public import OSR.Handoff.NextTan4342R14
+public import OSR.Handoff.NextTan4342R15
+public import OSR.Handoff.NextInv512R10
+public import OSR.Handoff.NextInv512R3
+public import OSR.Handoff.NextInv512R4
+public import OSR.Handoff.NextInv512R9
+public import OSR.Handoff.NextInv513R3
+public import OSR.Handoff.NextInv513R4
+public import OSR.Handoff.NextInvLocal
+public import OSR.Handoff.NextInv514R45
+public import OSR.Handoff.NextInv514R46
+public import OSR.Handoff.NextInv515R3
+public import OSR.Handoff.NextInv515R4
+public import OSR.Handoff.NextInvPowers
+public import OSR.Handoff.NextInv534R62
+public import OSR.Handoff.NextInv534R81
+public import OSR.Handoff.NextInvMisc315R1
+public import OSR.Handoff.NextInvMisc322R1
+public import OSR.Handoff.NextInvMisc322R2
+public import OSR.Handoff.NextInvMisc35R20
+public import OSR.Handoff.NextInv514R33
+public import OSR.Handoff.NextInv514R34
+public import OSR.Handoff.NextInv532R15
+public import OSR.Handoff.NextInv532R16
+public import OSR.Handoff.NextInv533R10
+public import OSR.Handoff.NextInv535R8
+public import OSR.Handoff.NextInv536R60
+public import OSR.Handoff.ReauthRealDerivatives
+public import OSR.Handoff.Next2Rubi676Support
+public import OSR.Handoff.Next2Rubi676Basic
+public import OSR.Handoff.Next2Rubi676Affine
+public import OSR.Handoff.Next2Rubi676Witness
+public import OSR.Handoff.Next2Rubi676Negative
+public import OSR.Handoff.Next2HyperProposals
+public import OSR.Handoff.Next2HyperExport
+public import OSR.Handoff.Next2HyperWitness
+public import OSR.Handoff.Next2RadicalRatio
+public import OSR.Handoff.Next2Rubi715R8
+public import OSR.Handoff.Next2HyperSupport
+public import OSR.Handoff.Next2ArcoshDomain
+public import OSR.Handoff.Next2Rubi722R5
+public import OSR.Handoff.Next2Arcosh
+public import OSR.Handoff.Next2TanhPower
+public import OSR.Handoff.Next2HyperAngle
+public import OSR.Handoff.Next2HyperProofs
+public import OSR.Handoff.Next2Samples
+public import OSR.Handoff.Next2TanhPowerWitness
+public import OSR.Handoff.Next2AngleWitness
+public import OSR.Handoff.Next2PriorSamples
+public import OSR.Handoff.Next2Rubi712R5
+public import OSR.Handoff.FinalSubst
+public import OSR.Handoff.Final322Counter
+public import OSR.Handoff.Final322Mobius
+public import OSR.Handoff.Final322First
+public import OSR.Handoff.Final322Fourth
+public import OSR.Handoff.Final322Fifth
+public import OSR.Handoff.FinalAlgWitness
+public import OSR.Handoff.Final322Witness
+public import OSR.Handoff.Final322LateAlgebra
+public import OSR.Handoff.Final322LateR7
+public import OSR.Handoff.Final322LateR8
+public import OSR.Handoff.FinalTrigPowersWitness
+public import OSR.Handoff.FinalAlgSupport
+public import OSR.Handoff.FinalAlgPolynomial
+public import OSR.Handoff.FinalAlgQuadraticRoots
+public import OSR.Handoff.FinalAlgNestedRoot
+public import OSR.Handoff.ReauthProposals
+public import OSR.Handoff.FinalCircle
+public import OSR.Handoff.FinalInverseSupport
+public import OSR.Handoff.FinalExp315R27
+public import OSR.Handoff.FinalExp315R27ComplexCounterexample
+public import OSR.Handoff.FinalHalfAngle
+public import OSR.Handoff.FinalInverseLocal
+public import OSR.Handoff.FinalInverseCosRadical
+public import OSR.Handoff.FinalInversePowers
+public import OSR.Handoff.FinalParityChart
+public import OSR.Handoff.FinalRadicalChart
+public import OSR.Handoff.FinalRadicalDouble
+public import OSR.Handoff.FinalRadicalDoubleRules
+public import OSR.Handoff.FinalRadicalSingleRules
+public import OSR.Handoff.FinalUnlogged
+public import OSR.Handoff.FinalIntegrationChanges
+public import OSR.Handoff.FinalInverseAffine
+public import OSR.Handoff.FinalInverseAtan
+public import OSR.Handoff.FinalInverseCounterexamples
+public import OSR.Handoff.FinalInverseExamples
+public import OSR.Handoff.FinalInverseRational
+public import OSR.Handoff.FinalInverseScale
+public import OSR.Handoff.FinalInverseScale724
+public import OSR.Handoff.FinalLogDen
+public import OSR.Handoff.FinalLogNum
+public import OSR.Handoff.FinalLogPowers
+public import OSR.Handoff.FinalLogReciprocal
+public import OSR.Handoff.FinalLogRoot323
+public import OSR.Handoff.FinalExamples
+public import OSR.Handoff.FinalRadicalWitness
+public import OSR.Handoff.FinalScaledAngleWitness
+public import OSR.Handoff.FinalMobius
+public import OSR.Handoff.FinalPending
+public import OSR.Handoff.FinalRadicalDomain
+public import OSR.Handoff.FinalReciprocalPower
+public import OSR.Handoff.FinalScaledAngleCot
+public import OSR.Handoff.FinalScaledAngleTan
+public import OSR.Handoff.FinalScaledSin
+public import OSR.Handoff.FinalSecantChart
+public import OSR.Handoff.FinalSinTan
+public import OSR.Handoff.FinalTangent
+public import OSR.Handoff.FinalTrigPoles
+public import OSR.Handoff.FinalTrigPowers4103R2
+public import OSR.Handoff.FinalTrigPowers4312R21
+public import OSR.Handoff.FinalTrigPowers4513R3
+public import OSR.Handoff.Algebraic1135r3
+public import OSR.Handoff.AlgebraicRootRec
+public import OSR.Handoff.AlgebraicRootSplit
+public import OSR.Handoff.BinomialOpen
+public import OSR.Handoff.BinomialPrimitive
+public import OSR.Handoff.BinomialProductRec
+public import OSR.Handoff.Rubi1135Eight
+public import OSR.Handoff.Rubi1135Seven
+public import OSR.Handoff.Rubi1135Six
+public import OSR.Handoff.Rubi1137Fields
+public import OSR.Handoff.Rubi1213Complex
+public import OSR.Handoff.Rubi1233Real
+public import OSR.Handoff.Rubi1235Fields
+public import OSR.Handoff.Rubi133Cubic
+public import OSR.Handoff.RubiDoubleRadical
+public import OSR.Handoff.RubiThreeRoots
+public import OSR.Handoff.RubiTwoPowers
+public import OSR.Handoff.RubiWeightedFields
+public import OSR.Handoff.Trig4110R20
+public import OSR.Handoff.Trig4110R21
+public import OSR.Handoff.Trig4110R29
+public import OSR.Handoff.Trig4110R30
+public import OSR.Handoff.Trig4110Recurrences
+public import OSR.Handoff.Trig4111R13x
+public import OSR.Handoff.Trig4111R14
+public import OSR.Handoff.Trig4112R25
+public import OSR.Handoff.Trig4112R51
+public import OSR.Handoff.Trig4112R52
+public import OSR.Handoff.Trig4121R29
+public import OSR.Handoff.Trig4121R30
+public import OSR.Handoff.Trig4121R59
+public import OSR.Handoff.Trig4131Fields
+public import OSR.Handoff.Trig4131R24
+public import OSR.Handoff.Trig4131R34
+public import OSR.Handoff.Trig4131R6
+public import OSR.Handoff.Trig4142Complex
+public import OSR.Handoff.Trig4142Degenerate
+public import OSR.Handoff.Trig4142Primitive
+public import OSR.Handoff.Trig4142Reduction
+public import OSR.Handoff.Trig4142Residual
+public import OSR.Handoff.Trig415R23
+public import OSR.Handoff.Trig415R24
+public import OSR.Handoff.Trig415R29
+public import OSR.Handoff.Trig415R30
+public import OSR.Handoff.Trig415R33
+public import OSR.Handoff.Trig415R34
+public import OSR.Handoff.Trig415R35
+public import OSR.Handoff.Trig415R36
+public import OSR.Handoff.Trig4310R5
+public import OSR.Handoff.Trig4BinomialA
+public import OSR.Handoff.Trig4BinomialB
+public import OSR.Handoff.Trig4BinomialC
+public import OSR.Handoff.Trig4Support
+public import OSR.Handoff.TrigComplexPrimitive
+public import OSR.Handoff.TrigPowerShift
+public import OSR.Handoff.TrigRecThree
+public import OSR.Handoff.Trinomial1232R13
+public import OSR.Handoff.Trinomial1232R16
+public import OSR.Handoff.Trinomial1233R26
+public import OSR.Handoff.Trinomial1234R31
+public import OSR.Handoff.Trinomial1234R32
+public import OSR.Handoff.Trinomial1234R35
+public import OSR.Handoff.Trinomial1234R36
+public import OSR.Handoff.Trinomial1234R37
+public import OSR.Handoff.Trinomial1234R39
+public import OSR.Handoff.TrinomialSupport
+public import OSR.Handoff.WeightedTrinomial
+
+@[expose] public section
 
 /-!
 # Integration (RUBI)
@@ -722,31 +726,33 @@ open OSR OSR.Calculus OSR.IntegrationRec OSR.IntegrationRec2 OSR.IntegrationRec3
   OSR.IntegrationRec45 OSR.IntegrationRec46
   OSR.IntegrationRec47 OSR.IntegrationRec48 OSR.IntegrationRec49 OSR.IntegrationNum1 OSR.IntegrationRec50 OSR.IntegrationRec51 OSR.IntegrationRec52 OSR.IntegrationRec53 OSR.IntegrationRec54 OSR.IntegrationRec55 OSR.IntegrationRec56 OSR.IntegrationRec57 OSR.IntegrationRec58 OSR.IntegrationRec59 OSR.IntegrationRec60 OSR.IntegrationRec61 OSR.IntegrationRec62 OSR.IntegrationRec63 OSR.IntegrationRec64 OSR.IntegrationRec65 OSR.IntegrationRec66 OSR.IntegrationNum1 OSR.IntegrationRec67 OSR.IntegrationRec68 OSR.IntegrationRec69 OSR.IntegrationRec70 OSR.IntegrationRec71 OSR.IntegrationRec72 OSR.IntegrationRec73 OSR.IntegrationRec74 OSR.IntegrationRec75 OSR.IntegrationRec76 OSR.IntegrationRec77 OSR.IntegrationRec78 OSR.IntegrationRec79 OSR.IntegrationRec80 OSR.IntegrationRec81 OSR.IntegrationRec82 OSR.IntegrationRec83 OSR.IntegrationNum1 OSR.IntegrationRec84 OSR.IntegrationRec85 OSR.IntegrationRec86 OSR.IntegrationRec87 OSR.IntegrationRec88 OSR.IntegrationRec89 OSR.IntegrationRec90 OSR.IntegrationRec91 OSR.IntegrationRec92 OSR.IntegrationRec93 OSR.IntegrationRec94 OSR.IntegrationRec95 OSR.IntegrationRec96 OSR.IntegrationRec97 OSR.IntegrationRec98 OSR.IntegrationRec99 OSR.IntegrationRec100 OSR.IntegrationRec101 OSR.IntegrationRec102 OSR.IntegrationRec103 OSR.IntegrationRec104 OSR.IntegrationRec105 OSR.IntegrationRec106 OSR.IntegrationRec107 OSR.IntegrationRec108 OSR.IntegrationRec109 OSR.IntegrationRec110 OSR.IntegrationRec111 OSR.IntegrationRec112 OSR.IntegrationRec113 OSR.IntegrationRec114 OSR.IntegrationRec115 OSR.IntegrationRec116 OSR.IntegrationRec117 OSR.IntegrationRec118 OSR.IntegrationRec119 OSR.IntegrationRec120 OSR.IntegrationRec121 OSR.IntegrationRec122 OSR.IntegrationRec123 OSR.IntegrationRec124 OSR.IntegrationRec125 OSR.IntegrationRec126 OSR.IntegrationRec127 OSR.IntegrationRec128 OSR.IntegrationRec129 OSR.IntegrationRec130 OSR.IntegrationRec131 OSR.IntegrationRec132 OSR.IntegrationRec133 OSR.IntegrationRec134 OSR.IntegrationRec135 OSR.IntegrationRec136 OSR.IntegrationRec137 OSR.IntegrationRec138 OSR.IntegrationRec139 OSR.IntegrationRec140 OSR.IntegrationRec141 OSR.IntegrationRec142 OSR.IntegrationRec143 OSR.IntegrationRec144 OSR.IntegrationRec145 OSR.IntegrationRec146 OSR.IntegrationRec147 OSR.IntegrationRec148 OSR.IntegrationRec149 OSR.IntegrationRec150 OSR.IntegrationRec151 OSR.IntegrationRec152 OSR.IntegrationRec153 OSR.IntegrationRec154 OSR.IntegrationRec155 OSR.IntegrationRec156 OSR.IntegrationRec157 OSR.IntegrationRec158 OSR.IntegrationRec159 OSR.IntegrationRec160 OSR.IntegrationRec161 OSR.IntegrationRec162 OSR.IntegrationRec163 OSR.IntegrationRec164 OSR.IntegrationRec165 OSR.IntegrationRec166 OSR.IntegrationRec167 OSR.IntegrationRec168 OSR.IntegrationRec169 OSR.IntegrationRec170 OSR.IntegrationRec171 OSR.IntegrationRec172 OSR.IntegrationRec173 OSR.IntegrationRec174 OSR.IntegrationRec175 OSR.IntegrationRec176 OSR.IntegrationRec177 OSR.IntegrationRec178 OSR.IntegrationRec179 OSR.IntegrationRec180 OSR.IntegrationRec181 OSR.IntegrationRec182 OSR.IntegrationRec183 OSR.IntegrationRec184 OSR.IntegrationRec185 OSR.IntegrationRec186 OSR.IntegrationRec187 OSR.IntegrationRec188 OSR.IntegrationRec189 OSR.IntegrationRec190 OSR.IntegrationRec191 OSR.IntegrationRec192 OSR.IntegrationRec193 OSR.IntegrationRec194 OSR.IntegrationRec195 OSR.IntegrationRec196 OSR.IntegrationFindings Filter Topology
 
-private abbrev x : Expr := .var "x"
-private abbrev v (n : String) : Expr := .var n
-private abbrev ln (e : Expr) : Expr := .app1 .ln e
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev inv (e : Expr) : Expr := .pow e (.int (-1))
+abbrev Helpers.x : Expr := .var "x"
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+open OSR.Integration.Helpers
+abbrev Helpers.v (n : String) : Expr := .var n
+abbrev Helpers.ln (e : Expr) : Expr := .app1 .ln e
+abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev Helpers.inv (e : Expr) : Expr := .pow e (.int (-1))
+
+def Helpers.repo : String := "OpenSymbolicRules/Integration"
+def Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
 
 /-- Provenance: the converted v0.1 rule and the RUBI source it came from. -/
-private def migrated (legacy rubi : String) : Provenance :=
+def Helpers.migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },
       { name := "Rubi", locator := rubi, revision := some "4.16.1", license := some "MIT" }] }
 
-private def linear : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m"
-private def logPow : String := "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p"
-private def logMono : String := "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p"
-private def logMisc : String := "rubi:3 Logarithms/3.5 Miscellaneous logarithms"
-private def simplification : String := "rubi:9 Miscellaneous/9.1 Integrand simplification rules"
+def Helpers.linear : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m"
+def Helpers.logPow : String := "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p"
+def Helpers.logMono : String := "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p"
+def Helpers.logMisc : String := "rubi:3 Logarithms/3.5 Miscellaneous logarithms"
+def Helpers.simplification : String := "rubi:9 Miscellaneous/9.1 Integrand simplification rules"
 
 /-- `c ln(c x^n)` as converted: `Log[c x^n]`. -/
-private abbrev logCxn (c n : String) : Expr := ln (mul (v c) (.pow x (v n)))
+abbrev Helpers.logCxn (c n : String) : Expr := ln (mul (v c) (.pow x (v n)))
 
 /-! ## Rules -/
 
@@ -777,10 +783,10 @@ def logLinearOverX : CRule where
   provenance := migrated s!"{logMono}:1" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#1"
 
 /-- `log(d x^n)`. -/
-private abbrev logDxn : Expr := logCxn "d" "n"
+abbrev Helpers.logDxn : Expr := logCxn "d" "n"
 
 /-- `a + b log(c log(d x^n)^p)`. -/
-private abbrev logLogLinear : Expr :=
+abbrev Helpers.logLogLinear : Expr :=
   add (v "a") (mul (v "b") (ln (mul (v "c") (.pow logDxn (v "p")))))
 
 /-- `Int[(a + b Log[c Log[d x^n]^p])/x, x] :=
@@ -818,14 +824,14 @@ def constTimesLinear : CRule where
 `NeQ[a, b]` becomes the condition `a ≠ b` (`relation1#neq`), read
 semantically: both sides are defined and their values differ. -/
 
-private def trigLog : String := "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p"
+def Helpers.trigLog : String := "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p"
 
-private abbrev sin (e : Expr) : Expr := .app1 .sin e
-private abbrev cos (e : Expr) : Expr := .app1 .cos e
-private abbrev sq (e : Expr) : Expr := .pow e (.int 2)
-private abbrev succ (n : String) : Expr := add (v n) (.int 1)
+abbrev Helpers.sin (e : Expr) : Expr := .app1 .sin e
+abbrev Helpers.cos (e : Expr) : Expr := .app1 .cos e
+abbrev Helpers.sq (e : Expr) : Expr := .pow e (.int 2)
+abbrev Helpers.succ (n : String) : Expr := add (v n) (.int 1)
 /-- `m ≠ -1`. -/
-private abbrev neMinusOne (m : String) : Cond := .ne (v m) (.int (-1))
+abbrev Helpers.neMinusOne (m : String) : Cond := .ne (v m) (.int (-1))
 
 /-- `Int[x^m, x] := x^(m+1)/(m+1)` for `m ≠ -1`. -/
 def power : CRule where
@@ -846,7 +852,7 @@ def linearPower : CRule where
   provenance := migrated s!"{linear}:4" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#4"
 
 /-- `a + b log(c x^n)`. -/
-private abbrev logLinear : Expr := add (v "a") (mul (v "b") (logCxn "c" "n"))
+abbrev Helpers.logLinear : Expr := add (v "a") (mul (v "b") (logCxn "c" "n"))
 
 /-- `Int[(d x)^m (a + b Log[c x^n]), x] := (d x)^(m+1) (a + b Log[c x^n])/(d (m+1))
 - b n (d x)^(m+1)/(d (m+1)^2)` for `m ≠ -1`. -/
@@ -861,10 +867,10 @@ def powerLogLinear : CRule where
   provenance := migrated s!"{logMono}:4" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#4"
 
 /-- `d (a + b log(c x^n))`. -/
-private abbrev trigArg : Expr := mul (v "d") logLinear
+abbrev Helpers.trigArg : Expr := mul (v "d") logLinear
 
 /-- `b^2 d^2 n^2 + 1`. -/
-private abbrev trigDen : Expr := add (mul (mul (sq (v "b")) (sq (v "d"))) (sq (v "n"))) (.int 1)
+abbrev Helpers.trigDen : Expr := add (mul (mul (sq (v "b")) (sq (v "d"))) (sq (v "n"))) (.int 1)
 
 /-- `Int[Sin[d (a + b Log[c x^n])], x] := x Sin[…]/(b^2 d^2 n^2 + 1)
 - b d n x Cos[…]/(b^2 d^2 n^2 + 1)` for `b^2 d^2 n^2 + 1 ≠ 0`. -/
@@ -890,12 +896,12 @@ def cosLog : CRule where
   provenance := migrated s!"{trigLog}:2" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#2"
 
 /-- `(e x)^(m+1)`. -/
-private abbrev ex1 : Expr := .pow (mul (v "e") x) (succ "m")
+abbrev Helpers.ex1 : Expr := .pow (mul (v "e") x) (succ "m")
 /-- `b^2 d^2 e n^2 + e (m+1)^2`. -/
-private abbrev powTrigDen : Expr :=
+abbrev Helpers.powTrigDen : Expr :=
   add (mul (mul (mul (sq (v "b")) (sq (v "d"))) (v "e")) (sq (v "n"))) (mul (v "e") (sq (succ "m")))
 /-- `b^2 d^2 n^2 + (m+1)^2 ≠ 0`. -/
-private abbrev powTrigCond : Cond :=
+abbrev Helpers.powTrigCond : Cond :=
   .ne (add (mul (mul (sq (v "b")) (sq (v "d"))) (sq (v "n"))) (sq (succ "m"))) (.int 0)
 
 /-- `Int[(e x)^m Sin[d (a + b Log[c x^n])], x]`. -/

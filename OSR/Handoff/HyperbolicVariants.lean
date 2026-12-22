@@ -1,5 +1,9 @@
-import OSR.Handoff.HyperbolicNonzeroB
-import OSR.Handoff.BoundsHyperbolic
+module
+
+public import OSR.Handoff.HyperbolicNonzeroB
+public import OSR.Handoff.BoundsHyperbolic
+
+@[expose] public section
 
 open OSR OSR.Calculus
 namespace OSR.HyperbolicVariants

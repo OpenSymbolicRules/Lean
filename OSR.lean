@@ -1,216 +1,220 @@
-import OSR.Registry
-import OSR.Expr
-import OSR.Interp
-import OSR.Rule
-import OSR.Rewrite
-import OSR.Termination
-import OSR.Semantics
-import OSR.OMObject
-import OSR.Catalog
-import OSR.Trigonometry
-import OSR.Algebra
-import OSR.LogicOps
-import OSR.LogicCore
-import OSR.Logic
-import OSR.Decide
-import OSR.Calculus
-import OSR.IntegrationRec
-import OSR.IntegrationRec2
-import OSR.IntegrationRec3
-import OSR.IntegrationRec4
-import OSR.IntegrationRec5
-import OSR.IntegrationRec6
-import OSR.IntegrationRec7
-import OSR.IntegrationRec8
-import OSR.IntegrationRec9
-import OSR.IntegrationRec10
-import OSR.IntegrationRec11
-import OSR.IntegrationRec12
-import OSR.IntegrationRec13
-import OSR.IntegrationRec14
-import OSR.IntegrationRec15
-import OSR.IntegrationRec16
-import OSR.IntegrationRec17
-import OSR.IntegrationRec18
-import OSR.IntegrationRec19
-import OSR.IntegrationRec20
-import OSR.IntegrationRec21
-import OSR.IntegrationRec22
-import OSR.IntegrationRec23
-import OSR.IntegrationRec24
-import OSR.IntegrationRec25
-import OSR.IntegrationRec26
-import OSR.IntegrationRec27
-import OSR.IntegrationRec28
-import OSR.IntegrationRec29
-import OSR.IntegrationRec30
-import OSR.IntegrationRec31
-import OSR.IntegrationRec32
-import OSR.IntegrationRec33
-import OSR.IntegrationRec34
-import OSR.IntegrationRec35
-import OSR.IntegrationRec36
-import OSR.IntegrationRec37
-import OSR.IntegrationRec38
-import OSR.IntegrationRec39
-import OSR.IntegrationRec40
-import OSR.IntegrationRec41
-import OSR.IntegrationRec42
-import OSR.IntegrationRec43
-import OSR.IntegrationRec44
-import OSR.IntegrationRec45
-import OSR.IntegrationRec46
-import OSR.IntegrationRec47
-import OSR.IntegrationRec48
-import OSR.IntegrationFindings
-import OSR.IntegrationNum1
-import OSR.IntegrationRec49
-import OSR.IntegrationRec50
-import OSR.IntegrationRec51
-import OSR.IntegrationRec52
-import OSR.IntegrationRec53
-import OSR.IntegrationRec54
-import OSR.IntegrationRec55
-import OSR.IntegrationRec56
-import OSR.IntegrationRec57
-import OSR.IntegrationRec58
-import OSR.IntegrationRec59
-import OSR.IntegrationRec60
-import OSR.IntegrationRec61
-import OSR.IntegrationRec62
-import OSR.IntegrationRec63
-import OSR.IntegrationRec64
-import OSR.IntegrationRec65
-import OSR.IntegrationRec66
-import OSR.IntegrationRec67
-import OSR.IntegrationRec68
-import OSR.IntegrationRec69
-import OSR.IntegrationRec70
-import OSR.IntegrationRec71
-import OSR.IntegrationRec72
-import OSR.IntegrationRec73
-import OSR.IntegrationRec74
-import OSR.IntegrationRec75
-import OSR.IntegrationRec76
-import OSR.IntegrationRec77
-import OSR.IntegrationRec78
-import OSR.IntegrationRec79
-import OSR.IntegrationRec80
-import OSR.IntegrationRec81
-import OSR.IntegrationRec82
-import OSR.IntegrationRec83
-import OSR.IntegrationRec84
-import OSR.IntegrationRec85
-import OSR.IntegrationRec86
-import OSR.IntegrationRec87
-import OSR.IntegrationRec88
-import OSR.IntegrationRec89
-import OSR.IntegrationRec90
-import OSR.IntegrationRec91
-import OSR.IntegrationRec92
-import OSR.IntegrationRec93
-import OSR.IntegrationRec94
-import OSR.IntegrationRec95
-import OSR.IntegrationRec96
-import OSR.IntegrationRec97
-import OSR.IntegrationRec98
-import OSR.IntegrationRec99
-import OSR.IntegrationRec100
-import OSR.IntegrationRec101
-import OSR.IntegrationRec102
-import OSR.IntegrationRec103
-import OSR.IntegrationRec104
-import OSR.IntegrationRec105
-import OSR.IntegrationRec106
-import OSR.IntegrationRec107
-import OSR.IntegrationRec108
-import OSR.IntegrationRec109
-import OSR.IntegrationRec110
-import OSR.IntegrationRec111
-import OSR.IntegrationRec112
-import OSR.IntegrationRec113
-import OSR.IntegrationRec114
-import OSR.IntegrationRec115
-import OSR.IntegrationRec116
-import OSR.IntegrationRec117
-import OSR.IntegrationRec118
-import OSR.IntegrationRec119
-import OSR.IntegrationRec120
-import OSR.IntegrationRec121
-import OSR.IntegrationRec122
-import OSR.IntegrationRec123
-import OSR.IntegrationRec124
-import OSR.IntegrationRec125
-import OSR.IntegrationRec126
-import OSR.IntegrationRec127
-import OSR.IntegrationRec128
-import OSR.IntegrationRec129
-import OSR.IntegrationRec130
-import OSR.IntegrationRec131
-import OSR.IntegrationRec132
-import OSR.IntegrationRec133
-import OSR.IntegrationRec134
-import OSR.IntegrationRec135
-import OSR.IntegrationRec136
-import OSR.IntegrationRec137
-import OSR.IntegrationRec138
-import OSR.IntegrationRec139
-import OSR.IntegrationRec140
-import OSR.IntegrationRec141
-import OSR.IntegrationRec142
-import OSR.IntegrationRec143
-import OSR.IntegrationRec144
-import OSR.IntegrationRec145
-import OSR.IntegrationRec146
-import OSR.IntegrationRec147
-import OSR.IntegrationRec148
-import OSR.IntegrationRec149
-import OSR.IntegrationRec150
-import OSR.IntegrationRec151
-import OSR.IntegrationRec152
-import OSR.IntegrationRec153
-import OSR.IntegrationRec154
-import OSR.IntegrationRec155
-import OSR.IntegrationRec156
-import OSR.IntegrationRec157
-import OSR.IntegrationRec158
-import OSR.IntegrationRec159
-import OSR.IntegrationRec160
-import OSR.IntegrationRec161
-import OSR.IntegrationRec162
-import OSR.IntegrationRec163
-import OSR.IntegrationRec164
-import OSR.IntegrationRec165
-import OSR.IntegrationRec166
-import OSR.IntegrationRec167
-import OSR.IntegrationRec168
-import OSR.IntegrationRec169
-import OSR.IntegrationRec170
-import OSR.IntegrationRec171
-import OSR.IntegrationRec172
-import OSR.IntegrationRec173
-import OSR.IntegrationRec174
-import OSR.IntegrationRec175
-import OSR.IntegrationRec176
-import OSR.IntegrationRec177
-import OSR.IntegrationRec178
-import OSR.IntegrationRec179
-import OSR.IntegrationRec180
-import OSR.IntegrationRec181
-import OSR.IntegrationRec182
-import OSR.IntegrationRec183
-import OSR.IntegrationRec184
-import OSR.IntegrationRec185
-import OSR.IntegrationRec186
-import OSR.IntegrationRec187
-import OSR.IntegrationRec188
-import OSR.IntegrationRec189
-import OSR.IntegrationRec190
-import OSR.IntegrationRec191
-import OSR.IntegrationRec192
-import OSR.IntegrationRec193
-import OSR.IntegrationRec194
-import OSR.IntegrationRec195
-import OSR.IntegrationRec196
-import OSR.Integration
-import OSR.Export
+module
+
+public import OSR.Registry
+public import OSR.Expr
+public import OSR.Interp
+public import OSR.Rule
+public import OSR.Rewrite
+public import OSR.Termination
+public import OSR.Semantics
+public import OSR.OMObject
+public import OSR.Catalog
+public import OSR.Trigonometry
+public import OSR.Algebra
+public import OSR.LogicOps
+public import OSR.LogicCore
+public import OSR.Logic
+public import OSR.Decide
+public import OSR.Calculus
+public import OSR.IntegrationRec
+public import OSR.IntegrationRec2
+public import OSR.IntegrationRec3
+public import OSR.IntegrationRec4
+public import OSR.IntegrationRec5
+public import OSR.IntegrationRec6
+public import OSR.IntegrationRec7
+public import OSR.IntegrationRec8
+public import OSR.IntegrationRec9
+public import OSR.IntegrationRec10
+public import OSR.IntegrationRec11
+public import OSR.IntegrationRec12
+public import OSR.IntegrationRec13
+public import OSR.IntegrationRec14
+public import OSR.IntegrationRec15
+public import OSR.IntegrationRec16
+public import OSR.IntegrationRec17
+public import OSR.IntegrationRec18
+public import OSR.IntegrationRec19
+public import OSR.IntegrationRec20
+public import OSR.IntegrationRec21
+public import OSR.IntegrationRec22
+public import OSR.IntegrationRec23
+public import OSR.IntegrationRec24
+public import OSR.IntegrationRec25
+public import OSR.IntegrationRec26
+public import OSR.IntegrationRec27
+public import OSR.IntegrationRec28
+public import OSR.IntegrationRec29
+public import OSR.IntegrationRec30
+public import OSR.IntegrationRec31
+public import OSR.IntegrationRec32
+public import OSR.IntegrationRec33
+public import OSR.IntegrationRec34
+public import OSR.IntegrationRec35
+public import OSR.IntegrationRec36
+public import OSR.IntegrationRec37
+public import OSR.IntegrationRec38
+public import OSR.IntegrationRec39
+public import OSR.IntegrationRec40
+public import OSR.IntegrationRec41
+public import OSR.IntegrationRec42
+public import OSR.IntegrationRec43
+public import OSR.IntegrationRec44
+public import OSR.IntegrationRec45
+public import OSR.IntegrationRec46
+public import OSR.IntegrationRec47
+public import OSR.IntegrationRec48
+public import OSR.IntegrationFindings
+public import OSR.IntegrationNum1
+public import OSR.IntegrationRec49
+public import OSR.IntegrationRec50
+public import OSR.IntegrationRec51
+public import OSR.IntegrationRec52
+public import OSR.IntegrationRec53
+public import OSR.IntegrationRec54
+public import OSR.IntegrationRec55
+public import OSR.IntegrationRec56
+public import OSR.IntegrationRec57
+public import OSR.IntegrationRec58
+public import OSR.IntegrationRec59
+public import OSR.IntegrationRec60
+public import OSR.IntegrationRec61
+public import OSR.IntegrationRec62
+public import OSR.IntegrationRec63
+public import OSR.IntegrationRec64
+public import OSR.IntegrationRec65
+public import OSR.IntegrationRec66
+public import OSR.IntegrationRec67
+public import OSR.IntegrationRec68
+public import OSR.IntegrationRec69
+public import OSR.IntegrationRec70
+public import OSR.IntegrationRec71
+public import OSR.IntegrationRec72
+public import OSR.IntegrationRec73
+public import OSR.IntegrationRec74
+public import OSR.IntegrationRec75
+public import OSR.IntegrationRec76
+public import OSR.IntegrationRec77
+public import OSR.IntegrationRec78
+public import OSR.IntegrationRec79
+public import OSR.IntegrationRec80
+public import OSR.IntegrationRec81
+public import OSR.IntegrationRec82
+public import OSR.IntegrationRec83
+public import OSR.IntegrationRec84
+public import OSR.IntegrationRec85
+public import OSR.IntegrationRec86
+public import OSR.IntegrationRec87
+public import OSR.IntegrationRec88
+public import OSR.IntegrationRec89
+public import OSR.IntegrationRec90
+public import OSR.IntegrationRec91
+public import OSR.IntegrationRec92
+public import OSR.IntegrationRec93
+public import OSR.IntegrationRec94
+public import OSR.IntegrationRec95
+public import OSR.IntegrationRec96
+public import OSR.IntegrationRec97
+public import OSR.IntegrationRec98
+public import OSR.IntegrationRec99
+public import OSR.IntegrationRec100
+public import OSR.IntegrationRec101
+public import OSR.IntegrationRec102
+public import OSR.IntegrationRec103
+public import OSR.IntegrationRec104
+public import OSR.IntegrationRec105
+public import OSR.IntegrationRec106
+public import OSR.IntegrationRec107
+public import OSR.IntegrationRec108
+public import OSR.IntegrationRec109
+public import OSR.IntegrationRec110
+public import OSR.IntegrationRec111
+public import OSR.IntegrationRec112
+public import OSR.IntegrationRec113
+public import OSR.IntegrationRec114
+public import OSR.IntegrationRec115
+public import OSR.IntegrationRec116
+public import OSR.IntegrationRec117
+public import OSR.IntegrationRec118
+public import OSR.IntegrationRec119
+public import OSR.IntegrationRec120
+public import OSR.IntegrationRec121
+public import OSR.IntegrationRec122
+public import OSR.IntegrationRec123
+public import OSR.IntegrationRec124
+public import OSR.IntegrationRec125
+public import OSR.IntegrationRec126
+public import OSR.IntegrationRec127
+public import OSR.IntegrationRec128
+public import OSR.IntegrationRec129
+public import OSR.IntegrationRec130
+public import OSR.IntegrationRec131
+public import OSR.IntegrationRec132
+public import OSR.IntegrationRec133
+public import OSR.IntegrationRec134
+public import OSR.IntegrationRec135
+public import OSR.IntegrationRec136
+public import OSR.IntegrationRec137
+public import OSR.IntegrationRec138
+public import OSR.IntegrationRec139
+public import OSR.IntegrationRec140
+public import OSR.IntegrationRec141
+public import OSR.IntegrationRec142
+public import OSR.IntegrationRec143
+public import OSR.IntegrationRec144
+public import OSR.IntegrationRec145
+public import OSR.IntegrationRec146
+public import OSR.IntegrationRec147
+public import OSR.IntegrationRec148
+public import OSR.IntegrationRec149
+public import OSR.IntegrationRec150
+public import OSR.IntegrationRec151
+public import OSR.IntegrationRec152
+public import OSR.IntegrationRec153
+public import OSR.IntegrationRec154
+public import OSR.IntegrationRec155
+public import OSR.IntegrationRec156
+public import OSR.IntegrationRec157
+public import OSR.IntegrationRec158
+public import OSR.IntegrationRec159
+public import OSR.IntegrationRec160
+public import OSR.IntegrationRec161
+public import OSR.IntegrationRec162
+public import OSR.IntegrationRec163
+public import OSR.IntegrationRec164
+public import OSR.IntegrationRec165
+public import OSR.IntegrationRec166
+public import OSR.IntegrationRec167
+public import OSR.IntegrationRec168
+public import OSR.IntegrationRec169
+public import OSR.IntegrationRec170
+public import OSR.IntegrationRec171
+public import OSR.IntegrationRec172
+public import OSR.IntegrationRec173
+public import OSR.IntegrationRec174
+public import OSR.IntegrationRec175
+public import OSR.IntegrationRec176
+public import OSR.IntegrationRec177
+public import OSR.IntegrationRec178
+public import OSR.IntegrationRec179
+public import OSR.IntegrationRec180
+public import OSR.IntegrationRec181
+public import OSR.IntegrationRec182
+public import OSR.IntegrationRec183
+public import OSR.IntegrationRec184
+public import OSR.IntegrationRec185
+public import OSR.IntegrationRec186
+public import OSR.IntegrationRec187
+public import OSR.IntegrationRec188
+public import OSR.IntegrationRec189
+public import OSR.IntegrationRec190
+public import OSR.IntegrationRec191
+public import OSR.IntegrationRec192
+public import OSR.IntegrationRec193
+public import OSR.IntegrationRec194
+public import OSR.IntegrationRec195
+public import OSR.IntegrationRec196
+public import OSR.Integration
+public import OSR.Export
+
+@[expose] public section

@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp43Algebra
+module
+
+public import OSR.Handoff.Lp43Algebra
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp43Algebra Filter Topology
 namespace OSR.Lp43AlgebraRoots
 open Lean.Parser.Tactic

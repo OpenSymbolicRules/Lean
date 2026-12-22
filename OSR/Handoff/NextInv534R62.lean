@@ -1,4 +1,9 @@
-import OSR.Handoff.NextInvSupport
+module
+
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.Handoff.NextInvSupport
+
+@[expose] public section
 
 namespace OSR.NextOos
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.BinomialProducts OSR.NextInv Filter Topology

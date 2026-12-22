@@ -1,4 +1,11 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.TrinomialProducts
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.Secant
+public import OSR.IntegrationNum1.Sine
+
+@[expose] public section
 
 /-! # Strengthened variants with two integer exponents: explicit terms plus a residual integral
 

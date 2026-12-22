@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp37TrigChart
+module
+
+public import OSR.Handoff.Lp37TrigChart
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37TrigSineChart
 @[local simp] private theorem readTwo : intValue? (2:ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)

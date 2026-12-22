@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.MiscTrigonometric
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Lp37AlgebraTrig
 private theorem equal_cut_values (P : ℂ × ℂ → ℂ) (hP : Continuous P)

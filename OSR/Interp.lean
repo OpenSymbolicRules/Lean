@@ -1,4 +1,8 @@
-import OSR.Expr
+module
+
+public import OSR.Expr
+
+@[expose] public section
 
 /-!
 # Interpretation of OSR expressions

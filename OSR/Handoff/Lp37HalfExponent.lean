@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.InverseTrigonometric
+
+@[expose] public section
 
 namespace OSR.Lp37HalfExponent
 open OSR.IntegrationNum1 OSR OSR.Calculus Filter Topology

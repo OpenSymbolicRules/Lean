@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp37LogBoundary
-import OSR.IntegrationNum1
+module
+
+public import OSR.Handoff.Lp37LogBoundary
+public import OSR.IntegrationNum1.Logarithmic
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 open OSR.Lp37LogBoundary

@@ -1,5 +1,9 @@
-import OSR.IntegrationRec73
-import OSR.Handoff.Lp37LogConstant
+module
+
+public import OSR.IntegrationRec73
+public import OSR.Handoff.Lp37LogConstant
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationRec95 Filter Topology
 namespace OSR.Lp38Branch73

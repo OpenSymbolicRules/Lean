@@ -1,5 +1,9 @@
-import OSR.IntegrationRec139
-import OSR.RecLin
+module
+
+public import OSR.IntegrationRec139
+public import OSR.RecLin
+
+@[expose] public section
 
 /-! # RUBI 6.1.12 entries 19 and 20 over the complex numbers
 

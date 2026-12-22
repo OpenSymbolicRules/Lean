@@ -1,4 +1,8 @@
-import OSRTest.RecursiveRealPower
+module
+
+public import OSRTest.RecursiveRealPower
+
+@[expose] public section
 
 /-! Test-only counterexample to RUBI 2.3 #1 under candidate real powers. -/
 

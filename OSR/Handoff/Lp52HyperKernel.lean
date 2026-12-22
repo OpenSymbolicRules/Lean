@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp52HyperRules
-import OSR.Handoff.Lp51HyperRootKernel
-import Mathlib.Analysis.SpecialFunctions.Arcosh
+module
+
+public import OSR.Handoff.Lp52HyperRules
+public import OSR.Handoff.Lp51HyperRootKernel
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+
+@[expose] public section
 open Filter Topology
 namespace OSR.Lp52HyperRules
 

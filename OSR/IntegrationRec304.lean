@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Substitution variants proved by the chain rule
 

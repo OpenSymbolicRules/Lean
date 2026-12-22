@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp42HyperRules
-import OSR.Handoff.Lp42HyperAngles
+module
+
+public import OSR.Handoff.Lp42HyperRules
+public import OSR.Handoff.Lp42HyperAngles
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp42HyperAngles Filter Topology
 namespace OSR.Lp42HyperRules
 @[local simp] private theorem i2 : intValue? (2:ℝ)=some 2 := (intValue?_eq _ _).2 (by norm_num)

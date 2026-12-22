@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp52LogKernel
-import OSR.Handoff.Lp40HyperIdentities
+module
+
+public import OSR.Handoff.Lp52LogKernel
+public import OSR.Handoff.Lp40HyperIdentities
+
+@[expose] public section
 open OSR OSR.Calculus
 namespace OSR.Lp52LogWeights
 

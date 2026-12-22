@@ -1,10 +1,16 @@
-import OSR.Handoff.SourceWitness
+module
+
+public import OSR.Handoff.SourceWitness
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37TrigStationary
 
-private def stationary : Cond := .eq (.var "f") (.int 0)
-private def regular : Cond := .ne (.app1 .cos (.var "e")) (.int 0)
+def _root_.OSR.Handoff.Lp37TrigStationary.Helpers.stationary : Cond := .eq (.var "f") (.int 0)
+
+open OSR.Handoff.Lp37TrigStationary.Helpers
+def _root_.OSR.Handoff.Lp37TrigStationary.Helpers.regular : Cond := .ne (.app1 .cos (.var "e")) (.int 0)
 
 def rubi4521r29Nondeg : CRule :=
   { IntegrationRecovered.rubi_4_5_2_1_r29 with
@@ -45,7 +51,7 @@ theorem rubi4521r29Nondeg_real : rubi4521r29Nondeg.Holds .real := by
       simpa [k,rubi4521r29Nondeg,IntegrationRecovered.rubi_4_5_2_1_r29,eval,Interp.real,Fn.csc,recEnv,gf] using hd
 
 /-- Deleting the stationary phase permits the source to meet a cotangent zero. -/
-private def moving : CRule :=
+def _root_.OSR.Handoff.Lp37TrigStationary.Helpers.moving : CRule :=
   { IntegrationRecovered.rubi_4_5_2_1_r29 with
     conditions := IntegrationRecovered.rubi_4_5_2_1_r29.conditions ++ [regular] }
 private def variablePhase (s : String) : ℝ :=
@@ -69,7 +75,7 @@ theorem rubi4521r29_drop_stationary : ¬ (moving.Holds .real) := by
   · intro Φ
     norm_num [moving,IntegrationRecovered.rubi_4_5_2_1_r29,variablePhase,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,recEnv]
 
-private def fixedOnly : CRule :=
+def _root_.OSR.Handoff.Lp37TrigStationary.Helpers.fixedOnly : CRule :=
   { IntegrationRecovered.rubi_4_5_2_1_r29 with
     conditions := IntegrationRecovered.rubi_4_5_2_1_r29.conditions ++ [stationary] }
 private noncomputable def constantPole (s : String) : ℝ :=

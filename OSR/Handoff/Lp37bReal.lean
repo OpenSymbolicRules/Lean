@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp37ComplexTanRepair
-import OSR.Handoff.Lp37ComplexCotRepair
+module
+
+public import OSR.Handoff.Lp37ComplexTanRepair
+public import OSR.Handoff.Lp37ComplexCotRepair
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRecovered OSR.Lp37ComplexTanRepair OSR.Lp37ComplexCotRepair Filter Topology
 namespace OSR.Lp37bReal

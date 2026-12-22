@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp47Algebra
-import OSR.Handoff.Lp47AlgebraWeighted
+module
+
+public import OSR.Handoff.Lp47Algebra
+public import OSR.Handoff.Lp47AlgebraWeighted
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp47Algebra OSR.Lp47AlgebraWeighted
 namespace OSR.Lp47AlgebraProofs
 open Lean.Parser.Tactic
@@ -106,8 +110,10 @@ private theorem affine_ratio {F : Type*} [Field F] {a b c d e y : F}
     _ = e*(b*c+b*d*y) := by rw [show a*d=b*c by linear_combination -rel]
     _ = d*(c+d*y)*(b*e*d⁻¹) := by field_simp [hd]
 
-private def multiplier : Expr := .pow (.app2 .mul (.app2 .mul (.var "b") (.var "e"))
+def _root_.OSR.Handoff.Lp47AlgebraProofs.Helpers.multiplier : Expr := .pow (.app2 .mul (.app2 .mul (.var "b") (.var "e"))
   (.pow (.var "d") (.int (-1)))) (.var "p")
+
+open OSR.Handoff.Lp47AlgebraProofs.Helpers
 
 theorem r141c56Nondeg_weighted (I : Interp K) :
     WeightedStep I r141c56Nondeg.conditions r141c56Nondeg.body (.var "u") multiplier := by

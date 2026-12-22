@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.Handoff.CalculusLogCut
+module
+
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.Handoff.CalculusLogCut
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.SourceCoshCut

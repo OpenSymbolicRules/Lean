@@ -1,5 +1,10 @@
-import OSR.IntegrationNum1
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.IntegrationNum1.Sine
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-! # Strengthened variants without residual integrals: inverse hyperbolic tangent powers and
 a sine power

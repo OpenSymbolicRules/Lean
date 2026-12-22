@@ -1,155 +1,159 @@
-import OSR.Calculus
-import OSR.Handoff.ReauthLogLocal
-import OSR.Handoff.ReauthLogInteger
-import OSR.Handoff.ReauthLogRepair
-import OSR.Handoff.Lp37LogBoundary
-import OSR.Handoff.Lp37TrigStrict
-import OSR.Handoff.Lp37Algebra
-import OSR.Handoff.Lp37AlgebraBranches
-import OSR.Handoff.Lp37AlgebraCosh
-import OSR.Handoff.Lp37AlgebraHyper
-import OSR.Handoff.Lp37AlgebraPole
-import OSR.Handoff.Lp37AlgebraRec
-import OSR.Handoff.Lp37AlgebraTrig
-import OSR.Handoff.Lp37ComplexCotRepair
-import OSR.Handoff.Lp37ComplexTanRepair
-import OSR.Handoff.Lp37HalfExponent
-import OSR.Handoff.Lp37InverseCosh
-import OSR.Handoff.Lp37InverseCot
-import OSR.Handoff.Lp37InverseCotRepair
-import OSR.Handoff.Lp37InverseEmpty
-import OSR.Handoff.Lp37InverseHyper
-import OSR.Handoff.Lp37InverseHyperGeneral
-import OSR.Handoff.Lp37InverseHyperRepair
-import OSR.Handoff.Lp37InverseLog
-import OSR.Handoff.Lp37InverseRoots
-import OSR.Handoff.Lp37InverseScale
-import OSR.Handoff.Lp37InverseZeroSlope
-import OSR.Handoff.Lp37IteratedLog
-import OSR.Handoff.Lp37LogCut
-import OSR.Handoff.Lp37LogSetA
-import OSR.Handoff.Lp37LogSetB
-import OSR.Handoff.Lp37LogSetC
-import OSR.Handoff.Lp37OtherCarriers
-import OSR.Handoff.Lp37Partial
-import OSR.Handoff.Lp37RadicalSign
-import OSR.Handoff.Lp37RealIsotropic
-import OSR.Handoff.Lp37Reciprocal
-import OSR.Handoff.Lp37SecantPole
-import OSR.Handoff.Lp37SecantRec
-import OSR.Handoff.Lp37SineRoot
-import OSR.Handoff.Lp37SourceCuts
-import OSR.Handoff.Lp37Tangent
-import OSR.Handoff.Lp37Three
-import OSR.Handoff.Lp37Trig474
-import OSR.Handoff.Lp37Trig474Cut
-import OSR.Handoff.Lp37TrigChart
-import OSR.Handoff.Lp37TrigCosXLog
-import OSR.Handoff.Lp37TrigRadicalCuts
-import OSR.Handoff.Lp37TrigRadicals
-import OSR.Handoff.Lp37TrigRepairs
-import OSR.Handoff.Lp37TrigSinXLog
-import OSR.Handoff.Lp37TrigSineChart
-import OSR.Handoff.Lp37TrigSineStationary
-import OSR.Handoff.Lp37TrigStationary
-import OSR.Handoff.Final322Counter
-import OSR.Handoff.FinalExp315R27ComplexCounterexample
-import OSR.Handoff.FinalInverseCounterexamples
-import OSR.Handoff.FinalTrigPoles
-import OSR.Handoff.Next2HyperWitness
-import OSR.Handoff.NextMiscLogCuts
-import OSR.Handoff.Lp39BoundsOwner
-import OSR.Handoff.Lp37bReal
-import OSR.Handoff.Lp54Cx7
-import OSR.Handoff.Lp54Cx8
-import OSR.Handoff.Lp55Rx6
-import OSR.Handoff.Lp55Rx11
-import OSR.Handoff.Lp57Rx
-import OSR.Handoff.Lp58Rx
-import OSR.Handoff.Lp60Cx9
-import OSR.Handoff.Lp60Cx10
-import OSR.Handoff.Lp60Cx11
-import OSR.Handoff.Lp60Cx12
-import OSR.Handoff.Lp60Cx13
-import OSR.Handoff.Lp60Cx14
-import OSR.Handoff.Lp60Cx15
-import OSR.Handoff.Lp60Cx16
-import OSR.Handoff.Lp60Cx17
-import OSR.Handoff.Lp60Cx18
-import OSR.Handoff.Lp60Cx19
-import OSR.Handoff.Lp60Cx20
-import OSR.Handoff.Lp60Cx21
-import OSR.Handoff.Lp60Cx22
-import OSR.Handoff.Lp60Cx23
-import OSR.Handoff.Lp60Cx24
-import OSR.Handoff.Lp60Cx25
-import OSR.Handoff.Lp60Cx26
-import OSR.Handoff.Lp60Cx28
-import OSR.Handoff.Lp61Cx1
-import OSR.Handoff.Lp61Cx2
-import OSR.Handoff.Lp61Cx3
-import OSR.Handoff.Lp62Cx10
-import OSR.Handoff.Lp62Cx11
-import OSR.Handoff.Lp62Cx12
-import OSR.Handoff.Lp62Cx13
-import OSR.Handoff.Lp62Cx14
-import OSR.Handoff.Lp62Cx15
-import OSR.Handoff.Lp62Cx16
-import OSR.Handoff.Lp62Cx17
-import OSR.Handoff.Lp62Cx18
-import OSR.Handoff.Lp62Cx19
-import OSR.Handoff.Lp62Cx20
-import OSR.Handoff.Lp62Cx21
-import OSR.Handoff.Lp62Cx22
-import OSR.Handoff.Lp62Cx23
-import OSR.Handoff.Lp62Cx24
-import OSR.Handoff.Lp62Cx25
-import OSR.Handoff.Lp62Cx26
-import OSR.Handoff.Lp62Cx27
-import OSR.Handoff.Lp62Cx28
-import OSR.Handoff.Lp62Cx29
-import OSR.Handoff.Lp62Cx30
-import OSR.Handoff.Lp62Cx31
-import OSR.Handoff.Lp62Cx32
-import OSR.Handoff.Lp62Cx33
-import OSR.Handoff.Lp63Gp32a
-import OSR.Handoff.Lp63Gp32c
-import OSR.Handoff.Lp63Gp32d
-import OSR.Handoff.Lp63Gp32g
-import OSR.Handoff.Lp63Gp32j
-import OSR.Handoff.Lp64Cx7
-import OSR.Handoff.Lp64Cx8
-import OSR.Handoff.Lp64Cx9
-import OSR.Handoff.Lp64Cx10
-import OSR.Handoff.Lp64Cx12
-import OSR.Handoff.Lp64Cx13
-import OSR.Handoff.Lp64Cx14
-import OSR.Handoff.Lp64Cx16
-import OSR.Handoff.Lp64Cx17
-import OSR.Handoff.Lp64Cx18
-import OSR.Handoff.Lp64Cx19
-import OSR.Handoff.Lp64Cx20
-import OSR.Handoff.Lp64Cx22
-import OSR.Handoff.Lp64Cx23
-import OSR.Handoff.Lp64Cx24
-import OSR.Handoff.Lp64Cx25
-import OSR.Handoff.Lp64Cx26
-import OSR.Handoff.Lp64Cx27
-import OSR.Handoff.Lp64Cx28
-import OSR.Handoff.Lp66Cx4
-import OSR.Handoff.Lp66Cx5
-import OSR.Handoff.Lp66Cx6
-import OSR.Handoff.Lp66Cx7
-import OSR.Handoff.Lp66Cx8
-import OSR.Handoff.Lp66Cx9
-import OSR.Handoff.Lp66Cx10
-import OSR.Handoff.Lp66Cx11
-import OSR.Handoff.Lp66Cx12
-import OSR.Handoff.Lp66Cx13
-import OSR.Handoff.Lp66Cx14
-import OSR.IntegrationRec128
-import OSR.IntegrationRec300
-import OSR.IntegrationRec302
+module
+
+public import OSR.Calculus
+public import OSR.Handoff.ReauthLogLocal
+public import OSR.Handoff.ReauthLogInteger
+public import OSR.Handoff.ReauthLogRepair
+public import OSR.Handoff.Lp37LogBoundary
+public import OSR.Handoff.Lp37TrigStrict
+public import OSR.Handoff.Lp37Algebra
+public import OSR.Handoff.Lp37AlgebraBranches
+public import OSR.Handoff.Lp37AlgebraCosh
+public import OSR.Handoff.Lp37AlgebraHyper
+public import OSR.Handoff.Lp37AlgebraPole
+public import OSR.Handoff.Lp37AlgebraRec
+public import OSR.Handoff.Lp37AlgebraTrig
+public import OSR.Handoff.Lp37ComplexCotRepair
+public import OSR.Handoff.Lp37ComplexTanRepair
+public import OSR.Handoff.Lp37HalfExponent
+public import OSR.Handoff.Lp37InverseCosh
+public import OSR.Handoff.Lp37InverseCot
+public import OSR.Handoff.Lp37InverseCotRepair
+public import OSR.Handoff.Lp37InverseEmpty
+public import OSR.Handoff.Lp37InverseHyper
+public import OSR.Handoff.Lp37InverseHyperGeneral
+public import OSR.Handoff.Lp37InverseHyperRepair
+public import OSR.Handoff.Lp37InverseLog
+public import OSR.Handoff.Lp37InverseRoots
+public import OSR.Handoff.Lp37InverseScale
+public import OSR.Handoff.Lp37InverseZeroSlope
+public import OSR.Handoff.Lp37IteratedLog
+public import OSR.Handoff.Lp37LogCut
+public import OSR.Handoff.Lp37LogSetA
+public import OSR.Handoff.Lp37LogSetB
+public import OSR.Handoff.Lp37LogSetC
+public import OSR.Handoff.Lp37OtherCarriers
+public import OSR.Handoff.Lp37Partial
+public import OSR.Handoff.Lp37RadicalSign
+public import OSR.Handoff.Lp37RealIsotropic
+public import OSR.Handoff.Lp37Reciprocal
+public import OSR.Handoff.Lp37SecantPole
+public import OSR.Handoff.Lp37SecantRec
+public import OSR.Handoff.Lp37SineRoot
+public import OSR.Handoff.Lp37SourceCuts
+public import OSR.Handoff.Lp37Tangent
+public import OSR.Handoff.Lp37Three
+public import OSR.Handoff.Lp37Trig474
+public import OSR.Handoff.Lp37Trig474Cut
+public import OSR.Handoff.Lp37TrigChart
+public import OSR.Handoff.Lp37TrigCosXLog
+public import OSR.Handoff.Lp37TrigRadicalCuts
+public import OSR.Handoff.Lp37TrigRadicals
+public import OSR.Handoff.Lp37TrigRepairs
+public import OSR.Handoff.Lp37TrigSinXLog
+public import OSR.Handoff.Lp37TrigSineChart
+public import OSR.Handoff.Lp37TrigSineStationary
+public import OSR.Handoff.Lp37TrigStationary
+public import OSR.Handoff.Final322Counter
+public import OSR.Handoff.FinalExp315R27ComplexCounterexample
+public import OSR.Handoff.FinalInverseCounterexamples
+public import OSR.Handoff.FinalTrigPoles
+public import OSR.Handoff.Next2HyperWitness
+public import OSR.Handoff.NextMiscLogCuts
+public import OSR.Handoff.Lp39BoundsOwner
+public import OSR.Handoff.Lp37bReal
+public import OSR.Handoff.Lp54Cx7
+public import OSR.Handoff.Lp54Cx8
+public import OSR.Handoff.Lp55Rx6
+public import OSR.Handoff.Lp55Rx11
+public import OSR.Handoff.Lp57Rx
+public import OSR.Handoff.Lp58Rx
+public import OSR.Handoff.Lp60Cx9
+public import OSR.Handoff.Lp60Cx10
+public import OSR.Handoff.Lp60Cx11
+public import OSR.Handoff.Lp60Cx12
+public import OSR.Handoff.Lp60Cx13
+public import OSR.Handoff.Lp60Cx14
+public import OSR.Handoff.Lp60Cx15
+public import OSR.Handoff.Lp60Cx16
+public import OSR.Handoff.Lp60Cx17
+public import OSR.Handoff.Lp60Cx18
+public import OSR.Handoff.Lp60Cx19
+public import OSR.Handoff.Lp60Cx20
+public import OSR.Handoff.Lp60Cx21
+public import OSR.Handoff.Lp60Cx22
+public import OSR.Handoff.Lp60Cx23
+public import OSR.Handoff.Lp60Cx24
+public import OSR.Handoff.Lp60Cx25
+public import OSR.Handoff.Lp60Cx26
+public import OSR.Handoff.Lp60Cx28
+public import OSR.Handoff.Lp61Cx1
+public import OSR.Handoff.Lp61Cx2
+public import OSR.Handoff.Lp61Cx3
+public import OSR.Handoff.Lp62Cx10
+public import OSR.Handoff.Lp62Cx11
+public import OSR.Handoff.Lp62Cx12
+public import OSR.Handoff.Lp62Cx13
+public import OSR.Handoff.Lp62Cx14
+public import OSR.Handoff.Lp62Cx15
+public import OSR.Handoff.Lp62Cx16
+public import OSR.Handoff.Lp62Cx17
+public import OSR.Handoff.Lp62Cx18
+public import OSR.Handoff.Lp62Cx19
+public import OSR.Handoff.Lp62Cx20
+public import OSR.Handoff.Lp62Cx21
+public import OSR.Handoff.Lp62Cx22
+public import OSR.Handoff.Lp62Cx23
+public import OSR.Handoff.Lp62Cx24
+public import OSR.Handoff.Lp62Cx25
+public import OSR.Handoff.Lp62Cx26
+public import OSR.Handoff.Lp62Cx27
+public import OSR.Handoff.Lp62Cx28
+public import OSR.Handoff.Lp62Cx29
+public import OSR.Handoff.Lp62Cx30
+public import OSR.Handoff.Lp62Cx31
+public import OSR.Handoff.Lp62Cx32
+public import OSR.Handoff.Lp62Cx33
+public import OSR.Handoff.Lp63Gp32a
+public import OSR.Handoff.Lp63Gp32c
+public import OSR.Handoff.Lp63Gp32d
+public import OSR.Handoff.Lp63Gp32g
+public import OSR.Handoff.Lp63Gp32j
+public import OSR.Handoff.Lp64Cx7
+public import OSR.Handoff.Lp64Cx8
+public import OSR.Handoff.Lp64Cx9
+public import OSR.Handoff.Lp64Cx10
+public import OSR.Handoff.Lp64Cx12
+public import OSR.Handoff.Lp64Cx13
+public import OSR.Handoff.Lp64Cx14
+public import OSR.Handoff.Lp64Cx16
+public import OSR.Handoff.Lp64Cx17
+public import OSR.Handoff.Lp64Cx18
+public import OSR.Handoff.Lp64Cx19
+public import OSR.Handoff.Lp64Cx20
+public import OSR.Handoff.Lp64Cx22
+public import OSR.Handoff.Lp64Cx23
+public import OSR.Handoff.Lp64Cx24
+public import OSR.Handoff.Lp64Cx25
+public import OSR.Handoff.Lp64Cx26
+public import OSR.Handoff.Lp64Cx27
+public import OSR.Handoff.Lp64Cx28
+public import OSR.Handoff.Lp66Cx4
+public import OSR.Handoff.Lp66Cx5
+public import OSR.Handoff.Lp66Cx6
+public import OSR.Handoff.Lp66Cx7
+public import OSR.Handoff.Lp66Cx8
+public import OSR.Handoff.Lp66Cx9
+public import OSR.Handoff.Lp66Cx10
+public import OSR.Handoff.Lp66Cx11
+public import OSR.Handoff.Lp66Cx12
+public import OSR.Handoff.Lp66Cx13
+public import OSR.Handoff.Lp66Cx14
+public import OSR.IntegrationRec128
+public import OSR.IntegrationRec300
+public import OSR.IntegrationRec302
+
+@[expose] public section
 
 /-! # Integration evidence of lot lp37
 
@@ -3091,7 +3095,7 @@ def stale : Domain → String → Bool
   | .real, f => f == "domain: proved over ℂ only; the real domain is unproved."
   | _, _ => false
 
-private def pendingSentence : String :=
+def Helpers.pendingSentence : String :=
   "The source conditions are transcribed. A derivative proof or a counterexample is pending."
 
 /-- The entry with its later evidence: new proofs and counterexamples, the adjudicated
@@ -3106,7 +3110,7 @@ def apply (e : CEntry) : CEntry :=
       counterexamples := e.counterexamples ++ v.counterexamples,
       unproved := e.unproved.filter (fun d => !ds.contains d),
       findings := ((e.findings.filter fun f => !ds.any (stale · f)).map fun f =>
-        if ds.contains .real && f == pendingSentence then "The source conditions are transcribed." else f)
+        if ds.contains .real && f == Helpers.pendingSentence then "The source conditions are transcribed." else f)
         ++ v.findings }
 
 theorem apply_rule (e : CEntry) : (apply e).rule = e.rule := by

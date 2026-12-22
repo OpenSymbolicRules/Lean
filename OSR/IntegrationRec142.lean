@@ -1,4 +1,8 @@
-import OSR.IntegrationRec91
+module
+
+public import OSR.IntegrationFindings
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): `(d1 + e1 x)^p (d2 + e2 x)^p = (d1 d2 + e1 e2 x²)^p`
@@ -17,10 +21,12 @@ namespace OSR.IntegrationRec142
 
 open OSR OSR.Calculus Filter Topology
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def Helpers.repo : String := "OpenSymbolicRules/Integration"
 
-private def migrated (legacy rubi : String) : Provenance :=
+open OSR.IntegrationRec142.Helpers
+def Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+
+def Helpers.migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },

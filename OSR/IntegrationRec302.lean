@@ -1,4 +1,9 @@
-import OSR.IntegrationRec301
+module
+
+public import OSR.IntegrationNum1.Sine
+public import OSR.IntegrationRec301
+
+@[expose] public section
 
 /-! # Affine-substitution variants up to an algebraic identity
 

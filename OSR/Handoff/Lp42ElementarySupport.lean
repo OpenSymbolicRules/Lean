@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp42Elementary
-import OSR.RecLin
+module
+
+public import OSR.Handoff.Lp42Elementary
+public import OSR.RecLin
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp42Elementary
 def leftFactor : Expr → Expr

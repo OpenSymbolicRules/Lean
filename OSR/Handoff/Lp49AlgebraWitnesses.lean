@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp49Algebra
+module
+
+public import OSR.Handoff.Lp49Algebra
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp49Algebra Filter Topology
 namespace OSR.Lp49AlgebraWitnesses
 variable {K : Type} [NontriviallyNormedField K]

@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.InverseTrigonometric
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.NextHyperAngle
 

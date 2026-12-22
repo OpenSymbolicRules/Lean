@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp50HyperRules
-import OSR.SymDeriv
+module
+
+public import OSR.Handoff.Lp50HyperRules
+public import OSR.SymDeriv
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp50HyperRules
 set_option linter.unusedSimpArgs false

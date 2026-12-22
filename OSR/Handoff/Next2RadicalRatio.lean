@@ -1,6 +1,10 @@
-import OSR.Handoff.ReauthRealDerivatives
-import OSR.Handoff.NextInvSupport
-import OSR.IntegrationNum1
+module
+
+public import OSR.Handoff.ReauthRealDerivatives
+public import OSR.Handoff.NextInvSupport
+public import OSR.IntegrationNum1.InverseHyperbolic
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.NextRatio

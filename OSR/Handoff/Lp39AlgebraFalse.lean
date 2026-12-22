@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp39NewAlgebra
-import OSR.Handoff.SourceLogProjection
+module
+
+public import OSR.Handoff.Lp39NewAlgebra
+public import OSR.Handoff.SourceLogProjection
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp39NewAlgebra Filter Topology
 namespace OSR.Lp39AlgebraFalse
 private def env0 {K : Type} [Zero K] [One K] (s : String) : K := if s = "b" ∨ s = "m" ∨ s = "p" then 0 else 1

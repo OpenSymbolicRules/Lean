@@ -1,4 +1,8 @@
-import OSR.IntegrationRecovered
+module
+
+public import OSR.IntegrationRecovered
+
+@[expose] public section
 
 /-! Substitution rules over the reals. Each source neighbourhood is transported to
 a neighbourhood in the residual variable before the chain rule is applied. -/

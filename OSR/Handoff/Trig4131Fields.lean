@@ -1,6 +1,10 @@
-import OSR.Handoff.Trig4142Primitive
-import OSR.Handoff.TrigComplexPrimitive
-import OSR.IntegrationNum1
+module
+
+public import OSR.Handoff.Trig4142Primitive
+public import OSR.Handoff.TrigComplexPrimitive
+public import OSR.IntegrationNum1.Sine
+
+@[expose] public section
 
 namespace OSR.TrigCandidates
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology

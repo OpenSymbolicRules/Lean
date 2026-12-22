@@ -1,11 +1,15 @@
-import OSR.IntegrationRec120
-import OSR.IntegrationRec122
-import OSR.IntegrationRec193
-import OSR.IntegrationRec194
-import OSR.IntegrationRec195
-import OSR.IntegrationRec196
-import OSR.IntegrationRec3
-import OSR.IntegrationRecovered
+module
+
+public import OSR.IntegrationRec120
+public import OSR.IntegrationRec122
+public import OSR.IntegrationRec193
+public import OSR.IntegrationRec194
+public import OSR.IntegrationRec195
+public import OSR.IntegrationRec196
+public import OSR.IntegrationRec3
+public import OSR.IntegrationRecovered
+
+@[expose] public section
 
 /-! RUBI entries from the default source profile. The original mathematical
 conditions are retained. Catalogue membership and proof status are independent. -/
@@ -13,18 +17,20 @@ conditions are retained. Catalogue membership and proof status are independent. 
 namespace OSR.IntegrationBounds
 open Calculus
 
-private def source (legacy locator revision : String) : Provenance :=
+def Helpers.source (legacy locator revision : String) : Provenance :=
   { method := .derived, sources := [
     { name := "OpenSymbolicRules/Integration", locator := legacy,
       revision := some "f44efdaaed1da9f7200fc19564070cc7a1e490b5", license := some "MIT" },
     { name := "Rubi", locator, revision := some revision, license := some "MIT" }] }
 
-private abbrev v (s : String) : Expr := .var s
-private abbrev z (n : Int) : Expr := .int n
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev pow (a b : Expr) : Expr := .pow a b
-private abbrev root (a b : Expr) : Expr := .app2 .root a b
+open OSR.IntegrationBounds.Helpers
+
+abbrev Helpers.v (s : String) : Expr := .var s
+abbrev Helpers.z (n : Int) : Expr := .int n
+abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev Helpers.pow (a b : Expr) : Expr := .pow a b
+abbrev Helpers.root (a b : Expr) : Expr := .app2 .root a b
 
 /-- RUBI 1.2.2.8, source rule 3 (OSR legacy ID). -/
 def rubi_1_2_2_8_r3 : CRule where
@@ -1221,7 +1227,7 @@ theorem rubi_7_3_6_r78_counterexample_real : ¬ rubi_7_3_6_r78.Holds .real := by
   · simp [rubi_7_3_6_r78, OSR.IntegrationRec196.rubi736r78, Defined, eval, Interp.real, substAt, List.lookup] <;> norm_num <;> positivity
 end
 
-private def part1 : List CEntry := [
+def Helpers.part1 : List CEntry := [
   { rule := rubi_1_2_2_8_r3, ruleDecl := ``rubi_1_2_2_8_r3,
     proofs := [], unproved := [.real],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "independence: q must match explicit integers under the source integer guards, so their matches are independent of x.", "complex: not proved; relation1#gt is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -1254,7 +1260,7 @@ private def part1 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "independence: m, n must match explicit integers under the source integer guards, so their matches are independent of x.", "complex: not proved; relation1#geq is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part2 : List CEntry := [
+def Helpers.part2 : List CEntry := [
   { rule := rubi_4_5_2_2_r7, ruleDecl := ``rubi_4_5_2_2_r7,
     proofs := [], unproved := [.real],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "independence: n must match explicit integers under the source integer guards, so their matches are independent of x.", "complex: not proved; relation1#gt is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -1287,7 +1293,7 @@ private def part2 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "independence: n, p must match explicit integers under the source integer guards, so their matches are independent of x.", "complex: not proved; relation1#gt is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part3 : List CEntry := [
+def Helpers.part3 : List CEntry := [
   { rule := rubi_6_1_12_r6, ruleDecl := ``rubi_6_1_12_r6,
     proofs := [], unproved := [.real],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "independence: n, p must match explicit integers under the source integer guards, so their matches are independent of x.", "complex: not proved; relation1#gt is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -1320,7 +1326,7 @@ private def part3 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "independence: n must match explicit integers under the source integer guards, so their matches are independent of x.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#arccosh.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part4 : List CEntry := [
+def Helpers.part4 : List CEntry := [
   { rule := rubi_7_2_4_r5, ruleDecl := ``rubi_7_2_4_r5,
     proofs := [], unproved := [.real],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "independence: n must match explicit integers under the source integer guards, so their matches are independent of x.", "complex: unsupported. The pinned registry has no complex interpretation for transc1#arccosh.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -1352,7 +1358,7 @@ private def part4 : List CEntry := [
     findings := ["independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.", "Both adjacent comparisons of the source interval are required. Earlier evidence for the incomplete condition does not establish a status here.", "complex: not proved; the order predicate (relation1#gt or relation1#geq) is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] }
 ]
 
-private def part5 : List CEntry := [
+def Helpers.part5 : List CEntry := [
   { rule := rubi_4_1_12_r84, ruleDecl := ``rubi_4_1_12_r84, proofs := [], unproved := [.real],
     findings := ["independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.", "Both adjacent comparisons of the source interval are required. Earlier evidence for the incomplete condition does not establish a status here.", "complex: not proved; the order predicate (relation1#gt or relation1#geq) is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] },
   { rule := rubi_1_1_4_1_r11, ruleDecl := ``rubi_1_1_4_1_r11, proofs := [], unproved := [.real],
@@ -1375,7 +1381,7 @@ private def part5 : List CEntry := [
     findings := ["independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.", "Both adjacent comparisons of the source interval are required. Earlier evidence for the incomplete condition does not establish a status here.", "complex: not proved; the order predicate (relation1#gt or relation1#geq) is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] }
 ]
 
-private def part6 : List CEntry := [
+def Helpers.part6 : List CEntry := [
   { rule := rubi_6_1_12_r67, ruleDecl := ``rubi_6_1_12_r67, proofs := [], unproved := [.real],
     findings := ["independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.", "Both adjacent comparisons of the source interval are required. Earlier evidence for the incomplete condition does not establish a status here.", "complex: not proved; the order predicate (relation1#gt or relation1#geq) is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] },
   { rule := rubi_6_1_12_r68, ruleDecl := ``rubi_6_1_12_r68, proofs := [], unproved := [.real],
@@ -1398,7 +1404,7 @@ private def part6 : List CEntry := [
     findings := ["independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.", "The real witness satisfies both adjacent comparisons of the source interval.", "complex: not proved; the order predicate (relation1#gt or relation1#geq) is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] }
 ]
 
-private def part7 : List CEntry := [
+def Helpers.part7 : List CEntry := [
   { rule := rubi_7_3_6_r40, ruleDecl := ``rubi_7_3_6_r40, proofs := [], counterexamples := [(.real, ``rubi_7_3_6_r40_counterexample_real)],
     findings := ["independence: m, n are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.", "The real witness satisfies both adjacent comparisons of the source interval.", "complex: not proved; the order predicate (relation1#gt or relation1#geq) is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet."] },
   { rule := rubi_7_3_6_r78, ruleDecl := ``rubi_7_3_6_r78, proofs := [], counterexamples := [(.real, ``rubi_7_3_6_r78_counterexample_real)],

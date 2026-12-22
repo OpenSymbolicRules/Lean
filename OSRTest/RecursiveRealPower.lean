@@ -1,4 +1,8 @@
-import OSRTest.PositivePower
+module
+
+public import OSRTest.PositivePower
+
+@[expose] public section
 
 /-! Test-only recursive real-power interpreter. It is not an OSR mapping. -/
 

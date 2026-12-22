@@ -1,5 +1,9 @@
-import OSR.Handoff.FinalRadicalSingleRules
-import OSR.Handoff.FinalRadicalDoubleRules
+module
+
+public import OSR.Handoff.FinalRadicalSingleRules
+public import OSR.Handoff.FinalRadicalDoubleRules
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.FinalRadicalRules
 namespace OSR.FinalRadicalDomain
 open Lean.Parser.Tactic

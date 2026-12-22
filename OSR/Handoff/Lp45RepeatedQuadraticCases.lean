@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp45RepeatedQuadratic
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import OSR.Handoff.Lp45RepeatedQuadratic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp45RepeatedQuadratic

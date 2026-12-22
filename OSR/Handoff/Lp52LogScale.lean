@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp52LogWeights
+module
+
+public import OSR.Handoff.Lp52LogWeights
+
+@[expose] public section
 open OSR OSR.Calculus
 namespace OSR.Lp52LogWeights
 variable {K : Type} [NontriviallyNormedField K]

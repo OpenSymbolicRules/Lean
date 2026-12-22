@@ -1,5 +1,9 @@
-import OSR.SymDeriv
-import OSR.IntegrationNum1
+module
+
+public import OSR.SymDeriv
+public import OSR.IntegrationFindings
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.FinalSubst

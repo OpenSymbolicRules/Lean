@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.IntegrationRec7
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.IntegrationRec7
+
+@[expose] public section
 
 /-! # RUBI 3.1.2 #2: logarithmic substitution -/
 

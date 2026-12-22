@@ -1,5 +1,9 @@
-import OSR.IntegrationRec112
-import OSR.Handoff.Lp37LogBoundary
+module
+
+public import OSR.IntegrationRec112
+public import OSR.Handoff.Lp37LogBoundary
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRec112 OSR.Lp37LogBoundary Filter Topology
 namespace OSR.Lp37IteratedLog

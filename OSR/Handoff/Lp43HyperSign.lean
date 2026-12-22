@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp43HyperSamples
-import OSR.Handoff.Lp42HyperAngles
+module
+
+public import OSR.Handoff.Lp43HyperSamples
+public import OSR.Handoff.Lp42HyperAngles
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp42HyperAngles Filter Topology
 namespace OSR.Lp43HyperRules
 

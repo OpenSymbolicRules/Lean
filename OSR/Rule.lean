@@ -1,4 +1,8 @@
-import OSR.Interp
+module
+
+public import OSR.Interp
+
+@[expose] public section
 
 /-!
 # OSR rules

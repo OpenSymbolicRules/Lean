@@ -1,18 +1,24 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.IntegrationCandidate
-private abbrev x : Expr := .var "x"
-private abbrev v (s : String) : Expr := .var s
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev pow (a b : Expr) : Expr := .pow a b
-private abbrev inv (a : Expr) : Expr := pow a (.int (-1))
-private abbrev sq (a : Expr) : Expr := pow a (.int 2)
-private abbrev sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
-private abbrev rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
-private abbrev arg : Expr := mul (mul (v "c") x) (inv rad)
-private abbrev atan : Expr := .app1 .arctan arg
+abbrev Helpers.x : Expr := .var "x"
+
+open OSR.IntegrationCandidate.Helpers
+abbrev Helpers.v (s : String) : Expr := .var s
+abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev Helpers.pow (a b : Expr) : Expr := .pow a b
+abbrev Helpers.inv (a : Expr) : Expr := pow a (.int (-1))
+abbrev Helpers.sq (a : Expr) : Expr := pow a (.int 2)
+abbrev Helpers.sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
+abbrev Helpers.rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
+abbrev Helpers.arg : Expr := mul (mul (v "c") x) (inv rad)
+abbrev Helpers.atan : Expr := .app1 .arctan arg
 
 /-- RUBI 5.3.7 #19, with its original equality condition. -/
 def rubi537r19 : CRule where
@@ -49,9 +55,9 @@ theorem rubi537r19_counterexample_real : ¬ rubi537r19.Holds .real := by
     have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
     have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
     have hsa : Real.sqrt (2 + -w^2) ≠ 0 := by simpa [sub_eq_add_neg] using hs
-    simp [rubi537r19, rad, arg, atan, inv, sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1, hw0, hsa, show w ^ 2 ≤ 2 by linarith [hpos]]
+    simp [rubi537r19, rad, arg, atan, inv, Helpers.sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1, hw0, hsa, show w ^ 2 ≤ 2 by linarith [hpos]]
   · have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
     have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-    simp [rubi537r19, rad, arg, atan, inv, sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1]
+    simp [rubi537r19, rad, arg, atan, inv, Helpers.sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1]
 
 end OSR.IntegrationCandidate

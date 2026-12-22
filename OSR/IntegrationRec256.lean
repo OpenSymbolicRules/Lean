@@ -1,4 +1,9 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.IntegrationNum1.TrinomialProducts
+
+@[expose] public section
 
 /-! # Strengthened algebraic variants: partial fractions
 

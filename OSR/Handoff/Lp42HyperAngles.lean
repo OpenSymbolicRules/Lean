@@ -1,5 +1,9 @@
-import OSR.IntegrationRec131
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+module
+
+public import OSR.IntegrationRec131
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+
+@[expose] public section
 
 open OSR
 namespace OSR.Lp42HyperAngles

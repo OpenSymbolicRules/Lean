@@ -1,12 +1,23 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.MiscTrigonometric
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.IntegrationNum1.Secant
+public import OSR.IntegrationNum1.Sine
+
+@[expose] public section
 
 namespace OSR.Reauth
+
+open OSR.IntegrationNum1
 open OSR OSR.Calculus OSR.IntegrationFindings
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def _root_.OSR.Handoff.ReauthProposals.Helpers.repo : String := "OpenSymbolicRules/Integration"
 
-private def migrated (legacy rubi : String) : Provenance :=
+open OSR.Handoff.ReauthProposals.Helpers
+def _root_.OSR.Handoff.ReauthProposals.Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+
+def _root_.OSR.Handoff.ReauthProposals.Helpers.migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },

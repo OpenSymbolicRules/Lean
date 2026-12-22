@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+
+@[expose] public section
 
 /-! # RUBI 3.1.2 #7: substitution by an integer power -/
 

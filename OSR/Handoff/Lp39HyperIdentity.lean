@@ -1,4 +1,8 @@
-import OSR.IntegrationRec138
+module
+
+public import OSR.IntegrationRec138
+
+@[expose] public section
 open Filter Topology
 namespace OSR.Lp39HyperIdentity
 

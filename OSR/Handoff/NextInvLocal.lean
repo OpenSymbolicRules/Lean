@@ -1,4 +1,8 @@
-import OSR.Handoff.NextInvSupport
+module
+
+public import OSR.Handoff.NextInvSupport
+
+@[expose] public section
 
 namespace OSR.NextInv
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology

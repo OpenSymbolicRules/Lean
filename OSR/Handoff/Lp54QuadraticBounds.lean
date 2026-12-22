@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp54QuadraticRules
+module
+
+public import OSR.Handoff.Lp54QuadraticRules
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp54Quadratic
 

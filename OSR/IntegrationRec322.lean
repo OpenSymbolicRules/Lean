@@ -1,10 +1,14 @@
-import OSR.Handoff.ReauthRadicals
-import OSR.Handoff.ReauthSinRadical
-import OSR.Handoff.ReauthTrig4112
-import OSR.Handoff.ReauthTrig4121
-import OSR.Handoff.ReauthTrig4122R38
-import OSR.Handoff.Reauth4131Real
-import OSR.Handoff.Reauth4131Complex
+module
+
+public import OSR.Handoff.ReauthRadicals
+public import OSR.Handoff.ReauthSinRadical
+public import OSR.Handoff.ReauthTrig4112
+public import OSR.Handoff.ReauthTrig4121
+public import OSR.Handoff.ReauthTrig4122R38
+public import OSR.Handoff.Reauth4131Real
+public import OSR.Handoff.Reauth4131Complex
+
+@[expose] public section
 
 /-! # Corrected strengthened variants
 

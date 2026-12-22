@@ -1,4 +1,8 @@
-import OSR.Handoff.TrigPowerShift
+module
+
+public import OSR.Handoff.TrigPowerShift
+
+@[expose] public section
 
 open Lean.Parser.Tactic
 /-- Common normalization steps, including rules whose casts are already in normal form. -/

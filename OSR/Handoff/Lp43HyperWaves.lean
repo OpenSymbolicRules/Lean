@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp43HyperExp
+module
+
+public import OSR.Handoff.Lp43HyperExp
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp43HyperExp Filter Topology
 namespace OSR.Lp43HyperRules
 @[local simp] private theorem i2 : intValue? (2:ℝ)=some 2 := (intValue?_eq _ _).2 (by norm_num)

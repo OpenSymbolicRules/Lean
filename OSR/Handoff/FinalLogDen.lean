@@ -1,4 +1,9 @@
-import OSR.Handoff.Final322Mobius
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.Handoff.Final322Mobius
+
+@[expose] public section
 open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 Filter Topology
 set_option maxHeartbeats 900000
 namespace OSR.FinalTrig

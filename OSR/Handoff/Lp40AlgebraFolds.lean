@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp40Algebra
+module
+
+public import OSR.Handoff.Lp40Algebra
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp40Algebra Filter Topology
 namespace OSR.Lp40AlgebraFolds
 variable {K : Type} [NontriviallyNormedField K]

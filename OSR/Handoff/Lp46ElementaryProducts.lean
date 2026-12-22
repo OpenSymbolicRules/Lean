@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp46ElementaryRepairs
-import OSR.Handoff.Lp46ElementarySlopes
+module
+
+public import OSR.Handoff.Lp46ElementaryRepairs
+public import OSR.Handoff.Lp46ElementarySlopes
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp46Elementary
 

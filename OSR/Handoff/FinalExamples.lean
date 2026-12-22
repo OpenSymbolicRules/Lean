@@ -1,5 +1,14 @@
-import OSR.Handoff.FinalParityChart
-import OSR.Handoff.FinalUnlogged
+module
+
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.IntegrationNum1.MiscTrigonometric
+public import OSR.IntegrationNum1.Sine
+public import OSR.IntegrationNum1.Tangent
+public import OSR.Handoff.FinalParityChart
+public import OSR.Handoff.FinalUnlogged
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.FinalExamples
 
@@ -15,10 +24,12 @@ local syntax "sampleDomain" simpArgs : tactic
 macro_rules
 | `(tactic| sampleDomain [$xs,*]) => `(tactic| norm_num [$xs,*] <;> (repeat' apply And.intro) <;> first | assumption | positivity | skip)
 
-private noncomputable def p4102r2real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4102r2real : String → ℝ
   | "n" => 0
   | "e" => 0
   | _ => 1
+
+open OSR.Handoff.FinalExamples.Helpers
 theorem rubi4102r2Nondeg_real_admissible : Admits Interp.real rubi4102r2Nondeg p4102r2real 0 := by
   have in1 : intValue? (-1:ℝ) = some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
   have i0 : intValue? (0:ℝ) = some (0:ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -32,7 +43,7 @@ theorem rubi4102r2Nondeg_real_admissible : Admits Interp.real rubi4102r2Nondeg p
     sampleDomain [rubi4102r2Nondeg, rubi4102r2Nondeg, p4102r2real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4102r2complex : String → ℂ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4102r2complex : String → ℂ
   | "n" => 0
   | "e" => 0
   | _ => 1
@@ -49,7 +60,7 @@ theorem rubi4102r2Nondeg_complex_admissible : Admits Interp.complex rubi4102r2No
     sampleDomain [rubi4102r2Nondeg, rubi4102r2Nondeg, p4102r2complex, Defined, eval, Interp.complex, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4112r31yreal : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4112r31yreal : String → ℝ
   | "m" => 0
   | "n" => 2
   | _ => 1
@@ -65,7 +76,7 @@ theorem rubi4112r31yNondeg_real_admissible : Admits Interp.real rubi4112r31yNond
   · sampleDomain [rubi4112r31yNondeg, rubi4112r31yNondeg, p4112r31yreal, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4112r31ycomplex : String → ℂ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4112r31ycomplex : String → ℂ
   | "m" => 0
   | "n" => 2
   | _ => 1
@@ -81,7 +92,7 @@ theorem rubi4112r31yNondeg_complex_admissible : Admits Interp.complex rubi4112r3
   · sampleDomain [rubi4112r31yNondeg, rubi4112r31yNondeg, p4112r31ycomplex, Defined, eval, Interp.complex, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4112r32real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4112r32real : String → ℝ
   | "m" => 0
   | "n" => 2
   | _ => 1
@@ -97,7 +108,7 @@ theorem rubi4112r32Nondeg_real_admissible : Admits Interp.real rubi4112r32Nondeg
   · sampleDomain [rubi4112r32Nondeg, rubi4112r32Nondeg, p4112r32real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4112r32complex : String → ℂ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4112r32complex : String → ℂ
   | "m" => 0
   | "n" => 2
   | _ => 1
@@ -113,7 +124,7 @@ theorem rubi4112r32Nondeg_complex_admissible : Admits Interp.complex rubi4112r32
   · sampleDomain [rubi4112r32Nondeg, rubi4112r32Nondeg, p4112r32complex, Defined, eval, Interp.complex, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4122r1real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4122r1real : String → ℝ
   | _ => 1
 theorem rubi4122r1Nondeg_real_admissible : Admits Interp.real rubi4122r1Nondeg p4122r1real 0 := by
   have in1 : intValue? (-1:ℝ) = some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -128,7 +139,7 @@ theorem rubi4122r1Nondeg_real_admissible : Admits Interp.real rubi4122r1Nondeg p
   · sampleDomain [rubi4122r1Nondeg, rubi4122r1Nondeg, p4122r1real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4122r1complex : String → ℂ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4122r1complex : String → ℂ
   | _ => 1
 theorem rubi4122r1Nondeg_complex_admissible : Admits Interp.complex rubi4122r1Nondeg p4122r1complex 0 := by
   have in1 : intValue? (-1:ℂ) = some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -143,7 +154,7 @@ theorem rubi4122r1Nondeg_complex_admissible : Admits Interp.complex rubi4122r1No
   · sampleDomain [rubi4122r1Nondeg, rubi4122r1Nondeg, p4122r1complex, Defined, eval, Interp.complex, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p415r4real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p415r4real : String → ℝ
   | "a" => 1
   | "b" => 0
   | "c" => 0
@@ -161,7 +172,7 @@ theorem rubi415r4Nondeg_real_admissible : Admits Interp.real rubi415r4Nondeg p41
     sampleDomain [rubi415r4Nondeg, rubi415r4Nondeg, p415r4real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p415r4complex : String → ℂ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p415r4complex : String → ℂ
   | "a" => 1
   | "b" => 0
   | "c" => 0
@@ -179,7 +190,7 @@ theorem rubi415r4Nondeg_complex_admissible : Admits Interp.complex rubi415r4Nond
     sampleDomain [rubi415r4Nondeg, rubi415r4Nondeg, p415r4complex, Defined, eval, Interp.complex, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4342r3real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4342r3real : String → ℝ
   | "e" => 0
   | _ => 1
 theorem rubi4342r3Nondeg_real_admissible : Admits Interp.real rubi4342r3Nondeg p4342r3real 0 := by
@@ -195,7 +206,7 @@ theorem rubi4342r3Nondeg_real_admissible : Admits Interp.real rubi4342r3Nondeg p
     sampleDomain [rubi4342r3Nondeg, rubi4342r3Nondeg, p4342r3real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4342r3complex : String → ℂ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4342r3complex : String → ℂ
   | "e" => 0
   | _ => 1
 theorem rubi4342r3Nondeg_complex_admissible : Admits Interp.complex rubi4342r3Nondeg p4342r3complex 0 := by
@@ -211,7 +222,7 @@ theorem rubi4342r3Nondeg_complex_admissible : Admits Interp.complex rubi4342r3No
     sampleDomain [rubi4342r3Nondeg, rubi4342r3Nondeg, p4342r3complex, Defined, eval, Interp.complex, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p33r14real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p33r14real : String → ℝ
   | "f" => -1
   | "c" => 2
   | _ => 1
@@ -232,7 +243,7 @@ theorem rubi33r14Nondeg_real_admissible : Admits Interp.real rubi33r14Nondeg p33
     sampleDomain [rubi33r14Nondeg, rubi33r14Nondeg, p33r14real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p33r14complex : String → ℂ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p33r14complex : String → ℂ
   | "f" => -1
   | "c" => 2
   | _ => 1
@@ -252,7 +263,7 @@ theorem rubi33r14Nondeg_complex_admissible : Admits Interp.complex rubi33r14Nond
     sampleDomain [rubi33r14Nondeg, rubi33r14Nondeg, p33r14complex, Defined, eval, Interp.complex, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p315r27real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p315r27real : String → ℝ
   | _ => 1
 theorem rubi315r27Nondeg_real_admissible : Admits Interp.real rubi315r27Nondeg p315r27real 1 := by
   have in1 : intValue? (-1:ℝ) = some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -269,7 +280,7 @@ theorem rubi315r27Nondeg_real_admissible : Admits Interp.real rubi315r27Nondeg p
     sampleDomain [rubi315r27Nondeg, rubi315r27Nondeg, p315r27real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p315r27complex : String → ℂ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p315r27complex : String → ℂ
   | _ => 1
 theorem rubi315r27Nondeg_complex_admissible : Admits Interp.complex rubi315r27Nondeg p315r27complex 1 := by
   have in1 : intValue? (-1:ℂ) = some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -285,7 +296,7 @@ theorem rubi315r27Nondeg_complex_admissible : Admits Interp.complex rubi315r27No
     sampleDomain [rubi315r27Nondeg, rubi315r27Nondeg, p315r27complex, Defined, eval, Interp.complex, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p314r3real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p314r3real : String → ℝ
   | "m" => 0
   | _ => 1
 theorem rubi314r3Nondeg_real_admissible : Admits Interp.real rubi314r3Nondeg p314r3real 1 := by
@@ -302,7 +313,7 @@ theorem rubi314r3Nondeg_real_admissible : Admits Interp.real rubi314r3Nondeg p31
     sampleDomain [rubi314r3Nondeg, rubi314r3Nondeg, p314r3real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p315r4real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p315r4real : String → ℝ
   | "m" => 0
   | _ => 1
 theorem rubi315r4Nondeg_real_admissible : Admits Interp.real rubi315r4Nondeg p315r4real 1 := by
@@ -319,7 +330,7 @@ theorem rubi315r4Nondeg_real_admissible : Admits Interp.real rubi315r4Nondeg p31
     sampleDomain [rubi315r4Nondeg, rubi315r4Nondeg, p315r4real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4112r11xreal : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4112r11xreal : String → ℝ
   | _ => 1
 theorem rubi4112r11xNondeg_real_admissible : Admits Interp.real rubi4112r11xNondeg p4112r11xreal 0 := by
   have in1 : intValue? (-1:ℝ) = some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -333,7 +344,7 @@ theorem rubi4112r11xNondeg_real_admissible : Admits Interp.real rubi4112r11xNond
   · sampleDomain [rubi4112r11xNondeg, rubi4112r11xNondeg, p4112r11xreal, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4112r12real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4112r12real : String → ℝ
   | _ => 1
 theorem rubi4112r12Nondeg_real_admissible : Admits Interp.real rubi4112r12Nondeg p4112r12real 0 := by
   have in1 : intValue? (-1:ℝ) = some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -347,7 +358,7 @@ theorem rubi4112r12Nondeg_real_admissible : Admits Interp.real rubi4112r12Nondeg
   · sampleDomain [rubi4112r12Nondeg, rubi4112r12Nondeg, p4112r12real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p479r49real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p479r49real : String → ℝ
   | "a" => 0
   | _ => 1
 theorem rubi479r49Nondeg_real_admissible : Admits Interp.real rubi479r49Nondeg p479r49real 0 := by
@@ -364,7 +375,7 @@ theorem rubi479r49Nondeg_real_admissible : Admits Interp.real rubi479r49Nondeg p
     sampleDomain [rubi479r49Nondeg, rubi479r49Nondeg, p479r49real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p479r50real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p479r50real : String → ℝ
   | "a" => 0
   | _ => 1
 theorem rubi479r50Nondeg_real_admissible : Admits Interp.real rubi479r50Nondeg p479r50real 0 := by
@@ -381,7 +392,7 @@ theorem rubi479r50Nondeg_real_admissible : Admits Interp.real rubi479r50Nondeg p
     sampleDomain [rubi479r50Nondeg, rubi479r50Nondeg, p479r50real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p679r51real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p679r51real : String → ℝ
   | "a" => 0
   | _ => 1
 theorem rubi679r51Nondeg_real_admissible : Admits Interp.real rubi679r51Nondeg p679r51real 0 := by
@@ -398,7 +409,7 @@ theorem rubi679r51Nondeg_real_admissible : Admits Interp.real rubi679r51Nondeg p
     sampleDomain [rubi679r51Nondeg, rubi679r51Nondeg, p679r51real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p679r52real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p679r52real : String → ℝ
   | "a" => 0
   | _ => 1
 theorem rubi679r52Nondeg_real_admissible : Admits Interp.real rubi679r52Nondeg p679r52real 0 := by
@@ -415,7 +426,7 @@ theorem rubi679r52Nondeg_real_admissible : Admits Interp.real rubi679r52Nondeg p
     sampleDomain [rubi679r52Nondeg, rubi679r52Nondeg, p679r52real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p4312r24real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4312r24real : String → ℝ
   | "e" => 0
   | _ => 1
 theorem rubi4312r24Nondeg_real_admissible : Admits Interp.real rubi4312r24Nondeg p4312r24real 0 := by
@@ -433,7 +444,7 @@ theorem rubi4312r24Nondeg_real_admissible : Admits Interp.real rubi4312r24Nondeg
     sampleDomain [rubi4312r24Nondeg, rubi4312r24Nondeg, p4312r24real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p415r17real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p415r17real : String → ℝ
   | "m" => 0
   | "n" => 0
   | "c" => 0
@@ -451,7 +462,7 @@ theorem rubi415r17Nondeg_real_admissible : Admits Interp.real OSR.FinalChart.rub
     sampleDomain [rubi415r17Nondeg, OSR.FinalChart.rubi415r17Nondeg, p415r17real, Defined, eval, Interp.real, in1,i0,i1,i2, Fn.sec, Fn.csc]
 
 
-private noncomputable def p415r18real : String → ℝ
+noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p415r18real : String → ℝ
   | "m" => 0
   | "n" => 0
   | "c" => Real.pi/2

@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): algebra for the strengthened rule 1.1.1.3 #19

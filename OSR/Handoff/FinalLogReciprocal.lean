@@ -1,4 +1,9 @@
-import OSR.Handoff.FinalSubst
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.Handoff.FinalSubst
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.FinalSubst Filter Topology
 namespace OSR.FinalLog
 open Lean.Parser.Tactic

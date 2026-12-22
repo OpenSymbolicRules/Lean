@@ -1,6 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.ZPow
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! The same weighted trinomial primitive occurs both in section 1.2.3.6 and,
 after multiplying two binomials with equal integer exponents, in 1.1.3.8. -/

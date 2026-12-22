@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp39Elementary
+module
+
+public import OSR.Handoff.Lp39Elementary
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp39Elementary
@@ -47,22 +51,24 @@ theorem r4122c57_real : r4122c57.Holds .real := by
   intro env h
   have circle := Real.sin_sq_add_cos_sq (env "e" + env "f" * env "x")
   norm_num [r4122c57, Defined, eval, Interp.real] at h ⊢
-  exact ⟨h, by linear_combination -(match intValue? (env "n") with
-    | some n => (env "d" * Real.sin (env "e" + env "f" * env "x")) ^ n
-    | none => 0) * (match intValue? (env "m") with
-    | some m => (env "a" + env "b" * Real.sin (env "e" + env "f" * env "x")) ^ m
-    | none => 0) * circle⟩
+  refine ⟨h, ?_⟩
+  obtain ⟨n, hn, _⟩ := h.1
+  obtain ⟨m, hm, _⟩ := h.2
+  simp only [hn, hm]
+  linear_combination -((env "d" * Real.sin (env "e" + env "f" * env "x")) ^ n) *
+    (env "a" + env "b" * Real.sin (env "e" + env "f" * env "x")) ^ m * circle
 
 theorem r4122c92_real : r4122c92.Holds .real := by
   apply replace_one
   intro env h
   have circle := Real.sin_sq_add_cos_sq (env "e" + env "f" * env "x")
   norm_num [r4122c92, Defined, eval, Interp.real] at h ⊢
-  exact ⟨h, by linear_combination -(match intValue? (env "m") with
-    | some m => (env "a" + env "b" * Real.sin (env "e" + env "f" * env "x")) ^ m
-    | none => 0) * (match intValue? (env "n") with
-    | some n => (env "c" + env "d" * Real.sin (env "e" + env "f" * env "x")) ^ n
-    | none => 0) * circle⟩
+  refine ⟨h, ?_⟩
+  obtain ⟨m, hm, _⟩ := h.1
+  obtain ⟨n, hn, _⟩ := h.2
+  simp only [hm, hn]
+  linear_combination -((env "a" + env "b" * Real.sin (env "e" + env "f" * env "x")) ^ m) *
+    (env "c" + env "d" * Real.sin (env "e" + env "f" * env "x")) ^ n * circle
 
 theorem r4131c3_real : r4131c3.Holds .real := by
   apply replace_one

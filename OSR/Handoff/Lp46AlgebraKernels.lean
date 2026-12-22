@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp41ShiftedPower
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
+module
+
+public import OSR.Handoff.Lp41ShiftedPower
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+@[expose] public section
 
 open Filter Topology
 namespace OSR.Lp46AlgebraKernels

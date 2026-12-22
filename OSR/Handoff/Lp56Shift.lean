@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp56ShiftRules
-import OSR.Handoff.Lp47AlgebraWeighted
-import OSR.Handoff.Lp40HyperIdentities
+module
+
+public import OSR.Handoff.Lp56ShiftRules
+public import OSR.Handoff.Lp47AlgebraWeighted
+public import OSR.Handoff.Lp40HyperIdentities
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
 namespace OSR.Lp56

@@ -1,8 +1,15 @@
-import OSR.Handoff.ReauthProposals
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1.MiscTrigonometric
+public import OSR.Handoff.ReauthProposals
+public import OSR.SymDeriv
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.Reauth
+
+open OSR.IntegrationNum1
 
 /-! Differentiating the cancelled closed form only requires the input denominator. -/
 

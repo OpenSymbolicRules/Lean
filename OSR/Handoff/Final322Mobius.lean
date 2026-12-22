@@ -1,4 +1,8 @@
-import OSR.Handoff.FinalSubst
+module
+
+public import OSR.Handoff.FinalSubst
+
+@[expose] public section
 open Filter Topology
 namespace OSR.Final322Mobius
 

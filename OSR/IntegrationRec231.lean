@@ -1,4 +1,9 @@
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rules: `artanh(c x / sqrt(a + c^2 x^2))`
 

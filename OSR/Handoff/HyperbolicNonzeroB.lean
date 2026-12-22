@@ -1,5 +1,9 @@
-import OSR.IntegrationBounds
-import OSR.Handoff.HyperbolicRepairSolve
+module
+
+public import OSR.IntegrationBounds
+public import OSR.Handoff.HyperbolicRepairSolve
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.HyperbolicRepair

@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rule: `x^2 (d + e x^2)^q`, `q < -1`
 

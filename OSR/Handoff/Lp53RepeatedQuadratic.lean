@@ -1,4 +1,8 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 
 namespace OSR.Lp53RepeatedQuadratic
 open OSR OSR.Calculus Filter Topology

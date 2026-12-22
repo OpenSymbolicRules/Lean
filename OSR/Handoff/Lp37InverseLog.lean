@@ -1,4 +1,8 @@
-import OSR.Handoff.SourceLinear
+module
+
+public import OSR.Handoff.SourceLinear
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SourceLinear OSR.IntegrationBounds Filter Topology
 namespace OSR.Lp37InverseLog

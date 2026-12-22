@@ -1,4 +1,8 @@
-import OSR.IntegrationBounds
+module
+
+public import OSR.IntegrationBounds
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.SourceWitness

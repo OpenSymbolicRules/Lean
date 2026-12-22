@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.RecLin
+module
+
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.RecLin
+
+@[expose] public section
 
 /-! # RUBI 5.3.4 rule 45 over the complex numbers
 

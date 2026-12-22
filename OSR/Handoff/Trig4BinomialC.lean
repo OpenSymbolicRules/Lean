@@ -1,4 +1,9 @@
-import OSR.Handoff.Trig4Support
+module
+
+public import OSR.IntegrationNum1.Sine
+public import OSR.Handoff.Trig4Support
+
+@[expose] public section
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology
 namespace OSR.Trig4Proofs
 

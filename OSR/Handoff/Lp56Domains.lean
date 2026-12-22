@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp56Rules
+module
+
+public import OSR.Handoff.Lp56Rules
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp56
 

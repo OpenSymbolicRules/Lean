@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp54TangentRules
+module
+
+public import OSR.Handoff.Lp54TangentRules
+
+@[expose] public section
 
 open OSR OSR.Calculus
 namespace OSR.Lp54Tangent

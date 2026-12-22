@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp48AlgebraKernels
+module
+
+public import OSR.Handoff.Lp48AlgebraKernels
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
 namespace OSR.Lp49AlgebraKernels
 

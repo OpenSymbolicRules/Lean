@@ -1,4 +1,8 @@
-import OSR.IntegrationExpPower
+module
+
+public import OSR.IntegrationExpPower
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationExpPower Filter Topology
 namespace OSR.SourceNestedPower
 

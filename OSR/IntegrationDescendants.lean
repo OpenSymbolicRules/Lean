@@ -1,27 +1,31 @@
-import OSR.Handoff.Lp37LogConstant
-import OSR.Handoff.Lp38Algebra
-import OSR.Handoff.Lp38Branch71
-import OSR.Handoff.Lp38Branch73
-import OSR.Handoff.Lp38CBase
-import OSR.Handoff.Lp38CBinomial
-import OSR.Handoff.Lp38CMatch
-import OSR.Handoff.Lp38CMixed
-import OSR.Handoff.Lp38CQuadratic
-import OSR.Handoff.Lp38CWeighted
-import OSR.Handoff.Lp38CZeroBin
-import OSR.Handoff.Lp38CZeroLinear
-import OSR.Handoff.Lp38MiscLog
-import OSR.Handoff.Lp38Resonance
-import OSR.Handoff.Lp38TrigLog
-import OSR.Handoff.NextInvMisc35R20
-import OSR.IntegrationRec111
-import OSR.IntegrationRec112
-import OSR.IntegrationRec114
-import OSR.IntegrationRec71
-import OSR.IntegrationRec73
-import OSR.IntegrationRec79
-import OSR.IntegrationRec95
-import OSR.IntegrationRec97
+module
+
+public import OSR.Handoff.Lp37LogConstant
+public import OSR.Handoff.Lp38Algebra
+public import OSR.Handoff.Lp38Branch71
+public import OSR.Handoff.Lp38Branch73
+public import OSR.Handoff.Lp38CBase
+public import OSR.Handoff.Lp38CBinomial
+public import OSR.Handoff.Lp38CMatch
+public import OSR.Handoff.Lp38CMixed
+public import OSR.Handoff.Lp38CQuadratic
+public import OSR.Handoff.Lp38CWeighted
+public import OSR.Handoff.Lp38CZeroBin
+public import OSR.Handoff.Lp38CZeroLinear
+public import OSR.Handoff.Lp38MiscLog
+public import OSR.Handoff.Lp38Resonance
+public import OSR.Handoff.Lp38TrigLog
+public import OSR.Handoff.NextInvMisc35R20
+public import OSR.IntegrationRec111
+public import OSR.IntegrationRec112
+public import OSR.IntegrationRec114
+public import OSR.IntegrationRec71
+public import OSR.IntegrationRec73
+public import OSR.IntegrationRec79
+public import OSR.IntegrationRec95
+public import OSR.IntegrationRec97
+
+@[expose] public section
 
 /-! # Strengthened variants of strengthened variants
 

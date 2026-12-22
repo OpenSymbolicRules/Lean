@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp41ShiftedPower
-import OSR.Handoff.Lp51ElementaryKernel
+module
+
+public import OSR.Handoff.Lp41ShiftedPower
+public import OSR.Handoff.Lp51ElementaryKernel
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp51Elementary
 

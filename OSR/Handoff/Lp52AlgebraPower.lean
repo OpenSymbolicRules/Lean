@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp52Algebra
+module
+
+public import OSR.Handoff.Lp52Algebra
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 open OSR.Lp52Algebra
 namespace OSR.Lp52AlgebraPower

@@ -1,6 +1,10 @@
-import OSR.Handoff.ReauthProposals
-import OSR.RecLin
-import OSR.Handoff.TrigPowerShift
+module
+
+public import OSR.Handoff.ReauthProposals
+public import OSR.RecLin
+public import OSR.Handoff.TrigPowerShift
+
+@[expose] public section
 
 namespace OSR.Reauth
 

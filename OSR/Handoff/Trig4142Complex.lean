@@ -1,5 +1,10 @@
-import OSR.Handoff.BinomialOpen
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1.Sine
+public import OSR.Handoff.BinomialOpen
+public import OSR.SymDeriv
+
+@[expose] public section
 
 namespace OSR.Trig4142
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv OSR.BinomialProducts Filter Topology

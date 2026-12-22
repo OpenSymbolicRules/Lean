@@ -1,6 +1,10 @@
-import OSR.IntegrationNum1
-import OSR.RecLin
-import OSR.Handoff.Trig4Support
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.RecLin
+public import OSR.Handoff.Trig4Support
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology
 namespace OSR.NextMisc

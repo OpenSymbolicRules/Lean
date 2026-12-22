@@ -1,7 +1,11 @@
-import OSR.IntegrationRec194
-import OSR.IntegrationRec196
-import OSR.Handoff.FinalExp315R27ComplexCounterexample
-import OSR.Handoff.Final322Counter
+module
+
+public import OSR.IntegrationRec194
+public import OSR.IntegrationRec196
+public import OSR.Handoff.FinalExp315R27ComplexCounterexample
+public import OSR.Handoff.Final322Counter
+
+@[expose] public section
 
 namespace OSR.OriginalLogRefutations
 

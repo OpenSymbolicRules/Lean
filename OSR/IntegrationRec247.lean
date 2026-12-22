@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Secant
+
+@[expose] public section
 
 /-! # Strengthened reciprocal trigonometric variants over ℝ
 

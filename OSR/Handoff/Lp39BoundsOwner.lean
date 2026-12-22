@@ -1,4 +1,8 @@
-import OSR.Handoff.SourceCosecant
+module
+
+public import OSR.Handoff.SourceCosecant
+
+@[expose] public section
 
 open OSR OSR.Calculus
 namespace OSR.Lp39BoundsOwner

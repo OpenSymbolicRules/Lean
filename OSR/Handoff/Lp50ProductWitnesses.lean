@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp50HyperExp
+module
+
+public import OSR.Handoff.Lp50HyperExp
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp50HyperProducts
 

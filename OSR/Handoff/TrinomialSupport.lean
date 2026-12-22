@@ -1,8 +1,12 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationFindings
+public import OSR.SymDeriv
+
+@[expose] public section
 
 namespace OSR.TrinomialProofs
-open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1
+open OSR OSR.Calculus OSR.SymDeriv
 
 def explicitPart : Expr → Expr
   | .app2 .add E _ => E

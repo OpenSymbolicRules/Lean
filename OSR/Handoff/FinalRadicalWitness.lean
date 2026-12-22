@@ -1,6 +1,10 @@
-import OSR.Handoff.FinalRadicalSingleRules
-import OSR.Handoff.FinalRadicalDoubleRules
-import OSR.Handoff.FinalAlgWitness
+module
+
+public import OSR.Handoff.FinalRadicalSingleRules
+public import OSR.Handoff.FinalRadicalDoubleRules
+public import OSR.Handoff.FinalAlgWitness
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.FinalAlgWitness OSR.FinalRadicalRules Filter Topology
 namespace OSR.FinalRadicalWitness
 open Lean.Parser.Tactic

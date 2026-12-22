@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp53RefR2
-import OSR.SymDeriv
+module
+
+public import OSR.Handoff.Lp53RefR2
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Complex counterexamples transported from real ones
 

@@ -1,4 +1,9 @@
-import OSR.Handoff.FinalRadicalDouble
+module
+
+public import OSR.IntegrationNum1.Sine
+public import OSR.Handoff.FinalRadicalDouble
+
+@[expose] public section
 open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 Filter Topology
 namespace OSR.FinalRadicalRules
 open OSR.FinalRadicalChart

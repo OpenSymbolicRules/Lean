@@ -1,4 +1,8 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 
 /-! Exploratory checks for a positive-base real-power interpretation. -/
 

@@ -1,4 +1,10 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.MiscTrigonometric
+public import OSR.IntegrationNum1.Sine
+public import OSR.IntegrationNum1.Tangent
+
+@[expose] public section
 
 /-! # Strengthened trigonometric variants over ℝ and ℂ
 

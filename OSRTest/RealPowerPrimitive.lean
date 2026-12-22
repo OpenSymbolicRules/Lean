@@ -1,5 +1,9 @@
-import OSRTest.RecursiveRealPower
-import OSR.Integration
+module
+
+public import OSRTest.RecursiveRealPower
+public import OSR.Integration
+
+@[expose] public section
 
 /-! Local test of an OSR expression under the candidate interpretation. -/
 

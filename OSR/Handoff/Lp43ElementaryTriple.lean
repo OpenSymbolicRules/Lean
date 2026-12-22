@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp43Elementary
-import OSR.Handoff.Lp42ElementarySupport
+module
+
+public import OSR.Handoff.Lp43Elementary
+public import OSR.Handoff.Lp42ElementarySupport
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.Lp43Elementary

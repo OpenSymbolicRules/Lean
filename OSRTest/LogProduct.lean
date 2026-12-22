@@ -1,5 +1,9 @@
+module
+
 -- SPDX-License-Identifier: MIT
-import OSR.Algebra
+public import OSR.Algebra
+
+@[expose] public section
 
 /-! Application tests for the real rule `algebra.log.ln_mul`. -/
 

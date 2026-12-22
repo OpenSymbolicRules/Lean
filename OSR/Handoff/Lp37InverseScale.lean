@@ -1,5 +1,9 @@
-import OSR.IntegrationBounds
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
+module
+
+public import OSR.IntegrationBounds
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationBounds Filter Topology
 namespace OSR.Lp37InverseScale

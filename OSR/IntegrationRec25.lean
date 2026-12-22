@@ -1,4 +1,8 @@
-import OSR.IntegrationRec24
+module
+
+public import OSR.IntegrationRec24
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): refutations carried to the other domain

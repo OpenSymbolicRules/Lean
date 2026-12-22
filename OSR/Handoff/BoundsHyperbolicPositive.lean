@@ -1,5 +1,9 @@
-import OSR.IntegrationBounds
-import OSR.Handoff.BoundsHyperbolicDeriv
+module
+
+public import OSR.IntegrationBounds
+public import OSR.Handoff.BoundsHyperbolicDeriv
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.BoundsHyperbolic

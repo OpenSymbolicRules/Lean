@@ -1,5 +1,9 @@
-import OSR.RecLin
-import OSR.IntegrationRec173
+module
+
+public import OSR.RecLin
+public import OSR.IntegrationRec173
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationRec173 Filter Topology
 namespace OSR.SourceTanPowers
 

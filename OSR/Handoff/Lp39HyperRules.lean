@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp39HyperIdentity
+module
+
+public import OSR.Handoff.Lp39HyperIdentity
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp39HyperRules
 

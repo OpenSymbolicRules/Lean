@@ -1,6 +1,10 @@
-import OSR.Handoff.SourceIsotropic
-import OSR.Handoff.SourceLogProjection
-import OSR.Handoff.SourceWitness
+module
+
+public import OSR.Handoff.SourceIsotropic
+public import OSR.Handoff.SourceLogProjection
+public import OSR.Handoff.SourceWitness
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SourceIsotropic OSR.SourceLogProjection Filter Topology
 namespace OSR.Lp37OtherCarriers

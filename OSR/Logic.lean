@@ -1,4 +1,8 @@
-import OSR.LogicCore
+module
+
+public import OSR.LogicCore
+
+@[expose] public section
 
 /-!
 # Logic
@@ -20,10 +24,12 @@ namespace OSR.Logic
 
 open OSR
 
-private def repo : String := "OpenSymbolicRules/Logic"
-private def rev : String := "9e1789735df1b91e82029fa3eb44010f224b8065"
+def Helpers.repo : String := "OpenSymbolicRules/Logic"
 
-private def migrated (legacy : String) : Provenance :=
+open OSR.Logic.Helpers
+def Helpers.rev : String := "9e1789735df1b91e82029fa3eb44010f224b8065"
+
+def Helpers.migrated (legacy : String) : Provenance :=
   { method := .derived,
     sources := [{ name := repo, locator := legacy, revision := some rev, license := some "MIT" }] }
 
@@ -788,13 +794,13 @@ def defaultWeight : BasicWeight where
   conj_monor _ _ _ h := by omega
   disj_monol _ _ _ h := by omega
   disj_monor _ _ _ h := by omega
-  nt_gt a := lt_two_pow_succ a
+  nt_gt a := by exact lt_two_pow_succ a
   conj_gtl _ _ := by omega
   conj_gtr _ _ := by omega
   disj_gtl _ _ := by omega
   disj_gtr _ _ := by omega
-  deMorgan_conj a b := sum_lt a b
-  deMorgan_disj a b := sum_lt a b
+  deMorgan_conj a b := by exact sum_lt a b
+  deMorgan_disj a b := by exact sum_lt a b
 
 /-- Weight of the `to_cnf` profile: disjunction weighs multiplicatively, so
 distributing it over a conjunction decreases the weight. -/
@@ -807,13 +813,13 @@ def cnfWeight : BasicWeight where
   conj_monor _ _ _ h := by omega
   disj_monol _ _ _ h := by nlinarith
   disj_monor _ _ _ h := by nlinarith
-  nt_gt a := lt_two_pow_succ a
+  nt_gt a := by exact lt_two_pow_succ a
   conj_gtl _ _ := by omega
   conj_gtr _ _ := by omega
   disj_gtl _ _ := by nlinarith
   disj_gtr _ _ := by nlinarith
-  deMorgan_conj a b := prod_lt a b
-  deMorgan_disj a b := sum_lt_prod a b
+  deMorgan_conj a b := by exact prod_lt a b
+  deMorgan_disj a b := by exact sum_lt_prod a b
 
 /-- Weight of the `to_dnf` profile: conjunction weighs multiplicatively. -/
 def dnfWeight : BasicWeight where
@@ -825,13 +831,13 @@ def dnfWeight : BasicWeight where
   conj_monor _ _ _ h := by nlinarith
   disj_monol _ _ _ h := by omega
   disj_monor _ _ _ h := by omega
-  nt_gt a := lt_two_pow_succ a
+  nt_gt a := by exact lt_two_pow_succ a
   conj_gtl _ _ := by nlinarith
   conj_gtr _ _ := by nlinarith
   disj_gtl _ _ := by omega
   disj_gtr _ _ := by omega
-  deMorgan_conj a b := sum_lt_prod a b
-  deMorgan_disj a b := prod_lt a b
+  deMorgan_conj a b := by exact sum_lt_prod a b
+  deMorgan_disj a b := by exact prod_lt a b
 
 /-- The weight proving termination of a profile. -/
 def weight : String → BasicWeight

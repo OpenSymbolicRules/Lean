@@ -1,4 +1,8 @@
-import OSR.IntegrationRec186
+module
+
+public import OSR.IntegrationRec186
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.SourceComplexHyperbolic

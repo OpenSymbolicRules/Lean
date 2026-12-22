@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp49LogSwap
+module
+
+public import OSR.Handoff.Lp49LogSwap
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
 namespace OSR.Lp49ExpSplit
 abbrev v := Expr.var

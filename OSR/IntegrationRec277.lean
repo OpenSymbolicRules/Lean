@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Secant
+
+@[expose] public section
 
 /-! # Strengthened cosecant variants: `K cot y^E` plus a residual integral
 

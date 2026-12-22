@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp54QuadraticDerivatives
+module
+
+public import OSR.Handoff.Lp54QuadraticDerivatives
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp54Quadratic
 open Lean.Parser.Tactic

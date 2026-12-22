@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.ZPow
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace OSR.BinomialProducts
 

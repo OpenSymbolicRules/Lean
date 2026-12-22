@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp42HyperRadical
-import OSR.Handoff.Lp42HyperSamples
+module
+
+public import OSR.Handoff.Lp42HyperRadical
+public import OSR.Handoff.Lp42HyperSamples
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp42HyperRules
 

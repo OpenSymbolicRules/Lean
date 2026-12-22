@@ -1,5 +1,9 @@
-import OSR.Handoff.ReauthRealDerivatives
-import OSR.SymDeriv
+module
+
+public import OSR.Handoff.ReauthRealDerivatives
+public import OSR.SymDeriv
+
+@[expose] public section
 open OSR OSR.Calculus OSR.SymDeriv
 namespace OSR.Lp41HyperAngles
 

@@ -1,7 +1,11 @@
-import OSR.Handoff.CalculusLogCut
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import OSR.IntegrationRec173
-import OSR.IntegrationRec174
+module
+
+public import OSR.Handoff.CalculusLogCut
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import OSR.IntegrationRec173
+public import OSR.IntegrationRec174
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.SourceLogProjection
 
@@ -14,9 +18,11 @@ theorem cut_of_open_argument {f : ℂ → ℂ} {f' t : ℂ} (h : HasStrictDerivA
   change Tendsto Complex.log (𝓝 (f t)) _
   rw [← h.map_nhds_eq nz]
   exact (Filter.tendsto_map'_iff).2 hc
-private abbrev v (s : String) : Expr := .var s
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
+abbrev _root_.OSR.Handoff.SourceLogProjection.Helpers.v (s : String) : Expr := .var s
+
+open OSR.Handoff.SourceLogProjection.Helpers
+abbrev _root_.OSR.Handoff.SourceLogProjection.Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev _root_.OSR.Handoff.SourceLogProjection.Helpers.add (a b : Expr) : Expr := .app2 .add a b
 def transverse : Cond := .eq (add (mul (v "c") (v "B")) (mul (mul (.int (-1)) (v "b")) (v "C"))) (.int 0)
 def transverse22 : Cond := .eq (mul (v "b") (v "C")) (.int 0)
 def slopeGuard : Cond := .ne (v "e") (.int 0)

@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp40HyperBase
+module
+
+public import OSR.Handoff.Lp40HyperBase
+
+@[expose] public section
 open OSR OSR.Calculus
 namespace OSR.Lp40HyperRules
 

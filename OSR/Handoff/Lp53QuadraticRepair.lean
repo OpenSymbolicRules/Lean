@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp53RepeatedQuadratic
+module
+
+public import OSR.Handoff.Lp53RepeatedQuadratic
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp53RepeatedQuadratic
 

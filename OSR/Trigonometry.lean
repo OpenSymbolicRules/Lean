@@ -1,5 +1,9 @@
-import OSR.Catalog
-import OSR.Termination
+module
+
+public import OSR.Catalog
+public import OSR.Termination
+
+@[expose] public section
 
 /-!
 # Trigonometry pilot
@@ -28,30 +32,32 @@ namespace OSR.Trigonometry
 
 open OSR
 
-private abbrev x : Expr := .var "x"
-private abbrev y : Expr := .var "y"
-private abbrev a : Expr := .var "a"
-private abbrev b : Expr := .var "b"
-private abbrev z : Expr := .var "z"
-private abbrev two : Expr := .int 2
-private abbrev sin (e : Expr) : Expr := .app1 .sin e
-private abbrev cos (e : Expr) : Expr := .app1 .cos e
-private abbrev add (e f : Expr) : Expr := .app2 .add e f
-private abbrev sub (e f : Expr) : Expr := .app2 .sub e f
-private abbrev mul (e f : Expr) : Expr := .app2 .mul e f
-private abbrev div (e f : Expr) : Expr := .app2 .div e f
-private abbrev sq (e : Expr) : Expr := .pow e two
+abbrev Helpers.x : Expr := .var "x"
 
-private def repo : String := "OpenSymbolicRules/Trigonometry"
-private def rev : String := "e9b6ef0e46495c9896b5dc168dabd5f7c1fa39b5"
+open OSR.Trigonometry.Helpers
+abbrev Helpers.y : Expr := .var "y"
+abbrev Helpers.a : Expr := .var "a"
+abbrev Helpers.b : Expr := .var "b"
+abbrev Helpers.z : Expr := .var "z"
+abbrev Helpers.two : Expr := .int 2
+abbrev Helpers.sin (e : Expr) : Expr := .app1 .sin e
+abbrev Helpers.cos (e : Expr) : Expr := .app1 .cos e
+abbrev Helpers.add (e f : Expr) : Expr := .app2 .add e f
+abbrev Helpers.sub (e f : Expr) : Expr := .app2 .sub e f
+abbrev Helpers.mul (e f : Expr) : Expr := .app2 .mul e f
+abbrev Helpers.div (e f : Expr) : Expr := .app2 .div e f
+abbrev Helpers.sq (e : Expr) : Expr := .pow e two
+
+def Helpers.repo : String := "OpenSymbolicRules/Trigonometry"
+def Helpers.rev : String := "e9b6ef0e46495c9896b5dc168dabd5f7c1fa39b5"
 
 /-- Provenance for a rule migrated from Trigonometry v0.1, preserving its
 original sources. -/
-private def migrated (legacy : String) (orig : List Source) : Provenance :=
+def Helpers.migrated (legacy : String) (orig : List Source) : Provenance :=
   { method := .derived,
     sources := { name := repo, locator := legacy, revision := some rev, license := some "MIT" } :: orig }
 
-private def fungrim (entry file : String) : Source :=
+def Helpers.fungrim (entry file : String) : Source :=
   { name := "Fungrim MathJSON", locator := s!"corpus/{file}#{entry}", license := some "MIT" }
 
 /-- Every profile of the rule set.  Each profile is oriented consistently so
@@ -355,7 +361,7 @@ theorem tanArctan_complex : tanArctan.Holds .complex := by
 /-! ## Catalogue -/
 
 /-- Strategy finding shared by the rules involved in the v0.1 cycles. -/
-private def cycleFinding : String :=
+def Helpers.cycleFinding : String :=
   "operational: the v0.1 profiles do not terminate. angle_sum.sin_add and product_to_sum.sin_cos reproduce sin(x + y), angle_sum.cos_sub and product_to_sum.sin_sin reproduce cos(x - y), and power_reduction with double_angle.cos reproduces sin(x)^2. All rules are proved; v1 splits them into consistently oriented profiles, each checked for termination on the catalogue patterns."
 
 /-- The Trigonometry catalogue, in v0.1 load order (= priority order). -/

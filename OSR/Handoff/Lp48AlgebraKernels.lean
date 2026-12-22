@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp47AlgebraWeighted
+module
+
+public import OSR.Handoff.Lp47AlgebraWeighted
+
+@[expose] public section
 open OSR OSR.Calculus
 namespace OSR.Lp48AlgebraKernels
 variable {K : Type*} [Field K]

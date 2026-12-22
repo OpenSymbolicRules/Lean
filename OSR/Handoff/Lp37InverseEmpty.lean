@@ -1,5 +1,9 @@
-import OSR.IntegrationBounds
-import OSR.IntegrationRecovered
+module
+
+public import OSR.IntegrationBounds
+public import OSR.IntegrationRecovered
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37InverseEmpty

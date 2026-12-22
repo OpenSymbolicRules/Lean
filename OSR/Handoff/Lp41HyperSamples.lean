@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp41HyperRules
-import OSR.Handoff.SourceWitness
+module
+
+public import OSR.Handoff.Lp41HyperRules
+public import OSR.Handoff.SourceWitness
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp41HyperRules
 

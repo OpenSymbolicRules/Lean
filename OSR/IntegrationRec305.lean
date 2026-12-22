@@ -1,5 +1,11 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Explicit terms by the symbolic derivative
 

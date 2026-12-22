@@ -1,5 +1,10 @@
-import OSR.Handoff.Next2ArcoshDomain
-import OSR.Handoff.BinomialOpen
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.Handoff.Next2ArcoshDomain
+public import OSR.Handoff.BinomialOpen
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
 namespace OSR.Next2

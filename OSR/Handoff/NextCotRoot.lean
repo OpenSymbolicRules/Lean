@@ -1,6 +1,11 @@
-import OSR.Handoff.TrigPowerShift
-import OSR.Handoff.NextOosSupport
-import OSR.RecLin
+module
+
+public import OSR.IntegrationNum1.Secant
+public import OSR.Handoff.TrigPowerShift
+public import OSR.Handoff.NextOosSupport
+public import OSR.RecLin
+
+@[expose] public section
 
 namespace OSR.NextOos
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology

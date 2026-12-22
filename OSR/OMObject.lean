@@ -1,4 +1,8 @@
-import OSR.Semantics
+module
+
+public import OSR.Semantics
+
+@[expose] public section
 
 /-!
 # OpenMath objects and the exporter

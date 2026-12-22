@@ -1,6 +1,10 @@
-import OSR.IntegrationBounds
-import OSR.IntegrationRecovered
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationBounds
+public import OSR.IntegrationRecovered
+public import OSR.SymDeriv
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRecovered OSR.IntegrationBounds Filter Topology
 namespace OSR.Lp37InverseCot

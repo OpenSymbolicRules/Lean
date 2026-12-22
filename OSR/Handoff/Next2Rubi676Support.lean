@@ -1,6 +1,10 @@
-import OSR.RecLin
-import OSR.Handoff.Trig4Support
-import OSR.Handoff.ReauthRealDerivatives
+module
+
+public import OSR.RecLin
+public import OSR.Handoff.Trig4Support
+public import OSR.Handoff.ReauthRealDerivatives
+
+@[expose] public section
 open OSR OSR.Calculus OSR.SymDeriv OSR.Trig4Proofs Filter Topology
 namespace OSR.Next2Rubi676
 

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec215
+module
+
+public import OSR.IntegrationRec215
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rule: `m + 2 q + 3 = 0`, reciprocal argument
 

@@ -1,4 +1,8 @@
-import OSR.IntegrationBounds
+module
+
+public import OSR.IntegrationBounds
+
+@[expose] public section
 
 /-! # Linear combinations of residual antiderivatives
 

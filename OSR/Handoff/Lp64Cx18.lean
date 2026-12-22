@@ -1,5 +1,9 @@
-import OSR.IntegrationRec180
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationRec180
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Complex counterexamples transported from real ones
 

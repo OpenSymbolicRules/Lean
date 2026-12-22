@@ -1,6 +1,10 @@
-import OSR.Handoff.Next2HyperSupport
-import OSR.Handoff.Next2HyperProposals
-import OSR.Handoff.Next2ArcoshDomain
+module
+
+public import OSR.Handoff.Next2HyperSupport
+public import OSR.Handoff.Next2HyperProposals
+public import OSR.Handoff.Next2ArcoshDomain
+
+@[expose] public section
 
 namespace OSR.Next2Hyper.Corrected
 open OSR OSR.Calculus OSR.SymDeriv OSR.NextInv OSR.Next2Hyper OSR.Next2 OSR.BinomialProducts Filter Topology

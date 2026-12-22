@@ -1,4 +1,8 @@
-import OSR.IntegrationRec151
+module
+
+public import OSR.IntegrationRec151
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationRec151 Filter Topology
 namespace OSR.Lp37AlgebraPole
 def noMovingZero : Cond :=

@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp39NewAlgebra
+module
+
+public import OSR.Handoff.Lp39NewAlgebra
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp39NewAlgebra Filter Topology
 namespace OSR.Lp39IntegerFactors
 variable {K : Type} [NontriviallyNormedField K]

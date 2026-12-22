@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp42Algebra
-import OSR.Handoff.Lp42SquareSubstitution
-import OSR.Handoff.Lp42OddWeight
+module
+
+public import OSR.Handoff.Lp42Algebra
+public import OSR.Handoff.Lp42SquareSubstitution
+public import OSR.Handoff.Lp42OddWeight
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp42Algebra Filter Topology
 namespace OSR.Lp42AlgebraScale
 abbrev scaleGuard := Cond.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 1))

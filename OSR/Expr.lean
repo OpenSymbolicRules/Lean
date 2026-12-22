@@ -1,4 +1,8 @@
-import OSR.Registry
+module
+
+public import OSR.Registry
+
+@[expose] public section
 
 /-!
 # OSR expressions

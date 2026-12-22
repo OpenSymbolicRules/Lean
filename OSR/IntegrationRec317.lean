@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.MiscAlgebraic
+
+@[expose] public section
 
 /-! The radical in the original integrand can be zero at a point where it
 has a value. Its neighbourhood domain and the cubic coefficient conditions

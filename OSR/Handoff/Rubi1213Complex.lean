@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1.TrinomialProducts
+public import OSR.SymDeriv
+
+@[expose] public section
 
 namespace OSR.AlgebraicComplex
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec26
+module
+
+public import OSR.IntegrationRec26
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): more branch-cut refutations over ℂ

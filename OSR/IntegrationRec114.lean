@@ -1,5 +1,9 @@
-import OSR.IntegrationRec91
-import OSR.IntegrationRec7
+module
+
+public import OSR.IntegrationFindings
+public import OSR.IntegrationRec7
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): strengthened variant of 3.4 #7 (integration by parts of `(f x)^m (a + b log(c (d + e xⁿ)^p))`)
@@ -20,10 +24,12 @@ namespace OSR.IntegrationRec114
 
 open OSR OSR.Calculus Filter Topology
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def Helpers.repo : String := "OpenSymbolicRules/Integration"
 
-private def migrated (legacy rubi : String) : Provenance :=
+open OSR.IntegrationRec114.Helpers
+def Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+
+def Helpers.migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },

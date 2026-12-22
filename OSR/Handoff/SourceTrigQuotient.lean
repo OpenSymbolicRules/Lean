@@ -1,4 +1,8 @@
-import OSR.IntegrationRec173
+module
+
+public import OSR.IntegrationRec173
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.SourceTrigQuotient

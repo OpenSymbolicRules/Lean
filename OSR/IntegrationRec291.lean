@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Secant
+
+@[expose] public section
 
 /-! # Strengthened variants with two integer exponents: explicit terms plus a residual integral
 

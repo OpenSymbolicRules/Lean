@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1.TrinomialProducts
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Real trinomial recurrences with a binomial raised to a negative power -/
 

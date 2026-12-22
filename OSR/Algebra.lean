@@ -1,5 +1,9 @@
-import OSR.Catalog
-import OSR.Termination
+module
+
+public import OSR.Catalog
+public import OSR.Termination
+
+@[expose] public section
 
 /-!
 # Algebra
@@ -34,28 +38,30 @@ namespace OSR.Algebra
 
 open OSR
 
-private abbrev x : Expr := .var "x"
-private abbrev z : Expr := .var "z"
-private abbrev a : Expr := .var "a"
-private abbrev b : Expr := .var "b"
-private abbrev c : Expr := .var "c"
-private abbrev p : Expr := .var "p"
-private abbrev q : Expr := .var "q"
-private abbrev zero : Expr := .int 0
-private abbrev one : Expr := .int 1
-private abbrev add (e f : Expr) : Expr := .app2 .add e f
-private abbrev sub (e f : Expr) : Expr := .app2 .sub e f
-private abbrev mul (e f : Expr) : Expr := .app2 .mul e f
-private abbrev ln (e : Expr) : Expr := .app1 .ln e
-private abbrev exp (e : Expr) : Expr := .app1 .exp e
-private abbrev pow (e f : Expr) : Expr := .pow e f
-private abbrev root (e f : Expr) : Expr := .app2 .root e f
-private abbrev sqrt (e : Expr) : Expr := root e (.int 2)
+abbrev Helpers.x : Expr := .var "x"
 
-private def repo : String := "OpenSymbolicRules/Algebra"
-private def rev : String := "e8152ba57aa7a10a270a1e9ed16f75bede335ad1"
+open OSR.Algebra.Helpers
+abbrev Helpers.z : Expr := .var "z"
+abbrev Helpers.a : Expr := .var "a"
+abbrev Helpers.b : Expr := .var "b"
+abbrev Helpers.c : Expr := .var "c"
+abbrev Helpers.p : Expr := .var "p"
+abbrev Helpers.q : Expr := .var "q"
+abbrev Helpers.zero : Expr := .int 0
+abbrev Helpers.one : Expr := .int 1
+abbrev Helpers.add (e f : Expr) : Expr := .app2 .add e f
+abbrev Helpers.sub (e f : Expr) : Expr := .app2 .sub e f
+abbrev Helpers.mul (e f : Expr) : Expr := .app2 .mul e f
+abbrev Helpers.ln (e : Expr) : Expr := .app1 .ln e
+abbrev Helpers.exp (e : Expr) : Expr := .app1 .exp e
+abbrev Helpers.pow (e f : Expr) : Expr := .pow e f
+abbrev Helpers.root (e f : Expr) : Expr := .app2 .root e f
+abbrev Helpers.sqrt (e : Expr) : Expr := root e (.int 2)
 
-private def migrated (legacy : String) (orig : List Source := []) : Provenance :=
+def Helpers.repo : String := "OpenSymbolicRules/Algebra"
+def Helpers.rev : String := "e8152ba57aa7a10a270a1e9ed16f75bede335ad1"
+
+def Helpers.migrated (legacy : String) (orig : List Source := []) : Provenance :=
   { method := .derived,
     sources := { name := repo, locator := legacy, revision := some rev, license := some "MIT" } :: orig }
 
@@ -634,7 +640,7 @@ theorem zeroMul_complex : zeroMul.Holds .complex := by
 
 /-! ## Catalogue -/
 
-private def domainFinding : String :=
+def Helpers.domainFinding : String :=
   "semantics: x * 0 = 0 and 0 * x = 0 discard x; under defined_pattern the pattern is required to be defined, so x is defined, and the rewrite can only enlarge the domain of definition, never change a value."
 
 /-- The Algebra catalogue, in v0.1 load order (= priority order). -/

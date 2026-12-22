@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp42HyperRules
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+module
+
+public import OSR.Handoff.Lp42HyperRules
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp42HyperRules
 

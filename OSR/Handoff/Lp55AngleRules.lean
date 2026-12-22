@@ -1,4 +1,8 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 namespace OSR.Lp55Angle
 open OSR OSR.Calculus
 

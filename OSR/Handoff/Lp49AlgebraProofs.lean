@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp49Algebra
-import OSR.Handoff.Lp49AlgebraKernels
+module
+
+public import OSR.Handoff.Lp49Algebra
+public import OSR.Handoff.Lp49AlgebraKernels
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp49Algebra OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
 namespace OSR.Lp49AlgebraProofs
 open Lean.Parser.Tactic
@@ -7,7 +11,9 @@ local syntax "project" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
-private def coeff0 : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "a") (.var "m")) (.int (-1)))
+def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff0 : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "a") (.var "m")) (.int (-1)))
+
+open OSR.Handoff.Lp49AlgebraProofs.Helpers
 
 theorem r1111c9Nondeg_weighted (I : Interp K) :
     WeightedStep I r1111c9Nondeg.conditions r1111c9Nondeg.body r1111c9Nondeg.integrals[0].2 coeff0 := by
@@ -37,7 +43,7 @@ theorem r1111c9Nondeg_real : r1111c9Nondeg.Holds .real := scaled (C:=coeff0) (by
 #print axioms r1111c9Nondeg_real
 theorem r1111c9Nondeg_complex : r1111c9Nondeg.Holds .complex := scaled (C:=coeff0) (by decide) (r1111c9Nondeg_weighted _)
 #print axioms r1111c9Nondeg_complex
-private def coeff1 : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "b") (.var "m")) (.int (-1)))
+def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff1 : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "b") (.var "m")) (.int (-1)))
 
 theorem r141c34Nondeg_weighted (I : Interp K) :
     WeightedStep I r141c34Nondeg.conditions r141c34Nondeg.body r141c34Nondeg.integrals[0].2 coeff1 := by
@@ -102,7 +108,7 @@ theorem r141c2Nondeg_real : r141c2Nondeg.Holds .real := single (r141c2Nondeg_wei
 #print axioms r141c2Nondeg_real
 theorem r141c2Nondeg_complex : r141c2Nondeg.Holds .complex := single (r141c2Nondeg_weighted _)
 #print axioms r141c2Nondeg_complex
-private def coeff3 : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "b") (.int (2))) (.int (-1)))
+def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff3 : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "b") (.int (2))) (.int (-1)))
 
 omit [CharZero K] in
 theorem r141c16Nondeg_weighted (I : Interp K) :
@@ -132,7 +138,7 @@ theorem r141c16Nondeg_real : r141c16Nondeg.Holds .real := scaled (C:=coeff3) (by
 
 theorem r141c16Nondeg_complex : r141c16Nondeg.Holds .complex := scaled (C:=coeff3) (by decide) (r141c16Nondeg_weighted _)
 #print axioms r141c16Nondeg_real
-private def coeff4 : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int (2)))) (.pow (.var "d") (.int (-1)))) (.var "m")
+def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4 : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int (2)))) (.pow (.var "d") (.int (-1)))) (.var "m")
 
 theorem r141c18_weighted  :
     WeightedStep Interp.real r141c18.conditions r141c18.body r141c18.integrals[0].2 coeff4 := by
@@ -172,7 +178,7 @@ theorem r141c18_weighted  :
 #print axioms r141c18_weighted
 theorem r141c18_real : r141c18.Holds .real := scaled (C:=coeff4) (by decide) (r141c18_weighted)
 #print axioms r141c18_real
-private def coeff5 : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int (2)))) (.pow (.var "c") (.int (-1)))) (.var "q")
+def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff5 : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int (2)))) (.pow (.var "c") (.int (-1)))) (.var "q")
 
 theorem r1221c9_weighted  :
     WeightedStep Interp.real r1221c9.conditions r1221c9.body r1221c9.integrals[0].2 coeff5 := by
@@ -211,7 +217,7 @@ theorem r1221c9_weighted  :
 #print axioms r1221c9_weighted
 theorem r1221c9_real : r1221c9.Holds .real := scaled (C:=coeff5) (by decide) (r1221c9_weighted)
 #print axioms r1221c9_real
-private def coeff6 : Expr := .pow (.app2 .mul (.var "e") (.pow (.var "g") (.int (-1)))) (.var "m")
+def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff6 : Expr := .pow (.app2 .mul (.var "e") (.pow (.var "g") (.int (-1)))) (.var "m")
 
 theorem r1129c3_weighted  :
     WeightedStep Interp.real r1129c3.conditions r1129c3.body r1129c3.integrals[0].2 coeff6 := by

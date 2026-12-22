@@ -1,5 +1,9 @@
-import OSR.Handoff.NextInvSupport
-import OSR.Handoff.ReauthProposals
+module
+
+public import OSR.Handoff.NextInvSupport
+public import OSR.Handoff.ReauthProposals
+
+@[expose] public section
 
 namespace OSR.Reauth
 open OSR OSR.Calculus OSR.SymDeriv OSR.NextInv OSR.BinomialProducts Filter Topology

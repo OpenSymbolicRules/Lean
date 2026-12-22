@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp50ElementaryApplicability
+module
+
+public import OSR.Handoff.Lp50ElementaryApplicability
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp50Elementary
 

@@ -1,4 +1,10 @@
-import OSR.IntegrationExpPower
+module
+
+public import OSR.IntegrationExpPower
+
+meta import OSR.IntegrationExpPower
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationExpPower
 

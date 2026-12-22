@@ -1,6 +1,10 @@
-import OSR.Handoff.ReauthProposals
-import OSR.RecLin
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
+module
+
+public import OSR.Handoff.ReauthProposals
+public import OSR.RecLin
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.Reauth

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec215
+module
+
+public import OSR.IntegrationRec215
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rule: `(f x)^m (d + e x^2)^q`, `m + 2 q + 2 = 0`
 

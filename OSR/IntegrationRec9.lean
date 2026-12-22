@@ -1,4 +1,8 @@
-import OSR.IntegrationRec8
+module
+
+public import OSR.IntegrationRec8
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): reductions dividing by a vanishing coefficient
@@ -28,10 +32,12 @@ namespace OSR.IntegrationRec9
 
 open OSR OSR.Calculus Filter Topology
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def Helpers.repo : String := "OpenSymbolicRules/Integration"
 
-private def migrated (legacy rubi : String) : Provenance :=
+open OSR.IntegrationRec9.Helpers
+def Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+
+def Helpers.migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },

@@ -1,4 +1,8 @@
-import OSR.IntegrationBounds
+module
+
+public import OSR.IntegrationBounds
+
+@[expose] public section
 
 /-! Counterexamples to the source records with the recovered RUBI guard bounds. -/
 namespace OSR.BoundsBX

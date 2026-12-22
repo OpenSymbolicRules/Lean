@@ -1,8 +1,18 @@
-import OSR.IntegrationRec203
-import OSR.IntegrationRec204
-import OSR.IntegrationRec205
-import OSR.IntegrationRec206
-import OSR.Semantics
+module
+
+public import OSR.IntegrationRec203
+public import OSR.IntegrationRec204
+public import OSR.IntegrationRec205
+public import OSR.IntegrationRec206
+public import OSR.Semantics
+
+meta import OSR.IntegrationRec203
+meta import OSR.IntegrationRec204
+meta import OSR.IntegrationRec205
+meta import OSR.IntegrationRec206
+meta import OSR.Semantics
+
+@[expose] public section
 
 /-! Tests for the order-free variant of RUBI 1.1.3.4 #28. -/
 

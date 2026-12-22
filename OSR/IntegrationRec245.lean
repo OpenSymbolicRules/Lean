@@ -1,4 +1,10 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Secant
+public import OSR.IntegrationNum1.Sine
+public import OSR.IntegrationNum1.Tangent
+
+@[expose] public section
 
 /-! # Strengthened trigonometric variants: algebraic splits and quotients
 

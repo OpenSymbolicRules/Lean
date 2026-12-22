@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp47NestedExponential
+module
+
+public import OSR.Handoff.Lp47NestedExponential
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp47NestedExponential
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]

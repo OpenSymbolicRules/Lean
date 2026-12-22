@@ -1,14 +1,20 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.IntegrationExpPower
 
-private abbrev v (s : String) : Expr := .var s
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev pow (a b : Expr) : Expr := .pow a b
-private abbrev inv (a : Expr) : Expr := pow a (.int (-1))
-private abbrev body : Expr := pow (pow (v "F") (mul (v "c")
+abbrev Helpers.v (s : String) : Expr := .var s
+
+open OSR.IntegrationExpPower.Helpers
+abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev Helpers.pow (a b : Expr) : Expr := .pow a b
+abbrev Helpers.inv (a : Expr) : Expr := pow a (.int (-1))
+abbrev Helpers.body : Expr := pow (pow (v "F") (mul (v "c")
   (add (v "a") (mul (v "b") (v "x"))))) (v "n")
 
 /-- RUBI 4.17.3.0 (pinned source), 2.3 #1, with its original independence condition. -/

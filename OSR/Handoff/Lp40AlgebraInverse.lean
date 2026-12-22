@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp40InverseChange
+module
+
+public import OSR.Handoff.Lp40InverseChange
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp40Algebra Filter Topology
 namespace OSR.Lp40AlgebraInverse
 open Lean.Parser.Tactic

@@ -1,4 +1,8 @@
-import OSR.SymDeriv
+module
+
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Linear combinations of residual antiderivatives
 

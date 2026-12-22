@@ -1,13 +1,19 @@
-import OSR.Handoff.SourceLinear
-import OSR.Handoff.Lp37TrigStrict
+module
+
+public import OSR.Handoff.SourceLinear
+public import OSR.Handoff.Lp37TrigStrict
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SourceLinear Filter Topology
 namespace OSR.Lp37TrigRepairs
 set_option maxHeartbeats 500000
 
-private def extra : Cond :=
+def _root_.OSR.Handoff.Lp37TrigRepairs.Helpers.extra : Cond :=
   .or (.ne (.var "f") (.int 0))
     (.ne (.app2 .add (.app2 .mul (.var "a") (.app1 .sin (.var "e"))) (.var "b")) (.int 0))
+
+open OSR.Handoff.Lp37TrigRepairs.Helpers
 
 @[local simp] private theorem readTwo : intValue? (2:ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
 @[local simp] private theorem readNegOne : intValue? (-1:ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)

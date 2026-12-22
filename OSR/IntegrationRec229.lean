@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rules: substitution by an integer power
 

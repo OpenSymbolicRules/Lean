@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Sine
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): proofs of strengthened variants checked numerically, thirty-fourth batch

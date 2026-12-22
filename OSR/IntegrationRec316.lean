@@ -1,4 +1,8 @@
-import OSR.IntegrationRec155
+module
+
+public import OSR.IntegrationRec155
+
+@[expose] public section
 
 /-! # RUBI 6.7.7 over the complex integer-power interpreter
 

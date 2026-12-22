@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp45RepeatedQuadratic
-import OSR.Handoff.Lp45RepeatedQuadraticKernel
-import OSR.SymDeriv
+module
+
+public import OSR.Handoff.Lp45RepeatedQuadratic
+public import OSR.Handoff.Lp45RepeatedQuadraticKernel
+public import OSR.SymDeriv
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp45RepeatedQuadratic

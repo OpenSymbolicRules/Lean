@@ -1,4 +1,10 @@
-import OSR.Handoff.FinalInverseSupport
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.Handoff.FinalInverseSupport
+
+@[expose] public section
 
 namespace OSR.FinalInverse
 open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology

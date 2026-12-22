@@ -1,4 +1,9 @@
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationNum1.Tangent
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.NextSecant

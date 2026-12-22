@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp50HyperRules
+module
+
+public import OSR.Handoff.Lp50HyperRules
+
+@[expose] public section
 open OSR OSR.Calculus
 namespace OSR.Lp50HyperRules
 abbrev root := Expr.app2 .root

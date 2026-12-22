@@ -1,4 +1,8 @@
-import OSR.IntegrationRec25
+module
+
+public import OSR.IntegrationRec25
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): the branch cut of the complex logarithm

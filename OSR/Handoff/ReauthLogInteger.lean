@@ -1,5 +1,9 @@
-import OSR.Handoff.ReauthLogLocal
-import OSR.Handoff.NextMiscRealLogsBase
+module
+
+public import OSR.Handoff.ReauthLogLocal
+public import OSR.Handoff.NextMiscRealLogsBase
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.ReauthLog

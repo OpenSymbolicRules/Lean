@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp48LogProportional
+module
+
+public import OSR.Handoff.Lp48LogProportional
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp48LogProportional
 variable {K : Type} [NontriviallyNormedField K]

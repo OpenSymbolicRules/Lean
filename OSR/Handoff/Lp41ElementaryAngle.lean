@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp41Elementary
+module
+
+public import OSR.Handoff.Lp41Elementary
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp41Elementary
@@ -67,7 +71,13 @@ theorem r474c5_real : r474c5.Holds .real := by
       rw [doubled] at d2
       have eq := Real.sin_sq_add_cos_sq (env "a" + env "b" * t)
       convert (d1.const_mul (1/2)).add ((d2.const_mul (1/2)).neg) using 1
-      all_goals first | (solve | ring) | linear_combination (match intValue? (env "p") with | some p => (env "g" * Real.sin (env "c" + env "d" * t)) ^ p | none => 0) * eq
+      all_goals first
+        | (solve | ring)
+        | cases hp : intValue? (env "p") with
+          | none => simp [hp] <;> ring
+          | some p =>
+            try simp only [hp]
+            linear_combination (env "g" * Real.sin (env "c" + env "d" * t)) ^ p * eq
 #print axioms r474c5_real
 
 theorem r474c32_real : r474c32.Holds .real := by
@@ -91,6 +101,12 @@ theorem r474c32_real : r474c32.Holds .real := by
       rw [doubled] at d2
       have eq := Real.sin_sq_add_cos_sq (env "a" + env "b" * t)
       convert (d1.const_mul (1/4)).add ((d2.const_mul (1/4)).neg) using 1
-      all_goals first | (solve | ring) | linear_combination (match intValue? (env "p") with | some p => (env "g" * Real.sin (env "c" + env "d" * t)) ^ p | none => 0) * (Real.cos (env "a" + env "b" * t))^2 * eq
+      all_goals first
+        | (solve | ring)
+        | cases hp : intValue? (env "p") with
+          | none => simp [hp] <;> ring
+          | some p =>
+            try simp only [hp]
+            linear_combination (env "g" * Real.sin (env "c" + env "d" * t)) ^ p * (Real.cos (env "a" + env "b" * t))^2 * eq
 #print axioms r474c32_real
 end OSR.Lp41Elementary

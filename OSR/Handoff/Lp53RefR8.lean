@@ -1,4 +1,8 @@
-import OSR.IntegrationRec91
+module
+
+public import OSR.IntegrationFindings
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): refutations of rules not considered before

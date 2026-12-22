@@ -1,6 +1,11 @@
-import OSR.Handoff.NextInvSupport
-import OSR.Handoff.Trig4Support
-import OSR.Handoff.TrinomialSupport
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.Handoff.NextInvSupport
+public import OSR.Handoff.Trig4Support
+public import OSR.Handoff.TrinomialSupport
+
+@[expose] public section
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.Trig4Proofs Filter Topology
 namespace OSR.NextMisc
 

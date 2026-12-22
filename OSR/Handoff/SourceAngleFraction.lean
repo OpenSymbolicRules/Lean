@@ -1,6 +1,10 @@
-import OSR.IntegrationRec173
-import OSR.IntegrationRec174
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationRec173
+public import OSR.IntegrationRec174
+public import OSR.SymDeriv
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.SourceAngleFraction

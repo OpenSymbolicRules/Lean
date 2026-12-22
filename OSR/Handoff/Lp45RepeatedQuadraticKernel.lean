@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp41ShiftedPower
-import Mathlib.Analysis.Calculus.Deriv.ZPow
+module
+
+public import OSR.Handoff.Lp41ShiftedPower
+public import Mathlib.Analysis.Calculus.Deriv.ZPow
+
+@[expose] public section
 
 namespace OSR.Lp45RepeatedQuadraticKernel
 open OSR.Lp41ShiftedPower

@@ -1,5 +1,9 @@
-import OSR.Handoff.FinalInverseSupport
-import OSR.Handoff.Next2ArcoshDomain
+module
+
+public import OSR.Handoff.FinalInverseSupport
+public import OSR.Handoff.Next2ArcoshDomain
+
+@[expose] public section
 
 namespace OSR.FinalInverse
 open OSR OSR.Calculus Filter Topology

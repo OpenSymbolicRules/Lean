@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.IntegrationRec215
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.IntegrationRec215
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rules with a reciprocal argument
 

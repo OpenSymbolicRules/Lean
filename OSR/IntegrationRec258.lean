@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Hyperbolic
+
+@[expose] public section
 
 /-! # Strengthened hyperbolic variants: even reductions of quotients
 

@@ -1,4 +1,8 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp42SquareSubstitution
 abbrev square := Expr.pow (.var "x") (.int 2)

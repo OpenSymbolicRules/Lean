@@ -1,8 +1,12 @@
-import OSR.Interp
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.Analysis.SpecialFunctions.Artanh
-import Mathlib.Analysis.Calculus.Deriv.Abs
+module
+
+public import OSR.Interp
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecialFunctions.Artanh
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+
+@[expose] public section
 
 open Filter Topology Set
 

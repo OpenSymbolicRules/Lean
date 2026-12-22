@@ -1,4 +1,10 @@
-import OSR
+module
+
+public import OSR
+
+meta import OSR
+
+@[expose] public section
 
 /-!
 # Calculus tests
@@ -99,13 +105,15 @@ private def rules : List CRule :=
 
 -- A rule with a substitution (`antiderivSubst`, v0.1 `Subst`):
 -- ∫ 2x cos(x²) dx = int(λx. cos x)(x²), an antiderivative of cos read at x².
-private def substTest : CRule where
+def Helpers.substTest : CRule where
   id := "test.subst"; shape := .antiderivSubst; x := "x"
   body := .app2 .mul (.app2 .mul (.int 2) (.var "x")) (.app1 .cos (.pow (.var "x") (.int 2)))
   result := .var "I1"
   integrals := [("I1", .app1 .cos (.var "x"))]
   substs := [("I1", .pow (.var "x") (.int 2))]
   priority := 0; description := "test"; provenance := { method := .derived, sources := [] }
+
+open OSRTest.Calculus.Helpers
 
 #guard substTest.recOk && substTest.conditionsOk
 -- The hole is exported as int(λx. cos x)(x²): its argument is the power, not x.

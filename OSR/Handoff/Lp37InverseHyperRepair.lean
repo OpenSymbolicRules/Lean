@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp37InverseHyper
+module
+
+public import OSR.Handoff.Lp37InverseHyper
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationBounds Filter Topology
 namespace OSR.Lp37InverseHyper

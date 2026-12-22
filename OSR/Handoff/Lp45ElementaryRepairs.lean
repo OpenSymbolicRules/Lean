@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp45Elementary
+module
+
+public import OSR.Handoff.Lp45Elementary
+
+@[expose] public section
 open OSR OSR.Calculus
 namespace OSR.Lp45Elementary
 

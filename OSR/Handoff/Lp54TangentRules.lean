@@ -1,4 +1,8 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 
 namespace OSR.Lp54Tangent
 open OSR OSR.Calculus

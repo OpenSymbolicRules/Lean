@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.Complex.ReImTopology
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.Complex.ReImTopology
+
+@[expose] public section
 
 /-! Witness for the nonzero-only neighbourhood guard of calculus.derivative.ln
 under the principal complex logarithm. This file uses the pinned Mathlib

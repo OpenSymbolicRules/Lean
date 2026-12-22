@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.TrinomialPrimitive
+module
+
+public import OSR.IntegrationNum1.TrinomialProducts
+public import OSR.TrinomialPrimitive
+
+@[expose] public section
 
 /-! Trinomial primitives with aligned integer exponents. The hypotheses on
 coefficients are used in the polynomial identity after taking a derivative. -/

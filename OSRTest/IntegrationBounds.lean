@@ -1,4 +1,10 @@
-import OSR.IntegrationBounds
+module
+
+public import OSR.IntegrationBounds
+
+meta import OSR.IntegrationBounds
+
+@[expose] public section
 
 open OSR OSR.Calculus
 

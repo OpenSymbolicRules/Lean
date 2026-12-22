@@ -1,7 +1,11 @@
-import OSR.Handoff.Lp46HyperRules
-import OSR.SymDeriv
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.Analysis.SpecialFunctions.Arsinh
+module
+
+public import OSR.Handoff.Lp46HyperRules
+public import OSR.SymDeriv
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+
+@[expose] public section
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.Lp46HyperRules
 set_option linter.unusedSimpArgs false

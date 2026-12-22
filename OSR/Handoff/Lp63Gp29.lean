@@ -1,6 +1,10 @@
-import OSR.IntegrationNum1
-import OSR.Handoff.Lp55QuadraticRules
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationFindings
+public import OSR.Handoff.Lp55QuadraticRules
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Explicit terms by the symbolic derivative
 
@@ -9,7 +13,7 @@ concrete interpretation: pointwise obligations at `t`, the derivative of the exp
 `SymDeriv.d`. -/
 
 namespace OSR.Lp63Gp29
-open OSR OSR.Calculus OSR.IntegrationNum1 OSR.Lp55Quadratic OSR.SymDeriv Filter Topology
+open OSR OSR.Calculus OSR.Lp55Quadratic OSR.SymDeriv Filter Topology
 
 /-- Over ℂ, a square root defined near `t` (radicand off the negative reals or zero) has its
 radicand off the cut at `t` unless the radicand has a double zero there: a radicand with a

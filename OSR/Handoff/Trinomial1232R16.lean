@@ -1,4 +1,9 @@
-import OSR.Handoff.TrinomialSupport
+module
+
+public import OSR.IntegrationNum1.TrinomialProducts
+public import OSR.Handoff.TrinomialSupport
+
+@[expose] public section
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.TrinomialProofs Filter Topology
 namespace OSR.TrinomialProofs
 theorem rubi1232r16Nondeg_real : rubi1232r16Nondeg.Holds .real := by

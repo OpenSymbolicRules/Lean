@@ -1,7 +1,11 @@
-import OSR.Handoff.Lp37LogBoundary
-import OSR.IntegrationRec111
-import OSR.IntegrationRec112
-import OSR.IntegrationRec114
+module
+
+public import OSR.Handoff.Lp37LogBoundary
+public import OSR.IntegrationRec111
+public import OSR.IntegrationRec112
+public import OSR.IntegrationRec114
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 open OSR.Lp37LogBoundary

@@ -1,5 +1,10 @@
-import OSR.Handoff.ReauthRealDerivatives
-import OSR.Handoff.NextInvSupport
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.Handoff.ReauthRealDerivatives
+public import OSR.Handoff.NextInvSupport
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
 namespace OSR.Next2Tanh

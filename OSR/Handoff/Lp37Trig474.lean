@@ -1,5 +1,9 @@
-import OSR.IntegrationRecovered
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationRecovered
+public import OSR.SymDeriv
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.Lp37Trig474

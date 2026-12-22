@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.InverseHyperbolic
+
+@[expose] public section
 
 namespace OSR.Next2Hyper.Corrected
 open OSR OSR.Calculus

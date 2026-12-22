@@ -1,5 +1,9 @@
-import OSR.IntegrationRec95
-import OSR.Handoff.Lp37LogBoundary
+module
+
+public import OSR.IntegrationRec95
+public import OSR.Handoff.Lp37LogBoundary
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRec95 OSR.Lp37LogBoundary Filter Topology
 namespace OSR.Lp37TrigCosXLog

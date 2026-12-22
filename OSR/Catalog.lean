@@ -1,5 +1,9 @@
-import OSR.Semantics
-import OSR.Rewrite
+module
+
+public import OSR.Semantics
+public import OSR.Rewrite
+
+@[expose] public section
 
 /-!
 # Rule catalogues

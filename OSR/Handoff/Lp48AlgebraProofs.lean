@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp48Algebra
-import OSR.Handoff.Lp48AlgebraKernels
+module
+
+public import OSR.Handoff.Lp48Algebra
+public import OSR.Handoff.Lp48AlgebraKernels
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp48Algebra OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels
 namespace OSR.Lp48AlgebraProofs
 open Lean.Parser.Tactic
@@ -7,8 +11,10 @@ local syntax "project" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
-private def coefficient : Expr :=
+def _root_.OSR.Handoff.Lp48AlgebraProofs.Helpers.coefficient : Expr :=
   .app2 .mul (.int 1) (.pow (.pow (.var "c") (.var "p")) (.int (-1)))
+
+open OSR.Handoff.Lp48AlgebraProofs.Helpers
 
 theorem r141c42_weighted (I : Interp K) :
     WeightedStep I r141c42.conditions r141c42.body r141c42.integrals[0].2 (.int 1) := by

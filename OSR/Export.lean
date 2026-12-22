@@ -1,4 +1,8 @@
-import OSR.Catalog
+module
+
+public import OSR.Catalog
+
+@[expose] public section
 
 /-!
 # OSR v1 interchange encoding
@@ -65,9 +69,11 @@ structure BuildInfo where
   sourceDigest : String
   deriving Repr
 
-private def str (s : String) : Json := Json.str s
-private def strs (l : List String) : Json := Json.arr (l.map Json.str).toArray
-private def opt (k : String) (v : Option String) : List (String × Json) :=
+def Helpers.str (s : String) : Json := Json.str s
+
+open OSR.Export.Helpers
+def Helpers.strs (l : List String) : Json := Json.arr (l.map Json.str).toArray
+def Helpers.opt (k : String) (v : Option String) : List (String × Json) :=
   match v with
   | some s => [(k, Json.str s)]
   | none => []

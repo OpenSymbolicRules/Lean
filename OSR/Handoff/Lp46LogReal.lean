@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp46LogSubstitution
-import OSR.Handoff.Lp46LogChain
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import OSR.Handoff.Lp46LogSubstitution
+public import OSR.Handoff.Lp46LogChain
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp46LogSubstitution

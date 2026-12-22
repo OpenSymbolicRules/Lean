@@ -1,4 +1,8 @@
-import OSR.Handoff.FinalRadicalChart
+module
+
+public import OSR.Handoff.FinalRadicalChart
+
+@[expose] public section
 open Filter Topology
 namespace OSR.FinalRadicalChart
 

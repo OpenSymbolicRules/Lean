@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.TrinomialProducts
+
+@[expose] public section
 
 /-! # Strengthened trigonometric variants: explicit terms with powers plus a residual integral
 

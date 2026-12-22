@@ -1,10 +1,17 @@
-import OSR.Handoff.Next2Samples
+module
+
+public import OSR.IntegrationNum1.Sine
+public import OSR.Handoff.Next2Samples
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Next2Samples
 
-private def trigParam : String → ℝ
+def _root_.OSR.Handoff.Next2PriorSamples.Helpers.trigParam : String → ℝ
   | "m" => -1 | "n" => 0 | "e" => 0 | _ => 1
+
+open OSR.Handoff.Next2PriorSamples.Helpers
 
 private theorem cos_near : ∀ᶠ w in 𝓝 (0:ℝ), Real.cos w ≠ 0 :=
   Real.continuous_cos.continuousAt.eventually_ne (by simp)

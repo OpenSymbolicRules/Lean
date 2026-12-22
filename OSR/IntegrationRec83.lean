@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.IntegrationRec7
+module
+
+public import OSR.IntegrationNum1.MiscTrigonometric
+public import OSR.IntegrationRec7
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): proofs of strengthened variants checked numerically, thirty-fifth batch

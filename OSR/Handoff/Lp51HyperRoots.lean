@@ -1,7 +1,11 @@
-import OSR.Handoff.Lp51HyperRules
-import OSR.Handoff.Lp51HyperRootKernel
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Analysis.SpecialFunctions.Arsinh
+module
+
+public import OSR.Handoff.Lp51HyperRules
+public import OSR.Handoff.Lp51HyperRootKernel
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp51HyperRules
 set_option linter.unusedSimpArgs false

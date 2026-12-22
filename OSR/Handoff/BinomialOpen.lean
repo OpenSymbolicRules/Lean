@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationFindings
+public import OSR.SymDeriv
+
+@[expose] public section
 
 namespace OSR.BinomialProducts
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology

@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp47AlgebraWeighted
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+module
+
+public import OSR.Handoff.Lp47AlgebraWeighted
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
 namespace OSR.Lp49LogSwap
 abbrev v := Expr.var

@@ -1,5 +1,9 @@
-import OSR.Handoff.Next2HyperProposals
-import OSR.Handoff.ReauthRealDerivatives
+module
+
+public import OSR.Handoff.Next2HyperProposals
+public import OSR.Handoff.ReauthRealDerivatives
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Next2Hyper

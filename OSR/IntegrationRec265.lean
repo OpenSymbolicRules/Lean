@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+
+@[expose] public section
 
 /-! # Strengthened trigonometric variants: residual integrals with shifted powers
 

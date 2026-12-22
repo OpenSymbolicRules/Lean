@@ -1,304 +1,308 @@
-import OSR.Calculus
-import OSR.Handoff.Lp39NewAlgebra
-import OSR.Handoff.SourceLogProjection
-import OSR.Handoff.Lp39AlgebraFalse
-import OSR.Handoff.Lp39AlgebraRepairs
-import OSR.Handoff.Lp39Elementary
-import OSR.Handoff.Lp39ElementaryProofs
-import OSR.Handoff.Lp39HyperIdentity
-import OSR.Handoff.Lp39HyperRules
-import OSR.Handoff.Lp39HyperProofs
-import OSR.Handoff.Lp39IntegerFactors
-import OSR.Handoff.Lp39QuarticSubst
-import OSR.Handoff.Lp39ScaledPower
-import OSR.Handoff.Lp40Algebra
-import OSR.Handoff.Lp40AlgebraFolds
-import OSR.Handoff.Lp40InverseChange
-import OSR.Handoff.Lp40AlgebraInverse
-import OSR.Handoff.Lp40HyperRules
-import OSR.Handoff.Lp40HyperBase
-import OSR.Handoff.Lp40HyperReciprocal
-import OSR.Handoff.Lp40Elementary
-import OSR.Handoff.Lp40ElementaryExtra
-import OSR.Handoff.Lp40ElementaryExamples
-import OSR.Handoff.Lp40ElementaryDoubleAngle
-import OSR.Handoff.Lp40ElementaryProofs
-import OSR.Handoff.Lp40ElementarySubst
-import OSR.Handoff.Lp40ElementarySubstProof
-import OSR.Handoff.Lp41Algebra
-import OSR.Handoff.Lp41AlgebraInverse
-import OSR.Handoff.Lp41ShiftedPower
-import OSR.Handoff.Lp41AlgebraLinear
-import OSR.Handoff.Lp41AlgebraRefutations
-import OSR.Handoff.Lp41AlgebraRepairs
-import OSR.Handoff.Lp41Elementary
-import OSR.Handoff.Lp41ElementaryAlgebra
-import OSR.Handoff.Lp41ElementaryAngle
-import OSR.Handoff.Lp41HyperRules
-import OSR.Handoff.ReauthRealDerivatives
-import OSR.Handoff.Lp41HyperAngles
-import OSR.Handoff.Lp41HyperProofs
-import OSR.Handoff.SourceWitness
-import OSR.Handoff.Lp41HyperSamples
-import OSR.Handoff.Lp42Algebra
-import OSR.Handoff.Lp42AlgebraCounterexample
-import OSR.Handoff.Lp42SquareSubstitution
-import OSR.Handoff.Lp42OddWeight
-import OSR.Handoff.Lp42AlgebraScale
-import OSR.Handoff.Lp42AlgebraSquares
-import OSR.Handoff.Lp42Elementary
-import OSR.Handoff.Lp42ElementarySupport
-import OSR.Handoff.Lp42ElementaryIdentities
-import OSR.Handoff.Lp42ElementaryProofs
-import OSR.Handoff.Lp42ElementaryWitnesses
-import OSR.Handoff.Lp42HyperRules
-import OSR.Handoff.Lp42HyperLogs
-import OSR.Handoff.Lp42HyperAngles
-import OSR.Handoff.Lp42HyperRadical
-import OSR.Handoff.Lp42HyperSamples
-import OSR.Handoff.Lp42HyperSign
-import OSR.Handoff.Lp42HyperSplit
-import OSR.Handoff.Lp43Algebra
-import OSR.Handoff.Lp43AlgebraCounterexample
-import OSR.Handoff.Lp43AlgebraRoots
-import OSR.Handoff.Lp43AlgebraSplits
-import OSR.Handoff.Lp43Elementary
-import OSR.Handoff.Lp43ElementaryTriple
-import OSR.Handoff.Lp43ElementaryIdentities
-import OSR.Handoff.Lp43ElementaryProofs
-import OSR.Handoff.Lp43ElementarySubst
-import OSR.Handoff.Lp43ElementaryWitnesses
-import OSR.Handoff.Lp43HyperRules
-import OSR.Handoff.Lp43HyperLogs
-import OSR.Handoff.Lp43HyperKernels
-import OSR.Handoff.Lp43HyperMonomial
-import OSR.Handoff.Lp43HyperRatio
-import OSR.Handoff.Lp43HyperSamples
-import OSR.Handoff.Lp43HyperSign
-import OSR.Handoff.Lp43HyperExp
-import OSR.Handoff.Lp43HyperWaves
-import OSR.Handoff.Lp44Algebra
-import OSR.Handoff.Lp44AlgebraCounterexamples
-import OSR.Handoff.Lp44AlgebraProofs
-import OSR.Handoff.Lp44Elementary
-import OSR.Handoff.Lp44ElementaryRepairs
-import OSR.Handoff.Lp44ElementaryProducts
-import OSR.Handoff.Lp44ElementarySine
-import OSR.Handoff.Lp44ElementaryWitnesses
-import OSR.Handoff.Lp44HyperRules
-import OSR.Handoff.Lp44HyperParts
-import OSR.Handoff.Lp44HyperSubst
-import OSR.Handoff.Lp45Algebra
-import OSR.Handoff.Lp45AlgebraProofs
-import OSR.Handoff.Lp45AlgebraWitnesses
-import OSR.Handoff.Lp45Elementary
-import OSR.Handoff.Lp45ElementaryPowers
-import OSR.Handoff.Lp45ElementaryRepairs
-import OSR.Handoff.Lp45ElementaryRec11
-import OSR.Handoff.Lp45ElementaryRec21
-import OSR.Handoff.Lp45ElementaryRec34
-import OSR.Handoff.Lp45ElementarySecants
-import OSR.Handoff.Lp45ElementaryWitnesses
-import OSR.Handoff.Lp45HyperRules
-import OSR.Handoff.Lp45HyperAffine
-import OSR.Handoff.Lp45HyperDivision
-import OSR.Handoff.Lp45HyperParts
-import OSR.Handoff.Lp45RepeatedQuadratic
-import OSR.Handoff.Lp45RepeatedQuadraticCases
-import OSR.Handoff.Lp45RepeatedQuadraticKernel
-import OSR.Handoff.Lp45RepeatedQuadraticProof
-import OSR.Handoff.Lp46Algebra
-import OSR.Handoff.Lp46AlgebraKernels
-import OSR.Handoff.Lp46AlgebraProofs
-import OSR.Handoff.Lp46AlgebraWitnesses
-import OSR.Handoff.Lp46Elementary
-import OSR.Handoff.Lp46ElementaryRepairs
-import OSR.Handoff.Lp46ElementarySlopes
-import OSR.Handoff.Lp46ElementaryBinomials
-import OSR.Handoff.Lp46ElementaryProducts
-import OSR.Handoff.Lp46ElementaryWitnesses
-import OSR.Handoff.Lp46HyperRules
-import OSR.Handoff.Lp46HyperAffine
-import OSR.Handoff.Lp46HyperDivision
-import OSR.Handoff.Lp46HyperRefutations
-import OSR.Handoff.Lp46LogSubstitution
-import OSR.Handoff.Lp46LogBranch
-import OSR.Handoff.Lp46LogChain
-import OSR.Handoff.Lp46LogReal
-import OSR.Handoff.Lp47Algebra
-import OSR.Handoff.Lp47AlgebraWeighted
-import OSR.Handoff.Lp47AlgebraProofs
-import OSR.Handoff.Lp47AlgebraWitnesses
-import OSR.Handoff.Lp47Elementary
-import OSR.Handoff.Lp47ElementaryRepairs
-import OSR.Handoff.Lp47ElementaryPole
-import OSR.Handoff.Lp47ElementaryPowers
-import OSR.Handoff.Lp47ElementaryProducts
-import OSR.Handoff.Lp47ElementaryWitnesses
-import OSR.Handoff.Lp47HyperRules
-import OSR.Handoff.Lp47HyperLog
-import OSR.Handoff.Lp47HyperQuadratic
-import OSR.Handoff.Lp47NestedExponential
-import OSR.Handoff.Lp47NestedRefutation
-import OSR.Handoff.Lp48Algebra
-import OSR.Handoff.Lp48AlgebraKernels
-import OSR.Handoff.Lp48AlgebraProofs
-import OSR.Handoff.Lp48AlgebraWitnesses
-import OSR.Handoff.Lp48Elementary
-import OSR.Handoff.Lp48ElementaryRepairs
-import OSR.Handoff.Lp48ElementaryLinear
-import OSR.Handoff.Lp48ElementaryQuadratic
-import OSR.Handoff.Lp48ElementaryWitnesses
-import OSR.Handoff.Lp48HyperRules
-import OSR.Handoff.Lp48HyperLog
-import OSR.Handoff.Lp48HyperQuadratic
-import OSR.Handoff.Lp48HyperRoots
-import OSR.Handoff.Lp48LogProportional
-import OSR.Handoff.Lp48LogBoundary
-import OSR.Handoff.Lp48LogTransfer
-import OSR.Handoff.Lp49Algebra
-import OSR.Handoff.Lp49AlgebraKernels
-import OSR.Handoff.Lp49AlgebraProofs
-import OSR.Handoff.Lp49AlgebraWitnesses
-import OSR.Handoff.Lp49Elementary
-import OSR.Handoff.Lp49ElementaryReal
-import OSR.Handoff.Lp49HyperProducts
-import OSR.Handoff.Lp49HyperDouble
-import OSR.Handoff.Lp49ElementaryProducts
-import OSR.Handoff.Lp49ElementaryQuotients
-import OSR.Handoff.Lp49ElementaryTangent
-import OSR.Handoff.Lp49ElementaryWitnesses
-import OSR.Handoff.Lp49LogSwap
-import OSR.Handoff.Lp49ExpSplit
-import OSR.Handoff.Lp49ExpSplitBoundary
-import OSR.Handoff.Lp49HyperRules
-import OSR.Handoff.Lp49HyperBalance
-import OSR.Handoff.Lp49HyperRoot
-import OSR.Handoff.Lp49HyperSubst
-import OSR.Handoff.Lp49LogSwapBoundary
-import OSR.Handoff.Lp50Algebra
-import OSR.Handoff.Lp48AlgebraNecessity
-import OSR.Handoff.Lp50AlgebraProofs
-import OSR.Handoff.Lp50AlgebraWitnesses
-import OSR.Handoff.Lp50Elementary
-import OSR.Handoff.Lp50ElementaryRepairs
-import OSR.Handoff.Lp50ElementaryApplicability
-import OSR.Handoff.Lp50ElementaryCircular
-import OSR.Handoff.Lp50ElementaryCot
-import OSR.Handoff.Lp50ElementaryExp
-import OSR.Handoff.Lp50ElementaryTan1
-import OSR.Handoff.Lp50ElementaryTan2
-import OSR.Handoff.Lp50ElementaryTan3
-import OSR.Handoff.Lp50ElementaryTan4
-import OSR.Handoff.Lp50ElementaryTan5
-import OSR.Handoff.Lp50ElementaryWitnesses
-import OSR.Handoff.Lp50HyperRules
-import OSR.Handoff.Lp40HyperIdentities
-import OSR.Handoff.Lp50HyperAngleExp
-import OSR.Handoff.Lp50HyperEmpty
-import OSR.Handoff.Lp50HyperProducts
-import OSR.Handoff.Lp50HyperExp
-import OSR.Handoff.Lp50HyperOddRules
-import OSR.Handoff.Lp50HyperOddSubst
-import OSR.Handoff.Lp50HyperQuotients
-import OSR.Handoff.Lp50HyperRefutations
-import OSR.Handoff.Lp50HyperSubst
-import OSR.Handoff.Lp50ProductWitnesses
-import OSR.Handoff.Lp51Algebra
-import OSR.Handoff.Lp51AlgebraEmpty
-import OSR.Handoff.Lp51AlgebraProofs
-import OSR.Handoff.Lp51AlgebraWitnesses
-import OSR.Handoff.Lp51Elementary
-import OSR.Handoff.Lp51ElementaryKernel
-import OSR.Handoff.Lp51ElementaryTangent
-import OSR.Handoff.Lp51HyperRules
-import OSR.Handoff.Lp51HyperBoundaries
-import OSR.Handoff.Lp51HyperRootKernel
-import OSR.Handoff.Lp51HyperRoots
-import OSR.Handoff.Lp52Algebra
-import OSR.Handoff.Lp52AlgebraBounds
-import OSR.Handoff.Lp52AlgebraPower
-import OSR.Handoff.Lp52Elementary
-import OSR.Handoff.Lp52ElementaryRepairs
-import OSR.Handoff.Lp52ElementaryNested1
-import OSR.Handoff.Lp52ElementaryNested2
-import OSR.Handoff.Lp52ElementaryRoot1
-import OSR.Handoff.Lp52ElementaryRoot2
-import OSR.Handoff.Lp52ElementaryRoot3
-import OSR.Handoff.Lp52ElementaryRoot4
-import OSR.Handoff.Lp52ElementaryRoot5
-import OSR.Handoff.Lp52ElementaryRoot6
-import OSR.Handoff.Lp52ElementaryWitnesses
-import OSR.Handoff.Lp52HyperRules
-import OSR.Handoff.Lp52HyperBoundaries
-import OSR.Handoff.Lp52HyperKernel
-import OSR.Handoff.Lp52HyperRoots
-import OSR.Handoff.Lp52LogWeights
-import OSR.Handoff.Lp52LogBoundary
-import OSR.Handoff.Lp52LogScale
-import OSR.Handoff.Lp52LogKernel
-import OSR.Handoff.Lp52LogExp
-import OSR.Handoff.Lp53RefR1
-import OSR.Handoff.Lp53RefR2
-import OSR.Handoff.Lp53RefR3
-import OSR.Handoff.Lp53RefR4
-import OSR.Handoff.Lp53RefR5
-import OSR.Handoff.Lp53RefR6
-import OSR.Handoff.Lp53RefR7
-import OSR.Handoff.Lp53RefR8
-import OSR.Handoff.Lp53RefS1
-import OSR.Handoff.Lp53RepeatedQuadratic
-import OSR.Handoff.Lp53QuadraticRepair
-import OSR.Handoff.Lp54AngleRules
-import OSR.Handoff.Lp54AngleProofs
-import OSR.Handoff.Lp54AngleDomains
-import OSR.Handoff.Lp54TangentRules
-import OSR.Handoff.Lp54TangentDomains
-import OSR.Handoff.Lp54QuadraticRules
-import OSR.Handoff.Lp54QuadraticDerivatives
-import OSR.Handoff.Lp54QuadraticProofs
-import OSR.Handoff.Lp54QuadraticBounds
-import OSR.Handoff.Lp55QuadraticRules
-import OSR.Handoff.Lp55QuadraticKernels
-import OSR.Handoff.Lp55QuadraticProofs
-import OSR.Handoff.Lp55QuadraticWitnesses
-import OSR.Handoff.Lp55AngleRules
-import OSR.Handoff.Lp55AngleProofs
-import OSR.Handoff.Lp55AngleWitnesses
-import OSR.Handoff.Lp43PhaseShift
-import OSR.Handoff.Lp56Rules
-import OSR.Handoff.Lp56Proofs
-import OSR.Handoff.Lp56Domains
-import OSR.Handoff.Lp56HyperRules
-import OSR.Handoff.Lp56Coth
-import OSR.Handoff.Lp56Quadratic
-import OSR.Handoff.Lp56QuadraticDomain
-import OSR.Handoff.Lp56ShiftRules
-import OSR.Handoff.Lp56Shift
-import OSR.Handoff.Lp56ShiftDomain
-import OSR.Handoff.Lp60Cx1
-import OSR.Handoff.Lp60Cx2
-import OSR.Handoff.Lp60Cx3
-import OSR.Handoff.Lp60Cx4
-import OSR.Handoff.Lp60Cx5
-import OSR.Handoff.Lp60Cx6
-import OSR.Handoff.Lp60Cx7
-import OSR.Handoff.Lp60Cx8
-import OSR.Handoff.Lp62Cx1
-import OSR.Handoff.Lp62Cx2
-import OSR.Handoff.Lp62Cx3
-import OSR.Handoff.Lp62Cx4
-import OSR.Handoff.Lp62Cx5
-import OSR.Handoff.Lp62Cx6
-import OSR.Handoff.Lp62Cx7
-import OSR.Handoff.Lp62Cx8
-import OSR.Handoff.Lp63Gp28
-import OSR.Handoff.Lp63Gp29
-import OSR.Handoff.Lp64Cx1
-import OSR.Handoff.Lp64Cx3
-import OSR.Handoff.Lp66Cx1
-import OSR.Handoff.Lp66Cx2
-import OSR.Handoff.Lp66Cx3
+module
+
+public import OSR.Calculus
+public import OSR.Handoff.Lp39NewAlgebra
+public import OSR.Handoff.SourceLogProjection
+public import OSR.Handoff.Lp39AlgebraFalse
+public import OSR.Handoff.Lp39AlgebraRepairs
+public import OSR.Handoff.Lp39Elementary
+public import OSR.Handoff.Lp39ElementaryProofs
+public import OSR.Handoff.Lp39HyperIdentity
+public import OSR.Handoff.Lp39HyperRules
+public import OSR.Handoff.Lp39HyperProofs
+public import OSR.Handoff.Lp39IntegerFactors
+public import OSR.Handoff.Lp39QuarticSubst
+public import OSR.Handoff.Lp39ScaledPower
+public import OSR.Handoff.Lp40Algebra
+public import OSR.Handoff.Lp40AlgebraFolds
+public import OSR.Handoff.Lp40InverseChange
+public import OSR.Handoff.Lp40AlgebraInverse
+public import OSR.Handoff.Lp40HyperRules
+public import OSR.Handoff.Lp40HyperBase
+public import OSR.Handoff.Lp40HyperReciprocal
+public import OSR.Handoff.Lp40Elementary
+public import OSR.Handoff.Lp40ElementaryExtra
+public import OSR.Handoff.Lp40ElementaryExamples
+public import OSR.Handoff.Lp40ElementaryDoubleAngle
+public import OSR.Handoff.Lp40ElementaryProofs
+public import OSR.Handoff.Lp40ElementarySubst
+public import OSR.Handoff.Lp40ElementarySubstProof
+public import OSR.Handoff.Lp41Algebra
+public import OSR.Handoff.Lp41AlgebraInverse
+public import OSR.Handoff.Lp41ShiftedPower
+public import OSR.Handoff.Lp41AlgebraLinear
+public import OSR.Handoff.Lp41AlgebraRefutations
+public import OSR.Handoff.Lp41AlgebraRepairs
+public import OSR.Handoff.Lp41Elementary
+public import OSR.Handoff.Lp41ElementaryAlgebra
+public import OSR.Handoff.Lp41ElementaryAngle
+public import OSR.Handoff.Lp41HyperRules
+public import OSR.Handoff.ReauthRealDerivatives
+public import OSR.Handoff.Lp41HyperAngles
+public import OSR.Handoff.Lp41HyperProofs
+public import OSR.Handoff.SourceWitness
+public import OSR.Handoff.Lp41HyperSamples
+public import OSR.Handoff.Lp42Algebra
+public import OSR.Handoff.Lp42AlgebraCounterexample
+public import OSR.Handoff.Lp42SquareSubstitution
+public import OSR.Handoff.Lp42OddWeight
+public import OSR.Handoff.Lp42AlgebraScale
+public import OSR.Handoff.Lp42AlgebraSquares
+public import OSR.Handoff.Lp42Elementary
+public import OSR.Handoff.Lp42ElementarySupport
+public import OSR.Handoff.Lp42ElementaryIdentities
+public import OSR.Handoff.Lp42ElementaryProofs
+public import OSR.Handoff.Lp42ElementaryWitnesses
+public import OSR.Handoff.Lp42HyperRules
+public import OSR.Handoff.Lp42HyperLogs
+public import OSR.Handoff.Lp42HyperAngles
+public import OSR.Handoff.Lp42HyperRadical
+public import OSR.Handoff.Lp42HyperSamples
+public import OSR.Handoff.Lp42HyperSign
+public import OSR.Handoff.Lp42HyperSplit
+public import OSR.Handoff.Lp43Algebra
+public import OSR.Handoff.Lp43AlgebraCounterexample
+public import OSR.Handoff.Lp43AlgebraRoots
+public import OSR.Handoff.Lp43AlgebraSplits
+public import OSR.Handoff.Lp43Elementary
+public import OSR.Handoff.Lp43ElementaryTriple
+public import OSR.Handoff.Lp43ElementaryIdentities
+public import OSR.Handoff.Lp43ElementaryProofs
+public import OSR.Handoff.Lp43ElementarySubst
+public import OSR.Handoff.Lp43ElementaryWitnesses
+public import OSR.Handoff.Lp43HyperRules
+public import OSR.Handoff.Lp43HyperLogs
+public import OSR.Handoff.Lp43HyperKernels
+public import OSR.Handoff.Lp43HyperMonomial
+public import OSR.Handoff.Lp43HyperRatio
+public import OSR.Handoff.Lp43HyperSamples
+public import OSR.Handoff.Lp43HyperSign
+public import OSR.Handoff.Lp43HyperExp
+public import OSR.Handoff.Lp43HyperWaves
+public import OSR.Handoff.Lp44Algebra
+public import OSR.Handoff.Lp44AlgebraCounterexamples
+public import OSR.Handoff.Lp44AlgebraProofs
+public import OSR.Handoff.Lp44Elementary
+public import OSR.Handoff.Lp44ElementaryRepairs
+public import OSR.Handoff.Lp44ElementaryProducts
+public import OSR.Handoff.Lp44ElementarySine
+public import OSR.Handoff.Lp44ElementaryWitnesses
+public import OSR.Handoff.Lp44HyperRules
+public import OSR.Handoff.Lp44HyperParts
+public import OSR.Handoff.Lp44HyperSubst
+public import OSR.Handoff.Lp45Algebra
+public import OSR.Handoff.Lp45AlgebraProofs
+public import OSR.Handoff.Lp45AlgebraWitnesses
+public import OSR.Handoff.Lp45Elementary
+public import OSR.Handoff.Lp45ElementaryPowers
+public import OSR.Handoff.Lp45ElementaryRepairs
+public import OSR.Handoff.Lp45ElementaryRec11
+public import OSR.Handoff.Lp45ElementaryRec21
+public import OSR.Handoff.Lp45ElementaryRec34
+public import OSR.Handoff.Lp45ElementarySecants
+public import OSR.Handoff.Lp45ElementaryWitnesses
+public import OSR.Handoff.Lp45HyperRules
+public import OSR.Handoff.Lp45HyperAffine
+public import OSR.Handoff.Lp45HyperDivision
+public import OSR.Handoff.Lp45HyperParts
+public import OSR.Handoff.Lp45RepeatedQuadratic
+public import OSR.Handoff.Lp45RepeatedQuadraticCases
+public import OSR.Handoff.Lp45RepeatedQuadraticKernel
+public import OSR.Handoff.Lp45RepeatedQuadraticProof
+public import OSR.Handoff.Lp46Algebra
+public import OSR.Handoff.Lp46AlgebraKernels
+public import OSR.Handoff.Lp46AlgebraProofs
+public import OSR.Handoff.Lp46AlgebraWitnesses
+public import OSR.Handoff.Lp46Elementary
+public import OSR.Handoff.Lp46ElementaryRepairs
+public import OSR.Handoff.Lp46ElementarySlopes
+public import OSR.Handoff.Lp46ElementaryBinomials
+public import OSR.Handoff.Lp46ElementaryProducts
+public import OSR.Handoff.Lp46ElementaryWitnesses
+public import OSR.Handoff.Lp46HyperRules
+public import OSR.Handoff.Lp46HyperAffine
+public import OSR.Handoff.Lp46HyperDivision
+public import OSR.Handoff.Lp46HyperRefutations
+public import OSR.Handoff.Lp46LogSubstitution
+public import OSR.Handoff.Lp46LogBranch
+public import OSR.Handoff.Lp46LogChain
+public import OSR.Handoff.Lp46LogReal
+public import OSR.Handoff.Lp47Algebra
+public import OSR.Handoff.Lp47AlgebraWeighted
+public import OSR.Handoff.Lp47AlgebraProofs
+public import OSR.Handoff.Lp47AlgebraWitnesses
+public import OSR.Handoff.Lp47Elementary
+public import OSR.Handoff.Lp47ElementaryRepairs
+public import OSR.Handoff.Lp47ElementaryPole
+public import OSR.Handoff.Lp47ElementaryPowers
+public import OSR.Handoff.Lp47ElementaryProducts
+public import OSR.Handoff.Lp47ElementaryWitnesses
+public import OSR.Handoff.Lp47HyperRules
+public import OSR.Handoff.Lp47HyperLog
+public import OSR.Handoff.Lp47HyperQuadratic
+public import OSR.Handoff.Lp47NestedExponential
+public import OSR.Handoff.Lp47NestedRefutation
+public import OSR.Handoff.Lp48Algebra
+public import OSR.Handoff.Lp48AlgebraKernels
+public import OSR.Handoff.Lp48AlgebraProofs
+public import OSR.Handoff.Lp48AlgebraWitnesses
+public import OSR.Handoff.Lp48Elementary
+public import OSR.Handoff.Lp48ElementaryRepairs
+public import OSR.Handoff.Lp48ElementaryLinear
+public import OSR.Handoff.Lp48ElementaryQuadratic
+public import OSR.Handoff.Lp48ElementaryWitnesses
+public import OSR.Handoff.Lp48HyperRules
+public import OSR.Handoff.Lp48HyperLog
+public import OSR.Handoff.Lp48HyperQuadratic
+public import OSR.Handoff.Lp48HyperRoots
+public import OSR.Handoff.Lp48LogProportional
+public import OSR.Handoff.Lp48LogBoundary
+public import OSR.Handoff.Lp48LogTransfer
+public import OSR.Handoff.Lp49Algebra
+public import OSR.Handoff.Lp49AlgebraKernels
+public import OSR.Handoff.Lp49AlgebraProofs
+public import OSR.Handoff.Lp49AlgebraWitnesses
+public import OSR.Handoff.Lp49Elementary
+public import OSR.Handoff.Lp49ElementaryReal
+public import OSR.Handoff.Lp49HyperProducts
+public import OSR.Handoff.Lp49HyperDouble
+public import OSR.Handoff.Lp49ElementaryProducts
+public import OSR.Handoff.Lp49ElementaryQuotients
+public import OSR.Handoff.Lp49ElementaryTangent
+public import OSR.Handoff.Lp49ElementaryWitnesses
+public import OSR.Handoff.Lp49LogSwap
+public import OSR.Handoff.Lp49ExpSplit
+public import OSR.Handoff.Lp49ExpSplitBoundary
+public import OSR.Handoff.Lp49HyperRules
+public import OSR.Handoff.Lp49HyperBalance
+public import OSR.Handoff.Lp49HyperRoot
+public import OSR.Handoff.Lp49HyperSubst
+public import OSR.Handoff.Lp49LogSwapBoundary
+public import OSR.Handoff.Lp50Algebra
+public import OSR.Handoff.Lp48AlgebraNecessity
+public import OSR.Handoff.Lp50AlgebraProofs
+public import OSR.Handoff.Lp50AlgebraWitnesses
+public import OSR.Handoff.Lp50Elementary
+public import OSR.Handoff.Lp50ElementaryRepairs
+public import OSR.Handoff.Lp50ElementaryApplicability
+public import OSR.Handoff.Lp50ElementaryCircular
+public import OSR.Handoff.Lp50ElementaryCot
+public import OSR.Handoff.Lp50ElementaryExp
+public import OSR.Handoff.Lp50ElementaryTan1
+public import OSR.Handoff.Lp50ElementaryTan2
+public import OSR.Handoff.Lp50ElementaryTan3
+public import OSR.Handoff.Lp50ElementaryTan4
+public import OSR.Handoff.Lp50ElementaryTan5
+public import OSR.Handoff.Lp50ElementaryWitnesses
+public import OSR.Handoff.Lp50HyperRules
+public import OSR.Handoff.Lp40HyperIdentities
+public import OSR.Handoff.Lp50HyperAngleExp
+public import OSR.Handoff.Lp50HyperEmpty
+public import OSR.Handoff.Lp50HyperProducts
+public import OSR.Handoff.Lp50HyperExp
+public import OSR.Handoff.Lp50HyperOddRules
+public import OSR.Handoff.Lp50HyperOddSubst
+public import OSR.Handoff.Lp50HyperQuotients
+public import OSR.Handoff.Lp50HyperRefutations
+public import OSR.Handoff.Lp50HyperSubst
+public import OSR.Handoff.Lp50ProductWitnesses
+public import OSR.Handoff.Lp51Algebra
+public import OSR.Handoff.Lp51AlgebraEmpty
+public import OSR.Handoff.Lp51AlgebraProofs
+public import OSR.Handoff.Lp51AlgebraWitnesses
+public import OSR.Handoff.Lp51Elementary
+public import OSR.Handoff.Lp51ElementaryKernel
+public import OSR.Handoff.Lp51ElementaryTangent
+public import OSR.Handoff.Lp51HyperRules
+public import OSR.Handoff.Lp51HyperBoundaries
+public import OSR.Handoff.Lp51HyperRootKernel
+public import OSR.Handoff.Lp51HyperRoots
+public import OSR.Handoff.Lp52Algebra
+public import OSR.Handoff.Lp52AlgebraBounds
+public import OSR.Handoff.Lp52AlgebraPower
+public import OSR.Handoff.Lp52Elementary
+public import OSR.Handoff.Lp52ElementaryRepairs
+public import OSR.Handoff.Lp52ElementaryNested1
+public import OSR.Handoff.Lp52ElementaryNested2
+public import OSR.Handoff.Lp52ElementaryRoot1
+public import OSR.Handoff.Lp52ElementaryRoot2
+public import OSR.Handoff.Lp52ElementaryRoot3
+public import OSR.Handoff.Lp52ElementaryRoot4
+public import OSR.Handoff.Lp52ElementaryRoot5
+public import OSR.Handoff.Lp52ElementaryRoot6
+public import OSR.Handoff.Lp52ElementaryWitnesses
+public import OSR.Handoff.Lp52HyperRules
+public import OSR.Handoff.Lp52HyperBoundaries
+public import OSR.Handoff.Lp52HyperKernel
+public import OSR.Handoff.Lp52HyperRoots
+public import OSR.Handoff.Lp52LogWeights
+public import OSR.Handoff.Lp52LogBoundary
+public import OSR.Handoff.Lp52LogScale
+public import OSR.Handoff.Lp52LogKernel
+public import OSR.Handoff.Lp52LogExp
+public import OSR.Handoff.Lp53RefR1
+public import OSR.Handoff.Lp53RefR2
+public import OSR.Handoff.Lp53RefR3
+public import OSR.Handoff.Lp53RefR4
+public import OSR.Handoff.Lp53RefR5
+public import OSR.Handoff.Lp53RefR6
+public import OSR.Handoff.Lp53RefR7
+public import OSR.Handoff.Lp53RefR8
+public import OSR.Handoff.Lp53RefS1
+public import OSR.Handoff.Lp53RepeatedQuadratic
+public import OSR.Handoff.Lp53QuadraticRepair
+public import OSR.Handoff.Lp54AngleRules
+public import OSR.Handoff.Lp54AngleProofs
+public import OSR.Handoff.Lp54AngleDomains
+public import OSR.Handoff.Lp54TangentRules
+public import OSR.Handoff.Lp54TangentDomains
+public import OSR.Handoff.Lp54QuadraticRules
+public import OSR.Handoff.Lp54QuadraticDerivatives
+public import OSR.Handoff.Lp54QuadraticProofs
+public import OSR.Handoff.Lp54QuadraticBounds
+public import OSR.Handoff.Lp55QuadraticRules
+public import OSR.Handoff.Lp55QuadraticKernels
+public import OSR.Handoff.Lp55QuadraticProofs
+public import OSR.Handoff.Lp55QuadraticWitnesses
+public import OSR.Handoff.Lp55AngleRules
+public import OSR.Handoff.Lp55AngleProofs
+public import OSR.Handoff.Lp55AngleWitnesses
+public import OSR.Handoff.Lp43PhaseShift
+public import OSR.Handoff.Lp56Rules
+public import OSR.Handoff.Lp56Proofs
+public import OSR.Handoff.Lp56Domains
+public import OSR.Handoff.Lp56HyperRules
+public import OSR.Handoff.Lp56Coth
+public import OSR.Handoff.Lp56Quadratic
+public import OSR.Handoff.Lp56QuadraticDomain
+public import OSR.Handoff.Lp56ShiftRules
+public import OSR.Handoff.Lp56Shift
+public import OSR.Handoff.Lp56ShiftDomain
+public import OSR.Handoff.Lp60Cx1
+public import OSR.Handoff.Lp60Cx2
+public import OSR.Handoff.Lp60Cx3
+public import OSR.Handoff.Lp60Cx4
+public import OSR.Handoff.Lp60Cx5
+public import OSR.Handoff.Lp60Cx6
+public import OSR.Handoff.Lp60Cx7
+public import OSR.Handoff.Lp60Cx8
+public import OSR.Handoff.Lp62Cx1
+public import OSR.Handoff.Lp62Cx2
+public import OSR.Handoff.Lp62Cx3
+public import OSR.Handoff.Lp62Cx4
+public import OSR.Handoff.Lp62Cx5
+public import OSR.Handoff.Lp62Cx6
+public import OSR.Handoff.Lp62Cx7
+public import OSR.Handoff.Lp62Cx8
+public import OSR.Handoff.Lp63Gp28
+public import OSR.Handoff.Lp63Gp29
+public import OSR.Handoff.Lp64Cx1
+public import OSR.Handoff.Lp64Cx3
+public import OSR.Handoff.Lp66Cx1
+public import OSR.Handoff.Lp66Cx2
+public import OSR.Handoff.Lp66Cx3
+
+@[expose] public section
 
 /-! # Integration rules of the RUBI 4.17.3.0 release
 

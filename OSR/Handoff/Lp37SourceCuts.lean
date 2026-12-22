@@ -1,5 +1,9 @@
-import OSR.Handoff.SourceWitness
-import OSR.Handoff.SourceComplexWitness
+module
+
+public import OSR.Handoff.SourceWitness
+public import OSR.Handoff.SourceComplexWitness
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37SourceCuts

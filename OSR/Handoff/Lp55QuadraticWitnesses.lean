@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp55QuadraticRules
+module
+
+public import OSR.Handoff.Lp55QuadraticRules
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp55Quadratic
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]

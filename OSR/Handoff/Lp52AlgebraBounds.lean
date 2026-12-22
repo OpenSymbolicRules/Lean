@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp52Algebra
+module
+
+public import OSR.Handoff.Lp52Algebra
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp52Algebra Filter Topology
 namespace OSR.Lp52AlgebraBounds
 variable {K : Type} [NontriviallyNormedField K]

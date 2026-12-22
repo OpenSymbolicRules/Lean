@@ -1,7 +1,12 @@
-import OSR.Handoff.Final322First
-import OSR.Handoff.Final322Fourth
-import OSR.Handoff.Final322Fifth
-import OSR.Handoff.FinalAlgWitness
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.Handoff.Final322First
+public import OSR.Handoff.Final322Fourth
+public import OSR.Handoff.Final322Fifth
+public import OSR.Handoff.FinalAlgWitness
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.FinalAlgWitness OSR.Final322Fourth OSR.Final322Fifth Filter Topology
 namespace OSR.Final322Witness
 open Lean.Parser.Tactic

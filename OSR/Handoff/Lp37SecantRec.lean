@@ -1,4 +1,8 @@
-import OSR.Handoff.SourceLinear
+module
+
+public import OSR.Handoff.SourceLinear
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 open OSR.SourceLinear
 namespace OSR.Lp37SecantRec

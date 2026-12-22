@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp50Algebra
-import OSR.Handoff.Lp49AlgebraKernels
-import OSR.Handoff.Lp48AlgebraNecessity
+module
+
+public import OSR.Handoff.Lp50Algebra
+public import OSR.Handoff.Lp49AlgebraKernels
+public import OSR.Handoff.Lp48AlgebraNecessity
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp50Algebra OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
 namespace OSR.Lp50AlgebraProofs
 open Lean.Parser.Tactic
@@ -8,9 +12,11 @@ local syntax "project" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 variable {K : Type} [NontriviallyNormedField K]
-private def coefficient : Expr :=
+def _root_.OSR.Handoff.Lp50AlgebraProofs.Helpers.coefficient : Expr :=
   .app2 .mul (.int 1) (.pow (.pow (.var "c") (.var "p")) (.int (-1)))
-private def slopeRatio : Expr :=
+
+open OSR.Handoff.Lp50AlgebraProofs.Helpers
+def _root_.OSR.Handoff.Lp50AlgebraProofs.Helpers.slopeRatio : Expr :=
   .pow (.app2 .mul (.var "e") (.pow (.var "g") (.int (-1)))) (.var "m")
 
 theorem r1212c1_necessary (I : Interp K) (env : String → K) :

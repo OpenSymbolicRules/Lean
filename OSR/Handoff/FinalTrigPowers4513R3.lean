@@ -1,5 +1,10 @@
-import OSR.Handoff.FinalSubst
-import OSR.Handoff.NextInvSupport
+module
+
+public import OSR.IntegrationNum1.Secant
+public import OSR.Handoff.FinalSubst
+public import OSR.Handoff.NextInvSupport
+
+@[expose] public section
 open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 OSR.NextInv Filter Topology
 namespace OSR.FinalTrigPowers
 open Lean.Parser.Tactic

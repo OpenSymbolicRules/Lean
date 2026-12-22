@@ -1,6 +1,13 @@
-import OSR.Handoff.FinalSubst
+module
+
+public import OSR.IntegrationNum1.Sine
+public import OSR.Handoff.FinalSubst
+
+@[expose] public section
 open OSR OSR.Calculus OSR.FinalSubst Filter Topology
 namespace OSR.FinalChart
+
+open OSR.IntegrationNum1
 open Lean.Parser.Tactic
 local syntax "rnorm" simpArgs (location)? : tactic
 macro_rules

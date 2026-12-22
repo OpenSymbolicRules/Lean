@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp49HyperProducts
+module
+
+public import OSR.Handoff.Lp49HyperProducts
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
 namespace OSR.Lp49HyperProducts
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]

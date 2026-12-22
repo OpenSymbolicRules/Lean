@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.RecLin
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.RecLin
+
+@[expose] public section
 
 /-! Real proof scratch for strengthened RUBI 1.1.3.5 #3.
 
@@ -48,13 +52,15 @@ theorem rubi1135r3Nondeg_real : rubi1135r3Nondeg.Holds .real := by
   · simp [rubi1135r3Nondeg, eval, hm1]
     have hD := hF.self_of_nhds
     simp [rubi1135r3Nondeg, Defined, eval, hm1] at hD
-    have hA : env "a" + env "b" *
-        (match Interp.real.toInt? (env "n") with | some n => t ^ n | none => 0) ≠ 0 := by
+    obtain ⟨n, hn, _⟩ := hD.1
+    simp only [hn] at hD ⊢
+    have hA : env "a" + env "b" * t ^ n ≠ 0 := by
       tauto
-    let y := match Interp.real.toInt? (env "n") with | some n => t^n | none => 0
+    let y := t ^ n
     let R := Interp.real.root (env "c" + env "d"*y) 2
     have h := splitFraction (env "a") (env "b") (env "e") (env "f") y R hb0 hA
     norm_num [y, R, mul_inv_rev] at h ⊢
+    simp only [mul_comm] at h ⊢
     linear_combination h
 
 end OSR.Algebraic1135r3

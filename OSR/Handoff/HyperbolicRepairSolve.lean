@@ -1,4 +1,8 @@
-import OSR.Handoff.HyperbolicRepairDeriv
+module
+
+public import OSR.Handoff.HyperbolicRepairDeriv
+
+@[expose] public section
 
 namespace OSR.HyperbolicRepair
 

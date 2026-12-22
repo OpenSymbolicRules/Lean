@@ -1,5 +1,9 @@
-import OSR.Handoff.SourceLinear
-import OSR.IntegrationRecovered
+module
+
+public import OSR.Handoff.SourceLinear
+public import OSR.IntegrationRecovered
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SourceLinear OSR.IntegrationRecovered Filter Topology
 namespace OSR.Lp37SineRoot
@@ -29,9 +33,11 @@ theorem radical_pos {a b e f t : ℝ} (distinct : a ^ 2 + -(b ^ 2) ≠ 0)
   apply distinct
   linear_combination (a - b * Real.sin (e+f*t)) * hz + b^2 * circle
 
-private def extra : Cond :=
+def _root_.OSR.Handoff.Lp37SineRoot.Helpers.extra : Cond :=
   .or (.ne (.var "f") (.int 0))
     (.ne (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.var "e")))) (.int 0))
+
+open OSR.Handoff.Lp37SineRoot.Helpers
 
 def rubi4123r17Nondeg : CRule :=
   { rubi_4_1_2_3_r17 with

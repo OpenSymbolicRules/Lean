@@ -1,4 +1,9 @@
-import OSR.Handoff.ReauthLogInteger
+module
+
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.Handoff.ReauthLogInteger
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.ReauthLog

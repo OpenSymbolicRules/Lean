@@ -1,4 +1,9 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.IntegrationFindings
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): binomial product identity
@@ -8,7 +13,9 @@ An algebraic step towards the strengthened RUBI 1.1.3.2 #4 rule.
 
 namespace OSR.IntegrationRec199
 
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR.IntegrationNum1
+
+open OSR OSR.Calculus Filter Topology
 
 /-- The cross term vanishes under the converted equality condition. -/
 theorem binomial_product_derivative_factor {K : Type} [CommRing K]

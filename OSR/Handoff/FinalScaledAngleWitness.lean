@@ -1,9 +1,16 @@
-import OSR.Handoff.FinalSubst
+module
+
+public import OSR.IntegrationNum1.Tangent
+public import OSR.Handoff.FinalSubst
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.FinalScaledAngle
 
-private def sample {R : Type} [Field R] (phase : R) (k : String) : R :=
+def _root_.OSR.Handoff.FinalScaledAngleWitness.Helpers.sample {R : Type} [Field R] (phase : R) (k : String) : R :=
   if k = "n2" then 2 else if k = "d" then phase else 1
+
+open OSR.Handoff.FinalScaledAngleWitness.Helpers
 
 def Feasible {R : Type} [NontriviallyNormedField R] (I : Interp R) (r : CRule)
     (env : String → R) (t : R) : Prop :=

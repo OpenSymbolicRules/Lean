@@ -1,5 +1,9 @@
-import OSR.IntegrationRec173
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationRec173
+public import OSR.SymDeriv
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationRec173 Filter Topology
 namespace OSR.SourceIsotropic

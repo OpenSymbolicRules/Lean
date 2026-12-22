@@ -1,5 +1,11 @@
-import OSR.IntegrationNum1
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.IntegrationNum1.Sine
+public import OSR.IntegrationNum1.Tangent
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-! # Strengthened variants without residual integrals: trigonometric polynomials and
 inverse-function powers

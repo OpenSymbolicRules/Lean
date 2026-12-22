@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp45ElementaryPowers
-import OSR.Handoff.Lp45ElementaryRepairs
+module
+
+public import OSR.Handoff.Lp45ElementaryPowers
+public import OSR.Handoff.Lp45ElementaryRepairs
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp45Elementary
 

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec6
+module
+
+public import OSR.IntegrationRec6
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): proofs from the numerical backlog
@@ -18,10 +22,12 @@ namespace OSR.IntegrationRec7
 
 open OSR OSR.Calculus Filter Topology
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def Helpers.repo : String := "OpenSymbolicRules/Integration"
 
-private def migrated (legacy rubi : String) : Provenance :=
+open OSR.IntegrationRec7.Helpers
+def Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+
+def Helpers.migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },

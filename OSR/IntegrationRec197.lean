@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): a proved strengthened numerical variant

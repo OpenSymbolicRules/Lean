@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Sine
+
+@[expose] public section
 
 /-! # Strengthened trigonometric variants: `cos (a + b sin)^(m + 1)` plus a residual integral
 

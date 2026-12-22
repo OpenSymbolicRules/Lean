@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp41Algebra
-import OSR.Handoff.Lp41ShiftedPower
+module
+
+public import OSR.Handoff.Lp41Algebra
+public import OSR.Handoff.Lp41ShiftedPower
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp41Algebra Filter Topology
 namespace OSR.Lp41AlgebraRepairs
 open Lean.Parser.Tactic

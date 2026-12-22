@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp56HyperRules
+module
+
+public import OSR.Handoff.Lp56HyperRules
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp56
 @[local simp] private theorem mone : intValue? (-1:ℝ)=some (-1) := (intValue?_eq ..).2 (by norm_num)

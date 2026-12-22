@@ -1,4 +1,9 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.IntegrationFindings
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): algebra for the strengthened rule 1.1.3.2 #7
@@ -9,7 +14,9 @@ with the power of `c * x` under the converted exponent condition.
 
 namespace OSR.IntegrationRec200
 
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR.IntegrationNum1
+
+open OSR OSR.Calculus Filter Topology
 
 /-- The coefficient identity needed after differentiating the product. -/
 theorem binomial_product_coefficient {K : Type} [CommRing K]

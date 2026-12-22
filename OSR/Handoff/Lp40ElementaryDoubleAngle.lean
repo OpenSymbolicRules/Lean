@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp40Elementary
-import OSR.Handoff.Lp40ElementaryExtra
-import OSR.Handoff.Lp40ElementaryExamples
+module
+
+public import OSR.Handoff.Lp40Elementary
+public import OSR.Handoff.Lp40ElementaryExtra
+public import OSR.Handoff.Lp40ElementaryExamples
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp40Elementary
@@ -27,9 +31,11 @@ theorem r4110c14_real : r4110c14.Holds .real := by
       rw [af, Real.cos_two_mul] at d2
       have eq := Real.sin_sq_add_cos_sq (env "e" + env "f" * t * (1/2))
       convert (d1.const_mul (1/2)).add ((d2.const_mul (1/2)).neg) using 1
-      linear_combination (match intValue? (env "m") with
-        | some m => (env "c" + env "d" * t) ^ m
-        | none => 0) * eq
+      cases hm : intValue? (env "m") with
+      | none => simp [hm]
+      | some m =>
+        try simp only [hm]
+        linear_combination (env "c" + env "d" * t) ^ m * eq
 #print axioms r4110c14_real
 
 theorem r4331c27_real_applies : ∃ (env : String → ℝ) (t : ℝ), Admits .real r4331c27 env t := by
@@ -59,9 +65,11 @@ theorem r4110c14_complex : r4110c14.Holds .complex := by
       rw [af, Complex.cos_two_mul] at d2
       have eq := Complex.sin_sq_add_cos_sq (env "e" + env "f" * t * (1/2))
       convert (d1.const_mul (1/2)).add ((d2.const_mul (1/2)).neg) using 1
-      linear_combination (match intValue? (env "m") with
-        | some m => (env "c" + env "d" * t) ^ m
-        | none => 0) * eq
+      cases hm : intValue? (env "m") with
+      | none => simp [hm]
+      | some m =>
+        try simp only [hm]
+        linear_combination (env "c" + env "d" * t) ^ m * eq
 #print axioms r4110c14_complex
 
 theorem r4331c27_complex_applies : ∃ (env : String → ℂ) (t : ℂ), Admits .complex r4331c27 env t := by

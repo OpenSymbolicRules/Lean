@@ -1,4 +1,9 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.IntegrationNum1.Logarithmic
+
+@[expose] public section
 
 /-! # Strengthened variants proved by an affine substitution
 

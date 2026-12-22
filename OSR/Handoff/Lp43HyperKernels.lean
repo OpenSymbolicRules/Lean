@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp42HyperAngles
+module
+
+public import OSR.Handoff.Lp42HyperAngles
+
+@[expose] public section
 open OSR OSR.Calculus
 namespace OSR.Lp43HyperKernels
 

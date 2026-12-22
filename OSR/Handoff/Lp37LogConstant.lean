@@ -1,5 +1,9 @@
-import OSR.IntegrationRec95
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationRec95
+public import OSR.IntegrationNum1.Logarithmic
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRec95 OSR.IntegrationNum1 Filter Topology
 namespace OSR.Lp37LogConstant

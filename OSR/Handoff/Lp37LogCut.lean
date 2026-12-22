@@ -1,4 +1,8 @@
-import OSR.IntegrationRec95
+module
+
+public import OSR.IntegrationRec95
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRec95 Filter Topology
 namespace OSR.Lp37LogCut

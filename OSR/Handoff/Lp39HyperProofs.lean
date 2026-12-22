@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp39HyperRules
+module
+
+public import OSR.Handoff.Lp39HyperRules
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp39HyperRules
 @[local simp] private theorem readTwo : intValue? (2:ℝ)=some 2 := (intValue?_eq _ _).2 (by norm_num)

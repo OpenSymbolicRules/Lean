@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp50HyperProducts
+module
+
+public import OSR.Handoff.Lp50HyperProducts
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
 namespace OSR.Lp50HyperProducts
 variable {K : Type} [NontriviallyNormedField K]

@@ -1,5 +1,9 @@
-import OSR.IntegrationRec97
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationRec97
+public import OSR.IntegrationNum1.Logarithmic
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationRec97 OSR.IntegrationNum1 Filter Topology
 namespace OSR.Lp38Algebra
 open Lean.Parser.Tactic

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec27
+module
+
+public import OSR.IntegrationRec27
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): the last branch-cut refutation

@@ -1,4 +1,10 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Exponential
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.Logarithmic
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.NextMisc

@@ -1,5 +1,9 @@
-import OSR.IntegrationRec95
-import OSR.Handoff.Lp38Resonance
+module
+
+public import OSR.IntegrationRec95
+public import OSR.Handoff.Lp38Resonance
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRec95 Filter Topology
 namespace OSR.Lp38TrigLog

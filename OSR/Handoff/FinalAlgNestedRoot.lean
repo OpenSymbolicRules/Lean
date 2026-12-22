@@ -1,4 +1,9 @@
-import OSR.Handoff.FinalAlgSupport
+module
+
+public import OSR.IntegrationNum1.MiscAlgebraic
+public import OSR.Handoff.FinalAlgSupport
+
+@[expose] public section
 open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 Filter Topology
 namespace OSR.FinalAlgebraic
 open Lean.Parser.Tactic

@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp51HyperRules
-import OSR.SymDeriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import OSR.Handoff.Lp51HyperRules
+public import OSR.SymDeriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 open Filter Topology
 namespace OSR.Lp51HyperRules
 

@@ -1,5 +1,9 @@
-import OSR.OMObject
-import OSR.LogicOps
+module
+
+public import OSR.OMObject
+public import OSR.LogicOps
+
+@[expose] public section
 
 /-!
 # Boolean expressions and their reference rewriter

@@ -1,4 +1,8 @@
-import OSR.SymDeriv
+module
+
+public import OSR.SymDeriv
+
+@[expose] public section
 
 namespace OSR.SymDeriv
 open OSR OSR.Calculus Filter Topology

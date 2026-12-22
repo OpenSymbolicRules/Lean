@@ -1,5 +1,9 @@
-import OSR.Calculus
-import OSR.Export
+module
+
+public import OSR.Calculus
+public import OSR.Export
+
+@[expose] public section
 
 open OSR OSR.Calculus
 namespace OSR.Lp49Elementary

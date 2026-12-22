@@ -1,5 +1,9 @@
-import OSR.Handoff.SourceCoshCut
-import OSR.Handoff.SourceHyperbolicCut
+module
+
+public import OSR.Handoff.SourceCoshCut
+public import OSR.Handoff.SourceHyperbolicCut
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.SourceCutSpecialisation
 private def extend (env : String → ℂ) (s : String) : ℂ :=

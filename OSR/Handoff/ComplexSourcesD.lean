@@ -1,5 +1,9 @@
-import OSR.Handoff.SourceComplexWitness
-import OSR.IntegrationRec196
+module
+
+public import OSR.Handoff.SourceComplexWitness
+public import OSR.IntegrationRec196
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.SourceComplex

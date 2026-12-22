@@ -1,4 +1,8 @@
-import OSR.Rewrite
+module
+
+public import OSR.Rewrite
+
+@[expose] public section
 
 /-!
 # Termination of the reference rewriter

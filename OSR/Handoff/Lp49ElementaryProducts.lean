@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp49ElementaryReal
-import OSR.Handoff.Lp49HyperDouble
+module
+
+public import OSR.Handoff.Lp49ElementaryReal
+public import OSR.Handoff.Lp49HyperDouble
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp49Elementary
 

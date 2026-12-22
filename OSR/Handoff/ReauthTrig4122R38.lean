@@ -1,5 +1,9 @@
-import OSR.Handoff.Trig4Support
-import OSR.Handoff.ReauthProposals
+module
+
+public import OSR.Handoff.Trig4Support
+public import OSR.Handoff.ReauthProposals
+
+@[expose] public section
 open OSR OSR.Calculus OSR.SymDeriv OSR.Trig4Proofs Filter Topology
 namespace OSR.Reauth
 

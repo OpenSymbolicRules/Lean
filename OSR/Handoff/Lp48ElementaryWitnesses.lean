@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp48ElementaryRepairs
+module
+
+public import OSR.Handoff.Lp48ElementaryRepairs
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp48Elementary
 

@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp38CZeroBin
-import OSR.Handoff.Lp38CMatch
+module
+
+public import OSR.Handoff.Lp38CZeroBin
+public import OSR.Handoff.Lp38CMatch
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRec112 OSR.Lp38C OSR.Lp38CMatch OSR.Lp38CZeroBin Filter Topology
 namespace OSR.Lp38CBinomial

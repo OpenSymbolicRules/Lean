@@ -1,6 +1,10 @@
-import OSR.Handoff.NextMiscVacuous
-import OSR.RecLin
-import OSR.Handoff.Trig4Support
+module
+
+public import OSR.Handoff.NextMiscVacuous
+public import OSR.RecLin
+public import OSR.Handoff.Trig4Support
+
+@[expose] public section
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology
 namespace OSR.NextMisc
 private def factor23 : Expr → Expr

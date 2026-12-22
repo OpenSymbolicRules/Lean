@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp41ShiftedPower
+module
+
+public import OSR.Handoff.Lp41ShiftedPower
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp45Elementary
 

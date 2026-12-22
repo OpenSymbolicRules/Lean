@@ -1,4 +1,8 @@
-import OSR.Handoff.Final322First
+module
+
+public import OSR.Handoff.Final322First
+
+@[expose] public section
 open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 Filter Topology
 namespace OSR.Final322Fourth
 open Lean.Parser.Tactic

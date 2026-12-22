@@ -1,4 +1,8 @@
-import OSR.RecLin
+module
+
+public import OSR.RecLin
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp47AlgebraWeighted
 

@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp49HyperProducts
+module
+
+public import OSR.Handoff.Lp49HyperProducts
+
+@[expose] public section
 open OSR OSR.Calculus
 namespace OSR.Lp50HyperProducts
 abbrev v := Expr.var

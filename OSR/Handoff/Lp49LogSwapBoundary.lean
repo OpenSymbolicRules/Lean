@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp49LogSwap
+module
+
+public import OSR.Handoff.Lp49LogSwap
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp49LogSwap
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]

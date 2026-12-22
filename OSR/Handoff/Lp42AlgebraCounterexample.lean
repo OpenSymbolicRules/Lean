@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp42Algebra
+module
+
+public import OSR.Handoff.Lp42Algebra
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp42Algebra Filter Topology
 namespace OSR.Lp42AlgebraCounterexample
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]

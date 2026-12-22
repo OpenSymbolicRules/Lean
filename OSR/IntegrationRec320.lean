@@ -1,4 +1,8 @@
-import OSR.IntegrationRec319
+module
+
+public import OSR.IntegrationRec319
+
+@[expose] public section
 
 namespace OSR.IntegrationRec320
 open OSR.IntegrationRec319

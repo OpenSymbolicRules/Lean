@@ -1,6 +1,10 @@
-import OSR.IntegrationNum1
-import OSR.Handoff.CalculusLogCut
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+module
+
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.Handoff.CalculusLogCut
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Lp37AlgebraCosh
 private noncomputable def env (s : String) : ℂ :=

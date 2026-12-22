@@ -1,5 +1,10 @@
-import OSR.Handoff.ReauthRealDerivatives
-import OSR.Handoff.BinomialOpen
+module
+
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.Handoff.ReauthRealDerivatives
+public import OSR.Handoff.BinomialOpen
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
 namespace OSR.NextHyperAngle

@@ -1,5 +1,10 @@
-import OSR.IntegrationNum1
-import OSR.Handoff.WeightedTrinomial
+module
+
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.IntegrationNum1.TrinomialProducts
+public import OSR.Handoff.WeightedTrinomial
+
+@[expose] public section
 
 /-! Trinomial primitives with aligned integer exponents. The hypotheses on
 coefficients are used in the polynomial identity after taking a derivative. -/

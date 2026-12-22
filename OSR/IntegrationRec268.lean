@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Sine
+
+@[expose] public section
 
 /-! # Strengthened trigonometric variants: residual integrals with shifted powers
 

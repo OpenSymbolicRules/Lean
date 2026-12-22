@@ -1,6 +1,11 @@
-import OSR.Handoff.FinalSubst
-import OSR.Handoff.Final322LateAlgebra
-import OSR.Handoff.Final322Mobius
+module
+
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.Handoff.FinalSubst
+public import OSR.Handoff.Final322LateAlgebra
+public import OSR.Handoff.Final322Mobius
+
+@[expose] public section
 open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 Filter Topology
 namespace OSR.Final322Late
 open Lean.Parser.Tactic

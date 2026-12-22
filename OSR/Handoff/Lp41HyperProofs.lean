@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp41HyperRules
-import OSR.Handoff.Lp41HyperAngles
+module
+
+public import OSR.Handoff.Lp41HyperRules
+public import OSR.Handoff.Lp41HyperAngles
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp41HyperRules
 

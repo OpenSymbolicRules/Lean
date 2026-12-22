@@ -1,4 +1,8 @@
-import OSR.IntegrationRec300
+module
+
+public import OSR.IntegrationRec300
+
+@[expose] public section
 
 /-! # Affine substitutions up to an algebraic identity
 

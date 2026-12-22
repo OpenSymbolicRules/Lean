@@ -1,4 +1,10 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1.Catalogue
+
+meta import OSR.IntegrationNum1.Catalogue
+
+@[expose] public section
 
 namespace OSR.FinalPending
 open OSR.Calculus

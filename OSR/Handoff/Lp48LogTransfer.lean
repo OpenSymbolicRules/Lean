@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp48LogProportional
-import OSR.Handoff.Lp47AlgebraWeighted
+module
+
+public import OSR.Handoff.Lp48LogProportional
+public import OSR.Handoff.Lp47AlgebraWeighted
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
 namespace OSR.Lp48LogProportional

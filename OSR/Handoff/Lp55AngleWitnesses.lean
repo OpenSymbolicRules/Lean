@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp55AngleRules
+module
+
+public import OSR.Handoff.Lp55AngleRules
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp55Angle
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]

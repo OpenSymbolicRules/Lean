@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1.Sine
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! The fixed positive powers of sine and the nonzero frequency in RUBI
 4.1.7 #10 allow the same antiderivative throughout the complex plane. -/

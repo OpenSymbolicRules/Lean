@@ -1,5 +1,9 @@
-import OSR.IntegrationRec151
-import OSR.IntegrationRec156
+module
+
+public import OSR.IntegrationRec151
+public import OSR.IntegrationRec156
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37AlgebraHyper
 private theorem equal_cut_values (P : ℂ × ℂ → ℂ) (hP : Continuous P)

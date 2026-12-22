@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp37InverseCot
+module
+
+public import OSR.Handoff.Lp37InverseCot
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationBounds OSR.IntegrationRecovered Filter Topology
 namespace OSR.Lp37InverseHyper
