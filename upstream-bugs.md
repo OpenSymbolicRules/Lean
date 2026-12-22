@@ -24,3 +24,25 @@ reproduction is still required before reporting a confirmed upstream bug.
 The case establishes that a nonzero denominator is necessary for an OSR
 rewrite valid for every mathematical substitution; it does not establish that
 this condition alone handles all real or complex branch and domain cases.
+
+## Complex limits of two logarithmic corrections to algebraic rules
+
+These are counterexamples to proposed OSR corrections, not new reports of
+RUBI dispatch failures. The source entries and their existing refutations
+are unchanged.
+
+- **RUBI 1.1.3.2 #83**, v0.1 transcription (historical label 4.16.1):
+  `integration.rubi_1_1_3_2_r83_log` proves the real endpoint
+  `ln(x²)/(2d)` for `p = 0`, `m = −1` on both real half-lines.
+  At `x = i`, `d = 1`, `a = b = c = n = p = 0`, `m = −1`,
+  the integrand is defined nearby but the principal logarithm of `x²`
+  jumps. `OSR.LogSquare.rubi1132r83Log_counterexample_complex` refutes
+  the complex formulation; `OSR.LogSquare.rubi1132r83Log_real` proves
+  the real one.
+- **RUBI 4.17.3 family 1.1.1.2 #15**, pinned at `f7fa0fd7`:
+  `integration.release4173_1_1_1_2_r15_logs` proves the real distinct-pole
+  formula `(ln((a+bx)²) − ln((c+dx)²))/(2(bc−ad))` when `bc ≠ ad`.
+  At `x = i`, `a = d = 0`, `b = c = 1`, the complex candidate has
+  the same jump (`OSR.LinearPoles.simplePoles_counterexample_complex`;
+  real proof: `OSR.LinearPoles.simplePoles_real`). Separate variants
+  cover the coincident and both-constant factors over ℝ and ℂ.

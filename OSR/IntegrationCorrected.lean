@@ -3,6 +3,8 @@ module
 public import OSR.IntegrationNum1.MiscTrigonometric
 public import OSR.IntegrationNum1.InverseHyperbolic
 public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.Handoff.BinomialCorrections
+public import OSR.Handoff.ProductCorrections
 public import OSR.Handoff.ReauthInv
 public import OSR.Handoff.ReauthClosedForm
 public import OSR.Handoff.Next2HyperProofs
@@ -242,12 +244,17 @@ def entries : List CEntry := [
       "corrected: corrects integration.release4173_7_3_7_r20, which is refuted (Lean theorems real: OSR.Lp43HyperRules.cothLogRoot_refuted): the logarithmic term of the printed result is corrected: -k·log(u) becomes k·log|u|. The parent stays with its counterexample; this variant is proved on its own (Lean theorem OSR.Lp43HyperRules.cothLogRootCorrected_real).",
       "scope: At t=2 the source and result use ordinary real functions on a neighbourhood, and their derivative relation has the opposite sign. At t=-2 the release result also falls outside the real logarithm domain. The real ArcCoth interpretation requires |u|>1.",
       "sign: On every represented source neighbourhood the release formula cannot have the required derivative. At a=-3,b=c=1,t=2 the logarithm argument is positive, which exhibits a native counterexample.",
-      "independence: The source explicitly requires a, b, c free of x."] }]
+      "independence: The source explicitly requires a, b, c free of x."] }] ++ (BinomialCorrections.entries ++ ProductCorrections.entries)
 
 theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
-  simp only [entries, List.mem_cons, List.mem_nil_iff, or_false] at he
+  rcases List.mem_append.mp he with he | he
+  case inr =>
+    rcases List.mem_append.mp he with h | h
+    · exact BinomialCorrections.entries_wellFormed e h
+    · exact ProductCorrections.entries_wellFormed e h
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at he
   rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 end OSR.IntegrationCorrected
